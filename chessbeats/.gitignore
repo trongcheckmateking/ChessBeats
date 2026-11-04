@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+server/uploads/
+
+server/data/
+
+.env
+.env.local

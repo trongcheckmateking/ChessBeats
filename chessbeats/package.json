@@ -1,0 +1,54 @@
+{
+  "name": "chessbeats",
+  "private": true,
+  "version": "0.10.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "vite build",
+    "check": "npm run qa",
+    "test:static": "node tests/static-qa.mjs",
+    "test:core": "node --test tests/core.test.mjs tests/room.test.mjs tests/ui-utils.test.mjs tests/stockfish.test.mjs tests/stockfish-engine.test.mjs tests/performance.test.mjs tests/move-review.test.mjs tests/review-render.test.mjs",
+    "qa": "npm run test:static && npm run test:core && npm run build",
+    "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
+    "dev:client": "vite",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:durability": "node tests/durability.mjs",
+    "test:email-auth": "node tests/email-auth.mjs",
+    "test:features": "node tests/features.mjs",
+    "test:load": "node tests/load.mjs",
+    "preview": "vite preview",
+    "test:dev-music": "node tests/dev-music.mjs",
+    "test:performance": "node tests/performance-bench.mjs",
+    "test:password-reset": "node tests/password-reset.test.mjs",
+    "email:check": "node --env-file-if-exists=.env scripts/check-email.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "7.3.10",
+    "chess.js": "1.4.0",
+    "cors": "2.8.6",
+    "express": "4.22.3",
+    "jsonwebtoken": "9.0.3",
+    "multer": "2.4.0",
+    "nodemailer": "^10.0.16",
+    "react": "19.2.0",
+    "react-chessboard": "5.9.0",
+    "react-dom": "19.2.0",
+    "react-router-dom": "7.18.2",
+    "socket.io": "4.8.4",
+    "socket.io-client": "4.8.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.0.4",
+    "concurrently": "10.0.5",
+    "playwright": "^1.64.0",
+    "vite": "7.3.6"
+  }
+}

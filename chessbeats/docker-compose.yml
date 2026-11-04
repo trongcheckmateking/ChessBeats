@@ -1,0 +1,16 @@
+services:
+  chessbeats:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports: ["3001:3001"]
+    environment:
+      NODE_ENV: production
+    volumes:
+      - chessbeats-data:/app/server/data
+      - chessbeats-uploads:/app/server/uploads
+volumes:
+  chessbeats-data:
+  chessbeats-uploads:

@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+server/data
+server/uploads
+QA
+.git

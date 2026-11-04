@@ -1,0 +1,31 @@
+import { memo, useLayoutEffect, useMemo, useRef } from 'react'
+import { Chessboard } from 'react-chessboard'
+
+import MoveQualityBadge from './MoveQualityBadge.jsx'
+
+const BoardView = memo(Chessboard)
+
+// Giữ cấu hình bàn cờ ổn định; callback vẫn đọc quyền đi quân mới nhất.
+export default function SmoothChessboard({ options, reviewMove }) {
+  const latest = useRef(options)
+  useLayoutEffect(() => { latest.current = options })
+  const handlers = useMemo(() => ({
+    onPieceDrop: (event) => latest.current.onPieceDrop?.(event) ?? false,
+    onSquareClick: (event) => latest.current.onSquareClick?.(event),
+    canDragPiece: (event) => latest.current.canDragPiece?.(event) ?? true,
+  }), [])
+  const { pieces, position, boardOrientation, squareStyles } = options
+  const dark = options.darkSquareStyle?.backgroundColor
+  const light = options.lightSquareStyle?.backgroundColor
+  const stableOptions = useMemo(() => ({
+    pieces, position, boardOrientation, squareStyles, ...handlers,
+    animationDurationInMs: 140,
+    dragActivationDistance: 3,
+    allowAutoScroll: false,
+    darkSquareStyle: { backgroundColor: dark },
+    lightSquareStyle: { backgroundColor: light },
+    boardStyle: { borderRadius: '8px', overflow: 'hidden' },
+    dropSquareStyle: { boxShadow: 'inset 0 0 1px 5px rgba(40,90,35,.7)' },
+  }), [pieces, position, boardOrientation, squareStyles, handlers, dark, light])
+  return <div className="annotated-board"><BoardView options={stableOptions} /><MoveQualityBadge move={reviewMove} fen={position} orientation={boardOrientation} /></div>
+}

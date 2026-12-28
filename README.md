@@ -1,0 +1,23 @@
+# ChessBeats
+
+Chơi cờ cùng bạn bè trong phòng trực tuyến, trò chuyện và nghe nhạc đồng bộ. Sau ván đấu, bạn có thể xem lại từng nước đi và phân tích bằng Stockfish ngay trong trình duyệt.
+
+[Hướng dẫn cài đặt](chessbeats/README.md) · [Kiến trúc hệ thống](chessbeats/ARCHITECTURE.md) · [Mã nguồn](chessbeats/)
+
+## Chạy trên máy cá nhân
+
+Cài Node.js từ phiên bản 22.13.0 và npm. Mở terminal tại thư mục gốc của repo rồi chạy các lệnh sau.
+
+```sh
+cd chessbeats
+npm ci
+npm run dev
+```
+
+Mở [giao diện chơi cờ](http://localhost:5173) hoặc dùng địa chỉ Vite hiển thị trong terminal. Máy chủ Node.js mặc định chạy ở cổng 3001.
+
+Để thử tính năng xác minh email và khôi phục mật khẩu, tạo `.env` từ [tệp cấu hình mẫu](chessbeats/.env.example) nếu chưa có. Xem phần cấu hình SMTP trong [hướng dẫn chi tiết](chessbeats/README.md).
+
+## Kiểm tra trước khi đóng gói
+
+Trong thư mục `chessbeats`, chạy `npm run check` để kiểm tra mã nguồn, chạy các bài kiểm thử chính và tạo bản build bằng Vite.

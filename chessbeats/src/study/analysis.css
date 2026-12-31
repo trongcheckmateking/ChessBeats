@@ -1,0 +1,200 @@
+.cb-game {
+  gap: 8px;
+  max-width: max(400px, calc(100dvh - 255px));
+}
+.cb-heading {
+  justify-content: flex-start;
+  min-height: 30px;
+}
+.cb-heading > strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cb-heading small {
+  flex-shrink: 0;
+}
+.cb-heading :is(button, b) {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cb-heading button {
+  padding: 4px 10px;
+  min-height: 31px;
+}
+.cb-evaluated {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr);
+  gap: 7px;
+}
+.cb-bar {
+  background: #343735;
+  border-radius: 6px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #9995;
+}
+.cb-bar span {
+  background: #fffef1;
+  transition: height 0.35s;
+}
+.cb-nav {
+  gap: 6px;
+  justify-content: space-between;
+}
+.cb-nav button {
+  padding: 1px 8px;
+  line-height: 1;
+  font-size: 24px;
+  flex: 1;
+  background: var(--paper);
+}
+.cb-nav b {
+  width: 27%;
+  text-align: center;
+  font-size: 14px;
+}
+.cb-strip {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+.cb-strip button {
+  white-space: nowrap;
+  padding: 5px 10px;
+  background: var(--paper);
+  gap: 6px;
+}
+.cb-strip .cb-dot {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+.cb-metric {
+  padding-block: 4px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.cb-variations,
+.cb-book,
+.cb-errors {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cb-variations button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 13px;
+  gap: 10px;
+  font-weight: 560;
+  line-height: 1.55;
+}
+.cb-variations b {
+  color: var(--green);
+  flex: 0 0 46px;
+}
+.cb-variations span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cb-engine {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  gap: 10px;
+}
+.cb-engine .cb-actions > * {
+  flex: auto;
+}
+.cb-engine .cb-line progress {
+  flex: 1;
+  min-width: 0;
+}
+.cb-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cb-stats div {
+  display: grid;
+  background: var(--sunken);
+  padding: 11px;
+  border-radius: 10px;
+}
+.cb-stats strong {
+  font-size: 24px;
+  color: var(--green);
+}
+.cb-stats small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cb-chart {
+  display: block;
+  cursor: crosshair;
+  background: var(--sunken);
+  color: var(--green);
+  width: 100%;
+  border-radius: 7px;
+  height: 92px;
+}
+.cb-errors,
+.cb-book {
+  max-height: 245px;
+  overflow-y: auto;
+}
+.cb-errors button,
+.cb-book button {
+  text-align: left;
+  justify-content: flex-start;
+}
+.cb-errors small {
+  margin-left: auto;
+}
+.cb-breakdown {
+  margin-top: 10px;
+  gap: 6px;
+}
+.cb-source {
+  margin-bottom: 16px;
+}
+.cb-source textarea {
+  resize: vertical;
+}
+@media (max-width: 789px), (min-width: 900px) and (max-width: 959px) {
+  .cb-game {
+    gap: 5px;
+    max-width: min(100%, 540px);
+  }
+  .cb-game > .cb-heading {
+    min-height: 23px;
+  }
+  .cb-evaluated {
+    grid-template-columns: 9px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .cb-engine button {
+    padding-inline: 10px;
+  }
+  .cb-heading strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .cb-source .cb-line {
+    flex-wrap: wrap;
+  }
+  .cb-engine b {
+    font-size: 13px;
+  }
+  .cb-report .cb-tabs button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+}

@@ -80,12 +80,14 @@ export class StockfishClient {
         this.waiters.delete(expected)
         reject(new Error(`Stockfish không phản hồi ${expected}.`))
       }, timeoutMs)
-      this.waiters.set(expected, { resolve: () => { clearTimeout(timer); resolve() }, reject })
+      this.waiters.set(expected, { resolve: () => { clearTimeout(timer); resolve() }, reject: error => { clearTimeout(timer); reject(error) } })
       this.worker.postMessage(command)
     })
   }
 
-  async analyze(fen, { depth = 13, onInfo } = {}) {
+  async analyze(fen, { depth = 13, onInfo, onLineRaw, multiPv = 1, moveTime = 0 } = {}) {
+    if (!Number.isInteger(multiPv) || multiPv < 1 || multiPv > 3) throw new Error('Chỉ hỗ trợ từ 1 đến 3 biến.')
+    if (!Number.isInteger(moveTime) || moveTime < 0 || moveTime > 30_000) throw new Error('Thời gian tìm kiếm không hợp lệ.')
     if (!Number.isInteger(depth) || depth < 1 || depth > 20) throw new Error('Độ sâu phân tích phải từ 1 đến 20.')
     const validFen = new Chess(fen).fen()
     await this.start()
@@ -94,9 +96,10 @@ export class StockfishClient {
       const timer = setTimeout(() => {
         this.fail(new Error('Stockfish chạy quá thời gian giới hạn.'))
       }, 45_000)
-      this.active = { resolve, reject, timer, onInfo, cancelled: false, info: null }
+      this.active = { resolve, reject, timer, onInfo, onLineRaw, cancelled: false, info: null }
+      this.worker.postMessage(`setoption name MultiPV value ${multiPv}`)
       this.worker.postMessage(`position fen ${validFen}`)
-      this.worker.postMessage(`go depth ${depth}`)
+      this.worker.postMessage(`go depth ${depth}${moveTime ? ` movetime ${moveTime}` : ''}`)
     })
   }
 
@@ -109,7 +112,8 @@ export class StockfishClient {
     }
     const info = parseStockfishInfo(line)
     if (info && this.active) {
-      this.active.info = info
+      this.active.onLineRaw?.(line)
+      if (!/\bmultipv [23]\b/.test(line)) this.active.info = info
       try { this.active.onInfo?.(info) } catch { /* UI callbacks do not control the engine */ }
     }
     const best = line.match(/^bestmove (\S+)/)

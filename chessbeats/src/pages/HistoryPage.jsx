@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
 import { t as translate } from "../i18n/locale.js";
 import useAccountHistory from '../hooks/useAccountHistory.js';
@@ -259,7 +259,7 @@ export default function HistoryPage() {
 
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                   <Button variant="contained" onClick={() => openReplay(game)}>{translate("Xem lại")}</Button>
-                  {!!game.sanMoves.length && <Button component={Link} to="/analysis" state={{ moves: game.sanMoves, white: game.white, black: game.black, result: game.result }} variant="outlined">{translate('Phân tích sâu')}</Button>}
+                  <DeepReviewLink moves={game.sanMoves} white={game.white} black={game.black} result={game.result} />
                   <Button variant="outlined" onClick={() => handleCopy('PGN', game.pgn)}>Copy PGN</Button>
                   <Button variant="outlined" onClick={() => handleCopy(translate('Lịch sử nước đi'), formatMoveText(game.sanMoves, game.result))}>Copy moves</Button>
                   <Button variant="outlined" onClick={() => downloadPgn(game)}>{translate("Tải .PGN")}</Button>
@@ -391,7 +391,7 @@ export default function HistoryPage() {
                     </Box>
                     <Divider />
                     <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ p: 1.5 }}>
-                      {!!replayGame.sanMoves.length && <Button size="small" component={Link} to="/analysis" state={{ moves: replayGame.sanMoves, white: replayGame.white, black: replayGame.black, result: replayGame.result, ply: replayPly }} variant="contained">{translate('Phân tích sâu')}</Button>}
+                      <DeepReviewLink moves={replayGame.sanMoves} white={replayGame.white} black={replayGame.black} result={replayGame.result} ply={replayPly} size="small" variant="contained" />
                       <Button size="small" variant="outlined" onClick={() => handleCopy('PGN', replayGame.pgn)}>Copy PGN</Button>
                       <Button size="small" variant="outlined" onClick={() => downloadPgn(replayGame)}>{translate("Tải .PGN")}</Button>
                     </Stack>

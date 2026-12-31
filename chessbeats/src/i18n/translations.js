@@ -1,5 +1,5 @@
 export const translations = {
-  'Học cờ':'Learn', 'Phân tích':'Analysis', 'Phân tích sâu':'Deep review', 'Thêm':'More',
+  'Học cờ':'Learn', 'Phân tích':'Analysis', 'Phân tích sâu':'Deep review', 'Người chơi 2':'Player 2', 'Thêm':'More',
   '36 bài học từng bước và 1.200 thế cờ theo chủ đề.':'36 step-by-step lessons in Vietnamese and 1,200 thematic puzzles.',
   'Chấm ván bằng Stockfish, xem biến hay và tập sửa sai.':'Review with Stockfish, explore lines and retry mistakes.',
 ' (bạn)':' (you)','Bạn':'You','bạn':'you','Trắng':'White','Đen':'Black','Khán giả':'Spectator','Chủ phòng':'Host','Ghế trống':'Empty seat',

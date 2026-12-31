@@ -47,7 +47,7 @@ export default function Exercise({ mode, id, group, progress, record, reset }) {
       ? item.q
       : lesson
         ? prompt.goals[ply / 2]
-        : player + ' đi. Tìm nước mạnh nhất.'
+        : 'Tìm nước mạnh nhất.'
   const marks =
     done || quiz
       ? []
@@ -131,9 +131,9 @@ export default function Exercise({ mode, id, group, progress, record, reset }) {
         />
         <div className="cb-column">
           <article className="cb-panel cb-guide">
-            <span className="cb-kicker">
-              {lesson ? course.names[Math.floor((id - 1) / 6)] : player + ' đi'}
-            </span>
+            {lesson && (
+              <span className="cb-kicker cb-unit-name">{course.names[Math.floor((id - 1) / 6)]}</span>
+            )}
             <h2>{title}</h2>
             <progress
               aria-label="Tiến độ"
@@ -178,7 +178,7 @@ export default function Exercise({ mode, id, group, progress, record, reset }) {
                         ? 'Câu hỏi cuối bài'
                         : lesson
                           ? player + ' đi · Bước ' + (ply / 2 + 1) + ' / ' + prompt.goals.length
-                          : 'Đến lượt bạn'}
+                          : player + ' đi · Bước ' + (ply / 2 + 1) + ' / ' + Math.ceil(item.m.length / 2)}
                   </span>
                   <h3>{goal}</h3>
                   {quiz && (
@@ -215,6 +215,7 @@ export default function Exercise({ mode, id, group, progress, record, reset }) {
                       moves: alternative ? [...item.m.slice(0, ply - 1), alternative.last] : item.m,
                       title,
                       ply: 1,
+                      autoReview: true,
                     }}
                   >
                     Phân tích sâu

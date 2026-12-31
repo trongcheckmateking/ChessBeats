@@ -69,6 +69,7 @@ export function prepareGame(input) {
     title: title || 'Ván ChessBeats',
     result,
     demo: Boolean(scan),
+    autoReview: input.autoReview === true,
   }
 }
 

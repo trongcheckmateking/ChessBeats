@@ -738,13 +738,14 @@ a:focus-visible { outline: 2px solid #81b64c; outline-offset: 2px; }
     gap: 2px !important;
     border-radius: 8px !important;
     text-transform: none !important;
-    font-size: 9.5px !important;
+    font-size: clamp(9px, 2.62vw, 11px) !important;
     line-height: 1.1 !important;
     color: rgba(255,255,255,.65) !important;
   }
   .mobile-nav-button.active { color: #a3df66 !important; background: rgba(129, 182, 76, .14) !important; }
   .mobile-nav-icon { font-size: 19px; line-height: 1; }
   .mobile-nav-button span { white-space: nowrap; }
+  .mobile-nav-button .mobile-nav-icon svg { width:22px; height:22px; }
 }
 
 @media (max-width: 600px) {

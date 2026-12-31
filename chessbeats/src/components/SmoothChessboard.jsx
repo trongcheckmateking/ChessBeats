@@ -14,11 +14,11 @@ export default function SmoothChessboard({ options, reviewMove }) {
     onSquareClick: (event) => latest.current.onSquareClick?.(event),
     canDragPiece: (event) => latest.current.canDragPiece?.(event) ?? true,
   }), [])
-  const { pieces, position, boardOrientation, squareStyles } = options
+  const { pieces, position, boardOrientation, squareStyles, notation } = options
   const dark = options.darkSquareStyle?.backgroundColor
   const light = options.lightSquareStyle?.backgroundColor
   const stableOptions = useMemo(() => ({
-    pieces, position, boardOrientation, squareStyles, ...handlers,
+    pieces, position, boardOrientation, squareStyles, ...handlers, ...notation,
     animationDurationInMs: 140,
     dragActivationDistance: 3,
     allowAutoScroll: false,
@@ -26,6 +26,6 @@ export default function SmoothChessboard({ options, reviewMove }) {
     lightSquareStyle: { backgroundColor: light },
     boardStyle: { borderRadius: '8px', overflow: 'hidden' },
     dropSquareStyle: { boxShadow: 'inset 0 0 1px 5px rgba(40,90,35,.7)' },
-  }), [pieces, position, boardOrientation, squareStyles, handlers, dark, light])
+  }), [pieces, position, boardOrientation, squareStyles, handlers, notation, dark, light])
   return <div className="annotated-board"><BoardView options={stableOptions} /><MoveQualityBadge move={reviewMove} fen={position} orientation={boardOrientation} /></div>
 }

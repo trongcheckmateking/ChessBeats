@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
+import { useSession } from '../context/SessionContext.jsx'
 import StudyBoard, { StudyLayout } from '../study/StudyBoard.jsx'
-import { Badge, CandidateLines, MoveStrip, Navigator, SourcePanel, Summary } from '../study/ReviewPanels.jsx'
+import { Badge, CandidateLines, ScoreSheet, Navigator, SourcePanel, Summary } from '../study/ReviewPanels.jsx'
 import { explain, levels, prepareGame, Review } from '../study/analysis.js'
 import { useScan } from '../study/useScan.js'
 import samples from '../study/data/samples.json'
@@ -38,7 +39,7 @@ function EngineControls({ engine, cursor, size }) {
         <div className="cb-actions">
           {size > 1 && (
             <button className="cb-main" onClick={() => run(cursor, true)}>
-              Chấm cả ván
+              {engine.resume ? 'Tiếp tục chấm' : engine.full ? 'Chấm lại ván' : 'Chấm cả ván'}
             </button>
           )}
           <button className={size === 1 ? 'cb-main' : ''} onClick={() => run(cursor, false)}>
@@ -46,14 +47,17 @@ function EngineControls({ engine, cursor, size }) {
           </button>
         </div>
       )}
+      {engine.storageWarning && (
+        <small>Không lưu được kết quả trong thẻ này. Bạn có thể tải PGN ở Tổng quan.</small>
+      )}
       {status && <small role="status">{status}</small>}
     </div>
   )
 }
 
-function GameReview({ game }) {
+function GameReview({ game, userId }) {
   const { rows, white, black } = game
-  const engine = useScan(game)
+  const engine = useScan(game, userId)
   const { scans } = engine
   const [cursor, setCursor] = useState(game.cursor)
   const [flipped, setFlipped] = useState(false)
@@ -61,6 +65,12 @@ function GameReview({ game }) {
   const [line, setLine] = useState(null)
   const [attempt, setAttempt] = useState(null)
   const [after, setAfter] = useState(false)
+  const [side, setSide] = useState('')
+  const [drill, setDrill] = useState(null)
+  const lastError = drill && drill.index + 1 === drill.plies.length
+  useEffect(() => {
+    if (!window.matchMedia?.('(min-width:960px)').matches && window.scrollY > 36) window.scrollTo(0, 0)
+  }, [cursor, Boolean(line), attempt !== null])
   const row = rows[cursor]
   const grades = useMemo(() => rows.map((_, i) => Review.grade(rows, scans, i)), [scans, rows])
   const g = grades[cursor]
@@ -79,6 +89,7 @@ function GameReview({ game }) {
   function jump(i) {
     setCursor(Math.max(0, Math.min(rows.length - 1, i)))
     setTab('move')
+    setDrill(null)
     setAttempt(null)
     setLine(null)
     setAfter(false)
@@ -90,6 +101,17 @@ function GameReview({ game }) {
     setFlipped(rows[i].m.color === 'b')
     setAttempt({ hint: false, error: '' })
     window.scrollTo(0, 0)
+  }
+  function practice(plies, index = 0) {
+    retry(plies[index])
+    setDrill({ plies, index, origin: drill?.origin ?? cursor, orientation: drill?.orientation ?? flipped })
+  }
+  function leavePractice() {
+    jump(drill?.origin ?? cursor)
+    if (drill) {
+      setTab('summary')
+      setFlipped(drill.orientation)
+    }
   }
   function show(index, start = 0) {
     const value = scan.lines[index]
@@ -138,18 +160,39 @@ function GameReview({ game }) {
         e.preventDefault()
         advance((line?.ply ?? cursor) + (e.key === 'ArrowLeft' ? -1 : 1))
       }
-      if (e.key === 'Escape') jump(cursor)
+      if (e.key === 'Escape') leavePractice()
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   })
   return (
-    <div className="cb-work">
+    <div className="cb-work cb-review">
       <div className="cb-column cb-game">
-        <div className="cb-line cb-heading">
-          <strong>{flipped ? white : black}</strong>
-          <small>{flipped ? 'Trắng' : 'Đen'}</small>
-          <button onClick={() => setFlipped((v) => !v)}>Xoay bàn</button>
+        <div className="cb-players">
+          <span title={white}>
+            <i aria-label="Trắng" />
+            {white}
+          </span>
+          <span title={black}>
+            <i aria-label="Đen" />
+            {black}
+          </span>
+          <b title="Điểm cho Trắng">{attempt ? 'Tập lại' : Review.label(evaluation)}</b>
+          <button aria-label="Xoay bàn" title="Xoay bàn" onClick={() => setFlipped((v) => !v)}>
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m16 3 4 4-4 4M4 7h16M8 13l-4 4 4 4M4 17h16" />
+            </svg>
+          </button>
         </div>
         <div className="cb-evaluated">
           <div
@@ -169,11 +212,6 @@ function GameReview({ game }) {
             onIllegal={() => setAttempt({ ...attempt, error: 'Nước không hợp lệ. Hãy thử lại.' })}
           />
         </div>
-        <div className="cb-line cb-heading">
-          <strong>{flipped ? black : white}</strong>
-          <small>{flipped ? 'Đen' : 'Trắng'}</small>
-          <b>{attempt ? 'Tập lại' : Review.label(evaluation)}</b>
-        </div>
         {line ? (
           <Navigator
             cursor={line.ply}
@@ -184,9 +222,6 @@ function GameReview({ game }) {
         ) : (
           !attempt && rows.length > 1 && <Navigator cursor={cursor} last={rows.length - 1} jump={advance} />
         )}
-        {!attempt && !line && rows.length > 1 && (
-          <MoveStrip rows={rows} grades={grades} cursor={cursor} jump={jump} />
-        )}
       </div>
       <div className="cb-column">
         <article className="cb-panel cb-report">
@@ -195,23 +230,41 @@ function GameReview({ game }) {
               <button aria-pressed={tab === 'move'} onClick={() => setTab('move')}>
                 Nước đi
               </button>
+              <button aria-pressed={tab === 'sheet'} onClick={() => setTab('sheet')}>
+                Biên bản
+              </button>
               <button aria-pressed={tab === 'summary'} onClick={() => setTab('summary')}>
-                Tổng quan · {grades.filter(Boolean).length}/{rows.length - 1}
+                Tổng quan
               </button>
             </div>
           )}
-          {tab === 'summary' ? (
-            <Summary game={game} grades={grades} scans={scans} cursor={cursor} jump={jump} retry={retry} />
+          {tab === 'sheet' ? (
+            <ScoreSheet rows={rows} grades={grades} cursor={cursor} jump={jump} />
+          ) : tab === 'summary' ? (
+            <Summary
+              game={game}
+              grades={grades}
+              scans={scans}
+              cursor={cursor}
+              jump={jump}
+              retry={retry}
+              side={side}
+              setSide={setSide}
+              practice={practice}
+            />
           ) : attempt ? (
             <div className="cb-message">
-              <span className="cb-kicker">Tập lại · {before.turn === 'w' ? 'Trắng' : 'Đen'} đi</span>
+              <span className="cb-kicker">
+                {drill ? `Ôn lỗi ${drill.index + 1}/${drill.plies.length}` : 'Tập lại'} ·{' '}
+                {before.turn === 'w' ? 'Trắng' : 'Đen'} đi
+              </span>
               <h2>Tìm nước mạnh nhất</h2>
               <p role="status">{attempt.error || 'Chọn quân rồi chạm ô đến, hoặc kéo quân trên bàn.'}</p>
               <div className="cb-actions">
                 <button onClick={() => setAttempt({ ...attempt, hint: !attempt.hint })}>
                   {attempt.hint ? 'Ẩn gợi ý' : 'Gợi ý'}
                 </button>
-                <button onClick={() => jump(cursor)}>Trở về ván</button>
+                <button onClick={leavePractice}>{drill ? 'Dừng ôn' : 'Trở về ván'}</button>
               </div>
             </div>
           ) : (
@@ -223,11 +276,23 @@ function GameReview({ game }) {
                       {line.index === -1 ? 'Chiếu hết' : 'Biến ' + (line.index + 1)} ·{' '}
                       {Review.label(line.value)}
                     </span>
-                    <button onClick={() => jump(cursor)}>Trở về ván</button>
+                    <button onClick={leavePractice}>{drill ? 'Về tổng quan' : 'Trở về ván'}</button>
                   </div>
-                  {line.solved && (
-                    <div className="cb-win" role="status">
-                      <span>✓</span>Tìm đúng nước!
+                  {(line.solved || drill) && (
+                    <div className="cb-line cb-drill">
+                      <div className="cb-win" role="status">
+                        <span>✓</span>
+                        {lastError
+                          ? `Đã sửa đủ ${drill.plies.length} lỗi!`
+                          : drill
+                            ? `Đã sửa ${drill.index + 1}/${drill.plies.length} lỗi`
+                            : 'Tìm đúng nước!'}
+                      </div>
+                      {drill && !lastError && (
+                        <button className="cb-main" onClick={() => practice(drill.plies, drill.index + 1)}>
+                          Lỗi tiếp theo →
+                        </button>
+                      )}
                     </div>
                   )}
                   <p>Dùng hai nút mũi tên để đi qua từng nước trong biến.</p>
@@ -240,25 +305,32 @@ function GameReview({ game }) {
                   </div>
                 </div>
               ) : (
-                <div className="cb-message" key={cursor}>
-                  <span className="cb-kicker">{row.terminal?.end || row.op || game.title}</span>
-                  <h2>
-                    {row.title} {badge && <Badge kind={g.kind} />}
-                  </h2>
+                <div className="cb-message cb-verdict" key={cursor} aria-live="polite">
+                  <div className="cb-title">
+                    <h2>{row.title}</h2>
+                    {badge && (
+                      <>
+                        <Badge kind={g.kind} />
+                        <b>{badge[0]}</b>
+                      </>
+                    )}
+                  </div>
                   {g ? (
                     <>
-                      <h3>{badge[0]}</h3>
                       <p>{explain(g, rows)}</p>
                       <div className="cb-line cb-metric">
                         <strong>
                           {Review.label(g.best)} → {Review.label(g.actual)}
                         </strong>
                         <small>
-                          −{g.loss.toFixed(1)} điểm % · Chính xác {g.accuracy.toFixed(1)}%
+                          {g.loss >= 0.05 ? 'Giảm ' + g.loss.toFixed(1) + ' điểm % · ' : ''}Chính xác{' '}
+                          {g.accuracy.toFixed(1)}%
                         </small>
                       </div>
                       <div className="cb-actions">
-                        <button onClick={() => retry(cursor)}>{g.exact ? 'Tập lại' : 'Thử sửa'}</button>
+                        <button className="cb-retry" onClick={() => retry(cursor)}>
+                          {g.exact ? 'Tập lại' : 'Thử sửa'}
+                        </button>
                         <button
                           onClick={() => {
                             setAfter(false)
@@ -300,6 +372,7 @@ function GameReview({ game }) {
               <CandidateLines base={base} scan={scan} show={show} selected={line?.index} />
             </>
           )}
+          {!attempt && !line && tab === 'move' && row.op && <small className="cb-opening">{row.op}</small>}
           {((!attempt && !line) || engine.progress) && !(rows.length === 1 && row.terminal) && (
             <EngineControls engine={engine} cursor={cursor} size={rows.length} />
           )}
@@ -327,9 +400,16 @@ function GameReview({ game }) {
 }
 
 function Analysis({ state }) {
+  const { user } = useSession()
+  const navigation = useNavigationType()
   const [data, setData] = useState(() => {
     try {
-      return { game: prepareGame(state?.moves ? state : samples[0]), id: 1 }
+      return {
+        game: prepareGame(
+          state?.moves ? { ...state, autoReview: state.autoReview && navigation === 'PUSH' } : samples[0],
+        ),
+        id: 1,
+      }
     } catch {
       return { id: 0, error: 'Không đọc được ván này. Hãy kiểm tra biên bản.' }
     }
@@ -350,13 +430,15 @@ function Analysis({ state }) {
     <StudyLayout>
       <header className="cb-header cb-line">
         <h1>Phân tích</h1>
-        <small>{data.game?.title}</small>
+        <small title={data.game?.title}>{data.game?.title}</small>
         <button onClick={() => setPicker(!picker)} aria-expanded={picker}>
           Mở ván ▾
         </button>
       </header>
       {picker && <SourcePanel open={open} close={() => setPicker(false)} error={data.error} />}
-      {data.game && <GameReview game={data.game} key={data.id} />}
+      {data.game && (
+        <GameReview game={data.game} userId={user?.id} key={data.id + '-' + (user?.id ?? 'guest')} />
+      )}
     </StudyLayout>
   )
 }

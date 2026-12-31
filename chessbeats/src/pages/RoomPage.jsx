@@ -1,3 +1,4 @@
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
 import ReactionIcon from '../components/ReactionIcon.jsx'
 import { t as translate } from "../i18n/locale.js";
@@ -522,9 +523,10 @@ function Room({
           </Typography>
           <Typography color="text.secondary" sx={{ mt: 1 }}>{translate(REASON_LABELS[result?.reason] || result?.reason)}</Typography>
           <Chip label={translate(result?.result)} color="primary" sx={{ mt: 2, fontWeight: 900 }} />
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3 }}>
-            {translate(myColor && <Button variant="contained" onClick={() => actions.rematch().then(r => !r.ok && setToast(r.error))} disabled={room.rematchVotes?.includes(user.id)}>{translate("Tái đấu")}</Button>)}
-            <Button component={Link} to="/history" variant="outlined">History</Button>
+          <DeepReviewLink moves={moves} white={seatName('w')} black={seatName('b')} result={result?.result} variant="contained" fullWidth sx={{ mt: 2.5 }} />
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 1.5 }}>
+            {translate(myColor && <Button variant="outlined" onClick={() => actions.rematch().then(r => !r.ok && setToast(r.error))} disabled={room.rematchVotes?.includes(user.id)}>{translate("Tái đấu")}</Button>)}
+            <Button component={Link} to="/history" variant="outlined">{translate('History')}</Button>
           </Stack>
           <Button size="small" color="inherit" onClick={() => {
             setShowOver(false);

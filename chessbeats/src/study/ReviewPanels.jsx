@@ -110,22 +110,52 @@ export function Badge({ kind }) {
     </span>
   )
 }
-export function MoveStrip({ rows, cursor, jump, grades }) {
-  const strip = useRef(null)
+export function ScoreSheet({ rows, grades, cursor, jump }) {
+  const active = useRef(null)
   useEffect(() => {
-    const bar = strip.current
-    const item = bar?.children[cursor]
-    if (item) bar.scrollLeft = item.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2
+    const item = active.current
+    if (!item) return
+    const list = item.closest('.cb-sheet')
+    list.scrollTop = item.offsetTop - (list.clientHeight - item.offsetHeight) / 2
   }, [cursor])
+  const pairs = []
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i]
+    if (pairs.at(-1)?.num !== row.num) pairs.push({ num: row.num })
+    pairs.at(-1)[row.m.color] = i
+  }
   return (
-    <div ref={strip} className="cb-strip" aria-label="Biên bản ván đấu">
-      {rows.map((row, i) => (
-        <button key={i} aria-pressed={cursor === i} onClick={() => jump(i)}>
-          {row.title}
-          {grades[i] && <Badge kind={grades[i].kind} />}
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="cb-sheet-label">
+        <span>#</span>
+        <span>Trắng</span>
+        <span>Đen</span>
+      </div>
+      <div className="cb-sheet" aria-label="Biên bản ván đấu">
+        {pairs.map((pair) => (
+          <div key={pair.num}>
+            <small>{pair.num}</small>
+            {['w', 'b'].map((side) => {
+              const i = pair[side],
+                g = grades[i]
+              return i ? (
+                <button
+                  key={i}
+                  aria-pressed={i === cursor}
+                  ref={i === cursor ? active : null}
+                  onClick={() => jump(i)}
+                >
+                  {rows[i].m.san}
+                  {g && <Badge kind={g.kind} />}
+                </button>
+              ) : (
+                <span key={side} />
+              )
+            })}
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
 export function Navigator({ cursor, last, jump, label }) {
@@ -176,9 +206,9 @@ function Chart({ scans, cursor, jump }) {
     </svg>
   )
 }
-export function Summary({ game, grades, scans, cursor, jump, retry }) {
+export function Summary({ game, grades, scans, cursor, jump, retry, side, setSide, practice }) {
   const stats = ['w', 'b'].map((c) => Review.stats(grades, c))
-  const [side, setSide] = useState('')
+
   const errors = grades
     .filter((g) => g && (!side || g.move.color === side) && Review.errors.includes(g.kind))
     .sort((a, b) => b.loss - a.loss)
@@ -189,7 +219,8 @@ export function Summary({ game, grades, scans, cursor, jump, retry }) {
         {stats.map((s, i) => (
           <div key={i}>
             <small>
-              {i ? 'Đen' : 'Trắng'} · {i ? game.black : game.white}
+              {i ? 'Đen' : 'Trắng'}
+              {i ? game.black !== 'Đen' && ' · ' + game.black : game.white !== 'Trắng' && ' · ' + game.white}
             </small>
             <strong>
               {s.accuracy}
@@ -209,7 +240,11 @@ export function Summary({ game, grades, scans, cursor, jump, retry }) {
           <option value="b">Đen</option>
         </select>
       </div>
-      {!errors.length && (
+      {errors.length > 0 ? (
+        <button className="cb-main" onClick={() => practice(errors.map((g) => g.i))}>
+          Luyện {errors.length} lỗi →
+        </button>
+      ) : (
         <p>{n ? 'Chưa có lỗi trong các lượt đã chấm.' : 'Hãy chấm ván để tìm nước cần ôn.'}</p>
       )}
       <div className="cb-errors">

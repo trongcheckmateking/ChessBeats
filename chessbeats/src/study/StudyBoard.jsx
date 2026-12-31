@@ -6,6 +6,13 @@ import { ChessPiece, classicPieces } from '../components/ClassicPieces.jsx'
 import { useLanguage } from '../i18n/locale.js'
 import './study.css'
 
+const coordinate = { fontSize: 'clamp(9px, 2.7cqw, 14px)', fontWeight: 740, lineHeight: 1 }
+const notation = {
+  darkSquareNotationStyle: { color: '#fffde9', textShadow: '0 1px 2px #31532a' },
+  lightSquareNotationStyle: { color: '#47662b', textShadow: '0 1px 1px #fffef0' },
+  alphaNotationStyle: { ...coordinate, bottom: 1, right: 2 },
+  numericNotationStyle: { ...coordinate, top: 2, left: 2 },
+}
 export function StudyLayout({ children }) {
   const mode = useTheme().palette.mode
   const en = useLanguage() === 'en'
@@ -111,6 +118,7 @@ export default function StudyBoard({
     <div className="cb-board">
       <SmoothChessboard
         options={{
+          notation,
           pieces: classicPieces,
           position: fen,
           squareStyles: styles,

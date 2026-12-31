@@ -1,3 +1,4 @@
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
 import { t as translate } from "../i18n/locale.js";
 import { classicPieces, ChessPiece } from '../components/ClassicPieces.jsx';
@@ -108,7 +109,7 @@ export default function PlayPage() {
   const opening = useMemo(() => detectOpening(history), [historyKey]);
 
   const blackLabel = opponentMode === 'human'
-    ? 'Guest player'
+    ? translate('Người chơi 2')
     : opponentMode === 'easy'
       ? translate('Máy (Dễ)')
       : opponentMode === 'medium'
@@ -664,7 +665,7 @@ export default function PlayPage() {
 
               <Divider />
 
-              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} reviewPlayers={{ white: translate('Bạn'), black: opponentMode === 'human' ? 'Guest' : `AI (${opponentMode})` }} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
+              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} reviewPlayers={{ white: translate('Bạn'), black: blackLabel }} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
               {isFinished && <Divider />}
 
               <Box sx={{ p: 1.2 }}>
@@ -779,9 +780,10 @@ export default function PlayPage() {
           <Typography color="text.secondary" sx={{ mt: 1 }}>{translate(outcome.reason)}</Typography>
           <Chip label={translate(outcome.result)} color="primary" sx={{ mt: 2, fontWeight: 900 }} />
 
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3 }}>
-            <Button variant="contained" onClick={resetGame}>{translate("Chơi ván mới")}</Button>
-            <Button component={Link} to="/history" variant="outlined">History</Button>
+          <DeepReviewLink moves={history} white={translate('Bạn')} black={blackLabel} result={outcome.result} variant="contained" fullWidth sx={{ mt: 2.5 }} />
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 1.5 }}>
+            <Button variant="outlined" onClick={resetGame}>{translate("Chơi ván mới")}</Button>
+            <Button component={Link} to="/history" variant="outlined">{translate('History')}</Button>
           </Stack>
           <Button size="small" color="inherit" onClick={() => {
             setShowGameOver(false);

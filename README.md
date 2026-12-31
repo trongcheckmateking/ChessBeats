@@ -4,6 +4,13 @@ Chơi cờ cùng bạn bè trong phòng trực tuyến, trò chuyện và nghe n
 
 [Hướng dẫn cài đặt](chessbeats/README.md) · [Kiến trúc hệ thống](chessbeats/ARCHITECTURE.md) · [Mã nguồn](chessbeats/)
 
+## Học và phân tích
+
+- **Học cờ** có 36 bài tiếng Việt từ luật cơ bản đến tàn cuộc nâng cao, kèm hướng dẫn cho giáo viên và 1.200 thế thực hành.
+- **Phân tích** dùng Stockfish 19 Lite trên thiết bị để chấm nước, xem biến, tập sửa sai và tải PGN có chú thích. Có thể mở từ lịch sử hoặc sau khi ván kết thúc.
+
+[Xem cách dùng trong lớp, chuyển tiến độ từ MyChess và đọc điểm phân tích](chessbeats/README.md#học-cờ-và-phân-tích-sâu)
+
 ## Chạy trên máy cá nhân
 
 Cài Node.js từ phiên bản 22.13.0 và npm. Mở terminal tại thư mục gốc của repo rồi chạy các lệnh sau.

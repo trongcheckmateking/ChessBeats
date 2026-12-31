@@ -26,6 +26,23 @@ Các chức năng chính:
 
 Stockfish chạy trên thiết bị người dùng, không phải API phân tích bên ngoài. Đánh giá nước đi phụ thuộc giới hạn độ sâu/thời gian tính toán. Dự án chưa cung cấp đăng nhập Google OAuth hoặc xác minh SMS.
 
+### Học cờ và phân tích sâu
+
+**Học cờ** ở `/learn` có 6 chương. Học viên chạm ô, đi quân theo từng bước, xem nước đáp và trả lời câu hỏi cuối bài. Các bài về khai cuộc, trung cuộc và tàn cuộc có sơ đồ, mũi tên và phần **Ghi chú giảng dạy**. Dùng **Giải thế** ở `/learn/puzzles` để luyện 30 chủ đề, mỗi chủ đề có 40 thế. Khi đi sai, thế cờ được đưa vào danh sách ôn cho tới khi giải đúng.
+
+**Chuyển tiến độ từ MyChess v7** bằng cách xuất tệp JSON tiến độ ở bản cũ. Mở **Học cờ → Tiến độ trên thiết bị → Nhập tệp JSON**. ChessBeats chỉ gộp số bài đã học, thế đã giải và thế cần ôn. Mỗi bài hoàn thành được tính một lần, 20 XP cho bài học và 5 XP cho thế cờ. Dữ liệu nằm trong trình duyệt, tách theo tài khoản và hồ sơ khách. Dùng **Tải tiến độ** trước khi đổi thiết bị hoặc xóa dữ liệu trình duyệt.
+
+**Phân tích sâu** ở `/analysis` mở được từ lịch sử, màn xem lại và ván đã kết thúc. Trang này dùng các quân cờ và bản Stockfish đi kèm ChessBeats. Nút phân tích trong phòng online chỉ hiện sau khi ván kết thúc.
+
+1. Chọn **Mở ván** để dán PGN, FEN, tải tệp, chọn ván mẫu hoặc tìm biến khai cuộc theo tên tiếng Anh hay mã ECO. Giới hạn mỗi ván là 600 lượt đi và tệp nhập là 100 KB.
+2. Chọn **Chấm cả ván** hoặc **Chấm nước này**. Với FEN, chọn **Phân tích thế**. Bốn mức đặt độ sâu tối đa 10, 14, 18 và 20, với ngân sách thời gian lần lượt 0,5, 1,8, 6,5 và 16 giây mỗi thế. Máy có thể dừng sớm hơn. Kết quả hiển thị độ sâu thực tế và tối đa ba biến.
+3. Chọn **Xem nước hay** rồi dùng hai phím mũi tên để đi từng bước. **Thử sửa** đưa bàn về trước nước sai. Trong **Tổng quan**, lọc lỗi theo màu quân hoặc tải PGN có chú thích để dùng trong lớp. Kết quả chấm thuộc phiên xem hiện tại, hãy xuất trước khi đổi ván.
+4. Để minh họa cho lớp, chọn **Đòn đánh vào f7**, quan sát nước 3…Nf6 rồi thử 3…g6. Ván Opera cho thấy nước thí hậu 16.Qb8+ và cách chiếu hết sau khi đối thủ nhận hậu.
+
+Các nhãn và điểm chính xác là ước tính riêng của ChessBeats. Chế độ nhanh ngay dưới bàn chơi dùng sai lệch điểm quân. Phân tích sâu quy đổi điểm máy thành cơ hội thắng ước tính, ưu tiên so sánh các nước ở cùng một thế. Mốc giảm 5, 10 và 20 điểm phần trăm tương ứng với chưa chính xác, sai lầm và sai lầm nghiêm trọng. Các trường hợp chiếu hết, bỏ lỡ, khai cuộc và nước bắt buộc được xét riêng. Nhãn **Thiên tài** đòi hỏi một nước thí quân nổi bật có biến nhận quân được xác nhận. Nước bắt buộc không tính vào độ chính xác chung.
+
+Nội dung bài học, lời giải và hai ván mẫu được chuyển từ MyChess v7. Dữ liệu bài tập lấy từ [Lichess Open Database](https://database.lichess.org/#puzzles). Danh mục 3.865 biến khai cuộc lấy từ [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings). Cả hai nguồn dữ liệu dùng CC0. Dữ liệu tĩnh trong `src/study/data` được nạp cùng từng trang. Tệp máy cờ và thông tin giấy phép nằm trong `public/engine`.
+
 ## 2. Yêu cầu môi trường
 
 - Node.js **từ 22.13.0 trở lên** và npm.

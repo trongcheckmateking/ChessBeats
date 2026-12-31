@@ -1,3 +1,4 @@
+import SaveReview from './SaveReview.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Review, parseNotation, searchOpenings, annotatedPgn } from './analysis.js'
@@ -206,7 +207,7 @@ function Chart({ scans, cursor, jump }) {
     </svg>
   )
 }
-export function Summary({ game, grades, scans, cursor, jump, retry, side, setSide, practice }) {
+export function Summary({ game, grades, scans, cursor, jump, retry, side, setSide, practice, book }) {
   const stats = ['w', 'b'].map((c) => Review.stats(grades, c))
 
   const errors = grades
@@ -241,9 +242,20 @@ export function Summary({ game, grades, scans, cursor, jump, retry, side, setSid
         </select>
       </div>
       {errors.length > 0 ? (
-        <button className="cb-main" onClick={() => practice(errors.map((g) => g.i))}>
-          Luyện {errors.length} lỗi →
-        </button>
+        <div className="cb-actions cb-bulk">
+          <button className="cb-main" onClick={() => practice(errors.map((g) => g.i))}>
+            Luyện {errors.length} lỗi →
+          </button>
+          <SaveReview
+            key={side}
+            book={book}
+            rows={game.rows}
+            grades={grades}
+            scans={scans}
+            indices={errors.map((g) => g.i)}
+            bulk
+          />
+        </div>
       ) : (
         <p>{n ? 'Chưa có lỗi trong các lượt đã chấm.' : 'Hãy chấm ván để tìm nước cần ôn.'}</p>
       )}

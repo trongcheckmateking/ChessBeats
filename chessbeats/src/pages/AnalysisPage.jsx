@@ -1,3 +1,6 @@
+import { useNotebook } from '../study/useNotebook.js'
+import { eligible } from '../study/notebook.js'
+import SaveReview from '../study/SaveReview.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { useSession } from '../context/SessionContext.jsx'
@@ -58,6 +61,7 @@ function EngineControls({ engine, cursor, size }) {
 function GameReview({ game, userId }) {
   const { rows, white, black } = game
   const engine = useScan(game, userId)
+  const book = useNotebook(userId)
   const { scans } = engine
   const [cursor, setCursor] = useState(game.cursor)
   const [flipped, setFlipped] = useState(false)
@@ -136,11 +140,7 @@ function GameReview({ game, userId }) {
       })
       return true
     }
-    const equivalent = scan.lines.findIndex(
-      (v) =>
-        v.pv[0] === move.lan &&
-        (v.mate || g.best.mate ? v.mate === g.best.mate : Math.abs(v.value - g.best.value) < 12),
-    )
+    const equivalent = scan.lines.findIndex((v) => v.pv[0] === move.lan && eligible(v, g.best))
     if (equivalent >= 0) {
       show(equivalent, 1)
       return true
@@ -251,6 +251,7 @@ function GameReview({ game, userId }) {
               side={side}
               setSide={setSide}
               practice={practice}
+              book={book}
             />
           ) : attempt ? (
             <div className="cb-message">
@@ -359,6 +360,16 @@ function GameReview({ game, userId }) {
                   )}
                 </div>
               )}
+              {!line && (g || (!cursor && analysis && !analysis.end)) && (
+                <SaveReview
+                  key={cursor}
+                  rows={rows}
+                  grades={grades}
+                  scans={scans}
+                  book={book}
+                  indices={[cursor]}
+                />
+              )}
               {!line && cursor > 0 && g && !row.terminal && (
                 <div className="cb-tabs cb-small">
                   <button aria-pressed={!after} onClick={() => setAfter(false)}>
@@ -371,6 +382,11 @@ function GameReview({ game, userId }) {
               )}
               <CandidateLines base={base} scan={scan} show={show} selected={line?.index} />
             </>
+          )}
+          {book.warning && (
+            <p className="cb-warning" role="alert">
+              {book.warning}
+            </p>
           )}
           {!attempt && !line && tab === 'move' && row.op && <small className="cb-opening">{row.op}</small>}
           {((!attempt && !line) || engine.progress) && !(rows.length === 1 && row.terminal) && (
@@ -406,7 +422,9 @@ function Analysis({ state }) {
     try {
       return {
         game: prepareGame(
-          state?.moves ? { ...state, autoReview: state.autoReview && navigation === 'PUSH' } : samples[0],
+          state?.moves
+            ? { ...state, autoReview: state.autoReview && navigation === 'PUSH' }
+            : samples[state?.demo === 'f7' ? 1 : 0],
         ),
         id: 1,
       }

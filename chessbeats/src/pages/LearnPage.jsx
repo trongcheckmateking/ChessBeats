@@ -1,3 +1,5 @@
+import Notebook from '../study/Notebook.jsx'
+import { useNotebook } from '../study/useNotebook.js'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChessPiece } from '../components/ClassicPieces.jsx'
@@ -157,7 +159,9 @@ function PuzzleMap({ progress }) {
   )
 }
 
-function Learn({ mode, storageKey }) {
+function Learn({ mode, storageKey, userId }) {
+  const book = useNotebook(userId)
+  const due = book.cards.filter((c) => c.due <= book.today).length
   const { id: value } = useParams()
   const id = Number(value)
   const [params] = useSearchParams()
@@ -182,11 +186,30 @@ function Learn({ mode, storageKey }) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [value, mode, attempt])
+  const header = (
+    <header className="cb-header cb-line cb-learning-nav">
+      <h1>Học cờ</h1>
+      <span className="cb-kicker">{count(progress.lessons) * 20 + count(progress.done) * 5} XP</span>
+      <nav className="cb-tabs">
+        <Link to="/learn" aria-current={mode === 'lesson' ? 'page' : undefined}>
+          Lộ trình
+        </Link>
+        <Link to="/learn/puzzles" aria-current={mode === 'puzzle' ? 'page' : undefined}>
+          Giải thế
+        </Link>
+        <Link to="/learn/review" aria-current={mode === 'review' ? 'page' : undefined}>
+          Sổ ôn{!!due && <span className="cb-due-count">{due}</span>}
+        </Link>
+      </nav>
+    </header>
+  )
   const exercise = Number.isInteger(id) && id > 0 && id <= (mode === 'lesson' ? lessons : numbers).length
   return (
     <StudyLayout>
       {warning && <p role="alert">{warning}</p>}
-      {exercise ? (
+      {mode === 'review' ? (
+        <Notebook book={book} header={header} />
+      ) : exercise ? (
         <Exercise
           key={[mode, id, group, attempt].join('/')}
           mode={mode}
@@ -198,18 +221,7 @@ function Learn({ mode, storageKey }) {
         />
       ) : (
         <>
-          <header className="cb-header cb-line">
-            <h1>Học cờ</h1>
-            <span className="cb-kicker">{count(progress.lessons) * 20 + count(progress.done) * 5} XP</span>
-            <nav className="cb-tabs">
-              <Link to="/learn" aria-current={mode === 'lesson' ? 'page' : undefined}>
-                Lộ trình
-              </Link>
-              <Link to="/learn/puzzles" aria-current={mode === 'puzzle' ? 'page' : undefined}>
-                Giải thế
-              </Link>
-            </nav>
-          </header>
+          {header}
           {value && <p role="alert">Không tìm thấy bài số này. Hãy chọn lại trong danh sách.</p>}
           {mode === 'lesson' ? <CourseMap progress={progress} /> : <PuzzleMap progress={progress} />}
           <ProgressTools progress={progress} update={update} />
@@ -222,5 +234,5 @@ function Learn({ mode, storageKey }) {
 export default function LearnPage({ mode = 'lesson' }) {
   const { user } = useSession()
   const key = 'chessbeats:study:1:' + (user?.id || 'guest')
-  return <Learn key={key} mode={mode} storageKey={key} />
+  return <Learn key={key} userId={user?.id} mode={mode} storageKey={key} />
 }

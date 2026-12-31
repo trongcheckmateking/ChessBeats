@@ -46,6 +46,17 @@ Các nhãn và điểm chính xác là ước tính riêng của ChessBeats. Ch�
 
 Nội dung bài học, lời giải và hai ván mẫu được chuyển từ MyChess v7. Dữ liệu bài tập lấy từ [Lichess Open Database](https://database.lichess.org/#puzzles). Danh mục 3.865 biến khai cuộc lấy từ [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings). Cả hai nguồn dữ liệu dùng CC0. Dữ liệu tĩnh trong `src/study/data` được nạp cùng từng trang. Tệp máy cờ và thông tin giấy phép nằm trong `public/engine`.
 
+### Sổ ôn và phiếu bài tập
+
+Mở **Học cờ → Sổ ôn** ở `/learn/review`. Khi sổ còn trống, **Thử ván mẫu** đưa bạn tới thế phòng thủ ô f7. Trong **Phân tích**, chọn một nước đã chấm rồi bấm **Lưu vào Sổ ôn** để giữ thế trước nước đi. Muốn lấy nhiều lỗi cùng lúc, vào **Tổng quan**, lọc theo bên rồi chọn **Lưu … lỗi**. Với thế FEN, phân tích thế trước khi lưu.
+
+- **Ôn ngay** mở lần lượt các thế đến hạn. Học viên tìm nước đầu tiên. Chọn từng nước trong biến mẫu sau khi giải để xem các nước đáp. Có thể quay lại phân tích để kiểm tra bằng Stockfish.
+- **Lịch ôn** tính theo ngày trên thiết bị. Mỗi lần tự giải đúng khi đến hạn sẽ hẹn sau 1, 3, 7, 14 rồi 30 ngày. Đi sai, xin gợi ý hoặc để sau đưa thế về lịch hôm nay. Luyện đúng sớm không làm tăng mức. Kết quả cuối buổi tách số thế tự giải và số cần luyện lại.
+- **Giao bài** cho phép chọn từ 1 đến 12 thế, đặt tên phiếu và tải bài tập JSON. Bản in A4 đặt tối đa 6 bàn cờ trên mỗi trang, hướng bên đến lượt đi về phía học viên. Chọn **In kèm trang đáp án** khi cần bản dành cho giáo viên.
+- **Nhập bài tập** nhận tệp JSON ChessBeats đến 64 KB. Chọn **Làm bài vừa nhập** để luyện đúng thứ tự trong tệp. Bài trùng giữ nguyên lịch ôn. Tệp chỉ chứa tiêu đề, thế xuất phát và các biến đáp án. Ứng dụng kiểm tra nước đi hợp lệ khi nhập, còn chất lượng lời giải tùy thuộc người soạn. Dùng phiếu in không kèm đáp án nếu cần kiểm tra trên lớp.
+
+Sổ lưu tối đa 150 thế trong trình duyệt theo tài khoản hoặc hồ sơ khách. Tệp bài tập có đáp án nên phù hợp để tự luyện. Lịch ôn nằm riêng trên thiết bị và không đi kèm tệp tiến độ MyChess hay tệp bài tập.
+
 ## 2. Yêu cầu môi trường
 
 - Node.js **từ 22.13.0 trở lên** và npm.
@@ -233,7 +244,7 @@ Chạy tại thư mục có `package.json`, sau khi đã cài thư viện:
 | `npm run test:durability` | Kiểm thử dữ liệu bền vững và các luồng liên quan |
 | `npm run email:check` | Kiểm tra kết nối/đăng nhập SMTP theo `.env` |
 | `npm run test:e2e` | Kiểm thử tích hợp; cần một development server chạy riêng |
-| `npm run test:study-browser` | Build ứng dụng rồi dùng Chromium để thử học, giải thế, phân tích, sửa lỗi, dừng và tiếp tục chấm, tải PGN và mở lại từ lịch sử |
+| `npm run test:study-browser` | Build ứng dụng rồi dùng Chromium để thử học, giải thế, phân tích, sửa lỗi, dừng và tiếp tục chấm, tải PGN, mở lại từ lịch sử và giao bài giữa hai phiên trình duyệt |
 
 Chạy `npx playwright install chromium` một lần trước bài kiểm thử trình duyệt hoặc đặt `CHROMIUM_EXECUTABLE` tới Chromium có sẵn. Bài thử tự mở máy chủ nội bộ, dùng Stockfish thật và mô phỏng chạm với các chiều rộng 320, 360, 390 px cùng màn hình máy tính 1.366 px. Đặt biến `SCREENSHOT_DIR` khi cần ảnh kiểm tra bố cục. Vẫn cần kiểm tra hiệu năng trên điện thoại thật.
 

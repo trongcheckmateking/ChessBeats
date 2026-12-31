@@ -119,6 +119,7 @@ export default function App() {
             <Route path="/room/:roomId" element={<RoomPage />} />
             <Route path="/play" element={<PlayPage />} />
             <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn/review" element={<LearnPage mode="review" />} />
             <Route path="/learn/lesson/:id" element={<LearnPage mode="lesson" />} />
             <Route path="/learn/puzzles/:id?" element={<LearnPage mode="puzzle" />} />
             <Route path="/analysis" element={<AnalysisPage />} />

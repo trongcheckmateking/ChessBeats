@@ -329,3 +329,41 @@
     padding-inline: 6px;
   }
 }
+.cb-bulk > * {
+  flex: 1 1 auto;
+}
+.cb-bulk > .cb-main {
+  padding-inline: 12px;
+}
+.cb-study .cb-save button,
+.cb-save a {
+  font-size: 14px;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  color: var(--green);
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.cb-study .cb-save button {
+  background: transparent;
+}
+.cb-save a {
+  background: var(--wash);
+  animation: cb-saved 0.2s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cb-saved {
+    from {
+      opacity: 0.35;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

@@ -8,7 +8,7 @@
     "build": "vite build",
     "check": "npm run qa",
     "test:static": "node tests/static-qa.mjs",
-    "test:core": "node --test tests/core.test.mjs tests/room.test.mjs tests/ui-utils.test.mjs tests/stockfish.test.mjs tests/stockfish-engine.test.mjs tests/performance.test.mjs tests/move-review.test.mjs tests/review-render.test.mjs tests/study.test.mjs tests/study-render.test.mjs",
+    "test:core": "node --test tests/core.test.mjs tests/room.test.mjs tests/ui-utils.test.mjs tests/stockfish.test.mjs tests/stockfish-engine.test.mjs tests/performance.test.mjs tests/move-review.test.mjs tests/review-render.test.mjs tests/study.test.mjs tests/notebook.test.mjs tests/study-render.test.mjs",
     "qa": "npm run test:static && npm run test:core && npm run build",
     "dev:server": "node --env-file-if-exists=.env --watch server/index.js",
     "dev:client": "vite",

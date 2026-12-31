@@ -1,5 +1,8 @@
 import { ChessPiece } from './ClassicPieces.jsx'
 const paths = {
+ book:'M2 4q4-2 9 1v15q-5-3-9-1Zm20 0q-4-2-9 1v15q5-3 9-1Z',
+ chart:'M2 3h2v16h18v2H2Zm3 11 5-6 4 3 4-5h-3V4h7v7h-2V7l-6 7-4-3-4 5Z',
+ more:'M5 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4Zm7 0a2 2 0 1 1 0 4 2 2 0 1 1 0-4Zm7 0a2 2 0 1 1 0 4 2 2 0 1 1 0-4Z',
  '⌂':'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',
  '⚡':'m13 2-9 12h7l-1 8 10-13h-7Z',
  '♪':'M10 4v12a3 3 0 1 1-2-3V5l12-3v12a3 3 0 1 1-2-3V5Z',

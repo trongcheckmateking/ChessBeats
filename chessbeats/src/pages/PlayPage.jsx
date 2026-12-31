@@ -664,7 +664,7 @@ export default function PlayPage() {
 
               <Divider />
 
-              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
+              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} reviewPlayers={{ white: translate('Bạn'), black: opponentMode === 'human' ? 'Guest' : `AI (${opponentMode})` }} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
               {isFinished && <Divider />}
 
               <Box sx={{ p: 1.2 }}>

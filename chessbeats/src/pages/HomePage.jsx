@@ -13,6 +13,8 @@ const features = [
   ['pawn', 'Play Chess', 'Bàn cờ tương tác với AI Bot 3 cấp độ hoặc 2 người, nhận diện khai cuộc ECO, thanh đánh giá thế cờ và gợi ý nước đi.', '/play'],
   ['♪', 'Music & Lyrics', 'Nghe nhạc local hoặc nạp kho nhạc mẫu, visualizer sóng âm và lời .LRC/.TXT chạy đồng bộ karaoke.', '/music'],
   ['▥', 'Dashboard', 'Theo dõi số ván, thắng/thua/hòa, tỷ lệ thắng theo màu quân và hoạt động gần đây.', '/dashboard'],
+  ['book', 'Học cờ', '36 bài học từng bước và 1.200 thế cờ theo chủ đề.', '/learn'],
+  ['chart', 'Phân tích', 'Chấm ván bằng Stockfish, xem biến hay và tập sửa sai.', '/analysis'],
   ['↺', 'History', 'Replay từng nước bằng phím mũi tên, lọc kết quả, sao chép PGN và tải file ván đấu.', '/history'],
   ['⇄', translate('Phòng thí nghiệm'), 'Đo trực tiếp HTTP so với WebSocket và xem số liệu máy chủ được đẩy mỗi giây.', '/lab']
 ];

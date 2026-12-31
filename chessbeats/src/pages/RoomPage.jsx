@@ -425,7 +425,7 @@ function Room({
                             </button>))}
                         </Box>))}
                     </Box>
-                    {finished && <><Divider /><Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={moves} result={result?.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jump} initialRows={analysisRows} /></Box></>}
+                    {finished && <><Divider /><Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={moves} reviewPlayers={{ white: seatName('w'), black: seatName('b') }} result={result?.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jump} initialRows={analysisRows} /></Box></>}
                     <Divider />
                     <Box className="review-controls">
                       <Stack direction="row" spacing={0.8} justifyContent="center">

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { memo, useEffect, useRef, useState } from 'react'
 import { Alert, Box, Button, Card, CardContent, Chip, LinearProgress, Stack, Typography } from '@mui/material'
 import { Chess } from 'chess.js'
@@ -10,7 +11,7 @@ const DEPTH = 10
 const MAX_PLIES = 100
 const moveUci = (move) => `${move.from}${move.to}${move.promotion || ''}`
 
-function GameAnalysis({ sanMoves, result, onRowsChange, activePly, onSelectPly, initialRows = [] }) {
+function GameAnalysis({ sanMoves, reviewPlayers, result, onRowsChange, activePly, onSelectPly, initialRows = [] }) {
   useLanguage()
   const callbacks = useRef({ onRowsChange, onSelectPly })
   callbacks.current = { onRowsChange, onSelectPly }
@@ -113,9 +114,10 @@ function GameAnalysis({ sanMoves, result, onRowsChange, activePly, onSelectPly, 
           {busy ? 'Dừng' : rows.length ? 'Phân tích lại' : 'Phân tích ván'}
         </Button>
       </Stack>
+      {reviewPlayers && <Button sx={{ mt: 1 }} size="small" fullWidth variant="outlined" component={Link} to="/analysis" state={{ ...reviewPlayers, moves: sanMoves, ply: activePly, result }}>{t('Phân tích sâu')}</Button>}
       {busy && <Box sx={{ mt: 1 }}><LinearProgress variant="determinate" value={progress} /><Typography variant="caption" color="text.secondary">Đang xem {rows.length}/{sanMoves.length} nước · {progress}%</Typography></Box>}
       {error && <Alert severity="warning" sx={{ mt: 1 }}>{error}</Alert>}
-      {sanMoves.length > MAX_PLIES && <Alert severity="info" sx={{ mt: 1 }}>Ván dài hơn {MAX_PLIES} nước; chưa chạy để tránh làm thiết bị xử lý quá lâu.</Alert>}
+      {sanMoves.length > MAX_PLIES && <Alert severity="info" sx={{ mt: 1 }}>Ván dài hơn {MAX_PLIES} lượt. Chọn Phân tích sâu để xem toàn bộ ván.</Alert>}
       <Typography variant="caption" display="block" sx={{ mt: 1 }}>{t("Bấm một nước hoặc dùng nút lùi/tiến để xem ký hiệu trên quân vừa đi.")}</Typography>
       <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', mt: 0.75 }}>
         {Object.entries(MOVE_BADGES).map(([title, badge]) => <Chip key={title} size="small" label={`${badge.symbol} ${t(title)}`} sx={{ color: badge.color, fontWeight: 700 }} />)}

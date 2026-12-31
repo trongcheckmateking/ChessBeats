@@ -1,20 +1,23 @@
+import { useState } from 'react'
 import UiIcon from './UiIcon.jsx'
 import LanguageSwitch from './LanguageSwitch.jsx'
 import { t as label } from '../i18n/locale.js'
 import { t as translate } from "../i18n/locale.js";
-import { Box, Button, Divider, IconButton, Typography } from '@mui/material';
+import { Box, Button, Divider, Menu, MenuItem, Typography } from '@mui/material';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import PawnMark from './PawnMark.jsx';
 import ConnectionChip from './ConnectionChip.jsx';
 import { useSession } from '../context/SessionContext.jsx';
-const navItems = [['⌂', 'Home', '/'], ['⚡', 'Online', '/online'], ['♙', 'Play', '/play'], ['♪', 'Music', '/music'], ['⇄', 'Lab', '/lab'], ['▥', 'Dashboard', '/dashboard'], ['↺', 'History', '/history']];
+const navItems = [['⌂', 'Home', '/'], ['⚡', 'Online', '/online'], ['♙', 'Play', '/play'], ['book', 'Học cờ', '/learn'], ['chart', 'Phân tích', '/analysis'], ['♪', 'Music', '/music'], ['⇄', 'Lab', '/lab'], ['▥', 'Dashboard', '/dashboard'], ['↺', 'History', '/history']];
 export default function AppLayout({
   darkMode,
   onToggleTheme
 }) {
   const { user, logout } = useSession();
   const navigate = useNavigate();
+  const [anchor, setAnchor] = useState(null)
+  const closeMenu = () => setAnchor(null)
   return <Box sx={{
     minHeight: '100vh'
   }}>
@@ -76,13 +79,22 @@ export default function AppLayout({
       </Box>
 
       <Box className="mobile-bottom-nav">
-        {translate(navItems.map(([icon, label, to]) => <Button key={to} component={NavLink} to={to} color="inherit" className="mobile-nav-button">
+        {translate(navItems.slice(0, 5).map(([icon, label, to]) => <Button key={to} component={NavLink} to={to} color="inherit" className="mobile-nav-button">
             <span className="mobile-nav-icon"><UiIcon name={icon} /></span>
             <span>{translate(label)}</span>
           </Button>))}
-        <IconButton onClick={onToggleTheme} color="inherit" className="mobile-theme-button">
-          <UiIcon name={darkMode ? '☀' : '☾'} />
-        </IconButton>
+        <Button className="mobile-nav-button" aria-haspopup="menu" aria-expanded={Boolean(anchor)} onClick={event => setAnchor(event.currentTarget)}>
+          <span className="mobile-nav-icon"><UiIcon name="more" /></span><span>{label('Thêm')}</span>
+        </Button>
+        <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={closeMenu} anchorOrigin={{ vertical:'top', horizontal:'right' }} transformOrigin={{ vertical:'bottom', horizontal:'right' }}>
+          {navItems.slice(5).map(([icon, title, to]) => <MenuItem key={to} component={Link} to={to} onClick={closeMenu} sx={{ gap: 1.5 }}>
+            <UiIcon name={icon} size={19} /> {label(title)}
+          </MenuItem>)}
+          <Divider />
+          <MenuItem onClick={() => { closeMenu(); navigate(user ? '/account' : '/online') }}>{label(user ? 'Tài khoản' : 'Đăng nhập')}</MenuItem>
+          <MenuItem onClick={() => { onToggleTheme(); closeMenu() }}>{label(darkMode ? 'Light mode' : 'Dark mode')}</MenuItem>
+          <Box sx={{ px:2, py:1 }}><LanguageSwitch /></Box>
+        </Menu>
       </Box>
     </Box>;
 }

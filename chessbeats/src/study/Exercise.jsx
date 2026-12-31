@@ -6,7 +6,7 @@ import lessons from './data/lessons.json'
 import paths from './data/path.json'
 import frames from './data/frames.json'
 import course from './data/course.json'
-import puzzles from './data/puzzles.json'
+import puzzles from './data/puzzles.json' with { type: 'json' }
 import themes from './data/themes.json'
 import notes from './data/notes.json'
 

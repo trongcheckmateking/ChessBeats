@@ -1,0 +1,1532 @@
+[
+ [
+  [
+   "Tìm cột e dưới chân bàn, rồi đếm đến hàng 2. Tốt e2 nằm ngay trước vua Trắng. Bốn ô được khoanh là trung tâm.",
+   [
+    "d4",
+    "e4",
+    "d5",
+    "e5"
+   ]
+  ],
+  [
+   "Tốt đi qua e3 tới e4. Từ đây nó kiểm soát hai ô chéo phía trước, dù nó chỉ đi thẳng khi không bắt quân.",
+   [
+    "e4d5",
+    "e4f5"
+   ]
+  ],
+  [
+   "Đen cũng tiến tốt hai ô. Hai tốt chặn nhau trên cột e, nên cả hai đều không thể tiến thêm ngay.",
+   [
+    "e4",
+    "e5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Từ d4, đi hai cột về phía f và một hàng tới hàng 5. Mã nhảy thẳng đến ô cuối hình chữ L.",
+   [
+    "f5",
+    "d4"
+   ]
+  ],
+  [
+   "Nhìn tám ô quanh mã f5. Quân cản nằm giữa không làm mã mất đường nhảy.",
+   [
+    "d4",
+    "d6",
+    "e3",
+    "e7",
+    "g3",
+    "g7",
+    "h4",
+    "h6"
+   ]
+  ],
+  [
+   "Vua đen bước một ô chéo đến d7. Mã f5 khống chế d6 và e7 nhưng không chạm được d7.",
+   [
+    "d7",
+    "f5d6",
+    "f5e7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tốt c7 chỉ cách hàng cuối một bước. Phong thành quân nào để chiếu dọc hàng 8?",
+   [
+    "c8",
+    "h8"
+   ]
+  ],
+  [
+   "Hậu mới xuất hiện tại c8. Dọc đường đến vua h8 không có vật cản, nên đây là một nước chiếu.",
+   [
+    "c8h8"
+   ]
+  ],
+  [
+   "Vua Đen chạy sang g7. Bây giờ nhìn tốt e4, nó có thể bắt chéo tốt đen nào?",
+   [
+    "e4d5"
+   ]
+  ],
+  [
+   "Tốt Trắng đổi cột khi bắt quân. Dấu x trong exd5 cho biết tốt cột e đã bắt ở d5.",
+   [
+    "d5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Nhìn vua đen ở h8. Muốn đặt hậu sát vua, trước tiên hãy kiểm tra vua Trắng có bảo vệ được ô g7 không.",
+   [
+    "f6g7",
+    "g7"
+   ]
+  ],
+  [
+   "Hậu g7 chiếu, khóa cả g8 và h7. Vua Đen không thể bắt hậu vì vua Trắng giữ g7. Đó là chiếu hết.",
+   [
+    "g7h8",
+    "f6g7",
+    "h7",
+    "g8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Đen vừa đi d7–d5. Tốt e5 có đúng một lượt để bắt qua đường. Ô đến là d6, dù tốt đen đứng ở d5.",
+   [
+    "d5",
+    "d6"
+   ]
+  ],
+  [
+   "Tốt Trắng nằm ở d6 và tốt đen d5 đã được nhấc ra. Tốt c7 của Đen có thể bắt lại.",
+   [
+    "c7d6",
+    "d5"
+   ]
+  ],
+  [
+   "Tốt Đen từ c7 bắt lại ở d6. Bây giờ Trắng cần dọn hai ô giữa vua và xe h1.",
+   [
+    "f1",
+    "g1"
+   ]
+  ],
+  [
+   "Mã ra f3, ô g1 đã trống. Tượng vẫn còn ở f1 nên Trắng chưa thể nhập thành.",
+   [
+    "g1",
+    "f1"
+   ]
+  ],
+  [
+   "Mã đen lên f6. Trắng kiểm tra lại xem e1, f1 và g1 có bị quân đen tấn công hay không.",
+   [
+    "e1",
+    "f1",
+    "g1"
+   ]
+  ],
+  [
+   "Tượng rời f1, để trống đường giữa vua và xe. Vua đến g1, còn xe sẽ đến f1.",
+   [
+    "e1g1",
+    "h1f1"
+   ]
+  ],
+  [
+   "Sau khi Đen đi e6, đường nhập thành vẫn an toàn. Hãy di chuyển vua trước.",
+   [
+    "e1g1",
+    "h1f1"
+   ]
+  ],
+  [
+   "Một nước đổi vị trí hai quân. Vua đứng ở g1, xe ở f1. Trên biên bản ghi O-O.",
+   [
+    "f1",
+    "g1"
+   ]
+  ]
+ ],
+ [
+  [
+   "Hai tốt f và g đã rời vị trí ban đầu. Kiểm tra đường h4–e1, đặc biệt là hai ô g3 và f2.",
+   [
+    "h4e1",
+    "g3",
+    "f2"
+   ]
+  ],
+  [
+   "Hậu chiếu dọc đường chéo trống. Vua không có ô chạy, Trắng cũng không bắt hoặc chắn được hậu.",
+   [
+    "h4e1"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tìm quân Đen mà mã c3 có thể bắt. Sau đó đếm xem ngoài hai vua, bên nào còn quân nào.",
+   [
+    "d5"
+   ]
+  ],
+  [
+   "Mã lấy được hậu nhưng không còn quân nào khác để phối hợp chiếu hết. Ván cờ hòa ngay do thế chết.",
+   [
+    "d5",
+    "e1",
+    "e8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Hai mục tiêu là vua e8 và xe a8. Hãy tìm một ô từ đó mã có thể đánh tới cả hai.",
+   [
+    "e8",
+    "a8"
+   ]
+  ],
+  [
+   "Mã c7 chiếu vua và đồng thời tấn công xe. Đen phải giải quyết nước chiếu trước.",
+   [
+    "c7e8",
+    "c7a8"
+   ]
+  ],
+  [
+   "Vua đã tránh sang d7. Xe a8 vẫn nằm trong tầm của mã và vua không giữ được nó.",
+   [
+    "c7a8"
+   ]
+  ],
+  [
+   "Trắng lấy được xe. Bài toán tiếp theo là tìm đường đưa mã ra khỏi góc an toàn.",
+   [
+    "a8",
+    "c7",
+    "b6"
+   ]
+  ]
+ ],
+ [
+  [
+   "Từ tượng b5, dóng đường chéo tới vua e8. Mã c6 đứng chắn trên đường đó.",
+   [
+    "b5e8",
+    "c6"
+   ]
+  ],
+  [
+   "Tốt d5 công mã. Nếu mã nhảy khỏi c6 thì vua e8 bị chiếu, vì vậy mã chưa thể đi.",
+   [
+    "b5e8",
+    "d5c6"
+   ]
+  ],
+  [
+   "Vua thoát đường ghim. Mã lại được phép nhảy nhưng Trắng đã đến lượt đi.",
+   [
+    "d5c6"
+   ]
+  ],
+  [
+   "Tốt ăn mã rồi chiếu vua d7. Tượng b5 còn bảo vệ chính tốt c6.",
+   [
+    "b5c6",
+    "c6d7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Vua e8 và hậu h8 cùng hàng. Đưa xe đến đầu kia của hàng để ép vua tránh đi.",
+   [
+    "e8",
+    "h8"
+   ]
+  ],
+  [
+   "Xe a8 đang chiếu. Hậu h8 nằm sau vua, chưa thể chắn ở b8, c8 hay d8 vì vua cản đường.",
+   [
+    "a8e8",
+    "h8"
+   ]
+  ],
+  [
+   "Vua xuống d7. Đường từ xe tới hậu bây giờ đã thông.",
+   [
+    "a8h8"
+   ]
+  ],
+  [
+   "Xe lấy hậu. Mấu chốt của đòn xiên là buộc quân trước rời đường rồi lấy quân sau.",
+   [
+    "h8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tượng e4 che đường của xe e1. Tìm ô mà khi tượng dời tới, chính nó cũng chiếu vua.",
+   [
+    "e1e8",
+    "c6"
+   ]
+  ],
+  [
+   "Hai đường chiếu cùng mở tới e8. Đen phải đi vua vì chắn một đường vẫn còn đường kia.",
+   [
+    "e1e8",
+    "c6e8"
+   ]
+  ],
+  [
+   "Vua sang f7 thoát cả hai đường. Hãy kiểm tra: xe giữ cột e, còn tượng nhìn d7 và e8.",
+   [
+    "c6e8",
+    "e1e6",
+    "f7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Các tốt f7, g7 và h7 đang bịt lối lui của chính vua Đen. Tìm ô xâm nhập của xe Trắng.",
+   [
+    "f7",
+    "g7",
+    "h7"
+   ]
+  ],
+  [
+   "Xe khóa hàng 8. Không quân Đen nào chắn được ở f8, vua cũng không thể xuống hàng 7.",
+   [
+    "e8g8",
+    "f7",
+    "g7",
+    "h7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tượng f1 cần ra khỏi đường nhập thành. Tìm ô vừa kiểm soát d5 vừa nhắm f7.",
+   [
+    "f7",
+    "d5"
+   ]
+  ],
+  [
+   "Tượng c4 nhắm tốt f7 qua d5 và e6. Chỉ có vua đen giữ tốt này ở hình hiện tại.",
+   [
+    "c4f7"
+   ]
+  ],
+  [
+   "Đen phát triển tượng đối xứng. Tốt f2 của Trắng cũng cần được để mắt tới.",
+   [
+    "c5f2"
+   ]
+  ],
+  [
+   "Tốt c3 kiểm soát d4, chuẩn bị cho tốt d tiến lên. Đổi lại, mã b1 mất ô c3.",
+   [
+    "c3d4",
+    "b1"
+   ]
+  ],
+  [
+   "Mã đen f6 đánh e4. Trước khi mở trung tâm, Trắng muốn củng cố tốt này.",
+   [
+    "f6e4"
+   ]
+  ],
+  [
+   "Tốt d3 giữ e4 và mở đường cho tượng c1. Mã b1 có thể đi qua d2.",
+   [
+    "d3e4",
+    "b1d2"
+   ]
+  ],
+  [
+   "Đen củng cố e5. Vua Trắng có đường sang g1 và xe h1 sẽ đứng ở f1.",
+   [
+    "e1g1",
+    "h1f1"
+   ]
+  ],
+  [
+   "Vua an toàn hơn và xe tham gia cuộc chơi. Lúc này mới cân nhắc đẩy d4.",
+   [
+    "g1",
+    "f1",
+    "d4"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tốt d4 và d5 chặn nhau. Trắng có thể dùng tốt c để thách thức trung tâm từ bên cạnh.",
+   [
+    "d5"
+   ]
+  ],
+  [
+   "Tốt c4 đánh d5. Đen có thể bắt nhưng cũng có thể tăng cường bảo vệ.",
+   [
+    "c4d5"
+   ]
+  ],
+  [
+   "Tốt e6 giữ d5 và mở đường cho tượng f8. Tượng c8 lại bị hạn chế.",
+   [
+    "e6d5",
+    "c8"
+   ]
+  ],
+  [
+   "Mã c3 thêm một đòn đánh vào d5. Đếm lại số quân đang giữ và công ô này.",
+   [
+    "c3d5",
+    "c4d5"
+   ]
+  ],
+  [
+   "Mã f6 bảo vệ d5. Đường từ tượng c1 qua d2, e3, f4 tới g5 vẫn trống.",
+   [
+    "f6d5",
+    "c1g5"
+   ]
+  ],
+  [
+   "Tượng g5 nhắm mã f6, sau nó là hậu d8. Đây là ghim tương đối.",
+   [
+    "g5d8",
+    "f6"
+   ]
+  ],
+  [
+   "Tượng đen đến e7, che thêm cho hậu. Mã f6 có thể rời đi mà không làm lộ hậu.",
+   [
+    "e7",
+    "f6"
+   ]
+  ],
+  [
+   "Trắng củng cố d4 sau khi đã đưa tượng c1 ra ngoài hàng tốt.",
+   [
+    "e3d4",
+    "g5"
+   ]
+  ],
+  [
+   "Đen nhập thành. Tốt c4 và d5 vẫn đang căng thẳng, chưa bên nào phải đổi ngay.",
+   [
+    "g8",
+    "f8",
+    "c4",
+    "d5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Đẩy tốt d để thách thức tốt c5 của Đen. Hãy hình dung cột nào sẽ trống tốt mỗi bên sau khi đổi.",
+   [
+    "d4",
+    "c5"
+   ]
+  ],
+  [
+   "Tốt d4 được mã f3 bảo vệ. Nếu Đen bắt, mã có thể lấy lại ở trung tâm.",
+   [
+    "f3d4"
+   ]
+  ],
+  [
+   "Tốt c5 ăn d4. Đen đã mất tốt trên cột c, Trắng không còn tốt trên cột d.",
+   [
+    "c5",
+    "d4"
+   ]
+  ],
+  [
+   "Mã Trắng đứng giữa bàn. Hai cột nửa mở lần lượt hướng tới tốt c2 và d6.",
+   [
+    "c2",
+    "d6"
+   ]
+  ],
+  [
+   "Mã f6 tấn công e4. Tìm nước phát triển một quân mới và giữ được tốt e4.",
+   [
+    "f6e4"
+   ]
+  ],
+  [
+   "Mã c3 bảo vệ e4. Trắng có hai mã đang hoạt động gần trung tâm.",
+   [
+    "c3e4",
+    "d4"
+   ]
+  ],
+  [
+   "Đen chơi biến Najdorf. Tốt a6 kiểm soát b5 và có thể hỗ trợ ...b5 sau này.",
+   [
+    "a6b5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Trước khi đẩy e6, Đen cần đưa tượng c8 ra ngoài chuỗi tốt. Đường chéo còn trống.",
+   [
+    "c8f5"
+   ]
+  ],
+  [
+   "Tượng ra f5. Bây giờ e6 không còn khóa nó ở cánh hậu.",
+   [
+    "f5",
+    "e6"
+   ]
+  ],
+  [
+   "Mã f3 hỗ trợ hai tốt trung tâm d4 và e5. Đen cần tìm cách gây áp lực vào gốc chuỗi.",
+   [
+    "f3d4",
+    "f3e5"
+   ]
+  ],
+  [
+   "Tốt e6 củng cố d5. Tượng f5 vẫn hoạt động ở phía ngoài hàng tốt.",
+   [
+    "e6d5",
+    "f5"
+   ]
+  ],
+  [
+   "Tượng Trắng rời f1, nhường đường nhập thành. Đen có thể phản công trung tâm ngay.",
+   [
+    "e1g1"
+   ]
+  ],
+  [
+   "Tốt c5 gây áp lực lên d4, nơi đang đỡ tốt e5. Một tốt có thể đi hai lần nếu mục đích thay đổi.",
+   [
+    "c5d4",
+    "d4e5"
+   ]
+  ],
+  [
+   "Trắng nhập thành trước khi giải quyết sức ép lên d4. Đếm cả những quân có thể bắt lại ở đó.",
+   [
+    "g1",
+    "d4"
+   ]
+  ]
+ ],
+ [
+  [
+   "Mã c6 giữ e5. Thay vì ăn tốt ngay, hãy gây áp lực lên quân bảo vệ nó.",
+   [
+    "c6e5"
+   ]
+  ],
+  [
+   "Tượng b5 tấn công mã c6. Tốt d7 còn đứng giữa mã và vua nên đây chưa phải ghim tuyệt đối.",
+   [
+    "b5c6",
+    "d7"
+   ]
+  ],
+  [
+   "Tốt a6 hỏi tượng định đổi hay lùi. Trắng muốn giữ cặp tượng.",
+   [
+    "a6b5"
+   ]
+  ],
+  [
+   "Tượng lùi về a4 nhưng vẫn nhìn mã c6 qua b5.",
+   [
+    "a4c6"
+   ]
+  ],
+  [
+   "Mã f6 công e4. Trắng ưu tiên đưa vua ra khỏi giữa bàn.",
+   [
+    "f6e4",
+    "e1g1"
+   ]
+  ],
+  [
+   "Nhập thành cũng là cách nhanh nhất để đưa xe h1 gần cột e.",
+   [
+    "f1",
+    "g1"
+   ]
+  ],
+  [
+   "Tượng e7 dọn ô f8 cho Đen nhập thành. Trắng có thể dùng xe bảo vệ e4.",
+   [
+    "f1e1",
+    "e4"
+   ]
+  ],
+  [
+   "Xe lên cột e và giữ tốt e4. Bây giờ hãy nhìn tốt cánh hậu của Đen.",
+   [
+    "e1e4"
+   ]
+  ],
+  [
+   "Tốt b5 tấn công tượng a4, được tốt a6 bảo vệ.",
+   [
+    "b5a4",
+    "a6b5"
+   ]
+  ],
+  [
+   "Tượng b3 nhìn f7 theo đường chéo dài. Trắng bảo toàn tượng qua hai lần bị đuổi.",
+   [
+    "b3f7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tượng c4 và hậu h5 cùng đánh f7. Đen phải xử lý đe dọa chiếu hết ngay lượt này.",
+   [
+    "c4f7",
+    "h5f7"
+   ]
+  ],
+  [
+   "Tốt g6 chặn đường chéo và tấn công hậu. Mã c6 vẫn đang giữ e5.",
+   [
+    "g6h5",
+    "c6e5"
+   ]
+  ],
+  [
+   "Hậu về f3 nhưng đổi sang tấn công theo cột f. Nguy cơ ở f7 vẫn còn.",
+   [
+    "f3f7",
+    "c4f7"
+   ]
+  ],
+  [
+   "Mã f6 chắn đường hậu. Trên cột f có vật cản nên hậu không thể bắt f7.",
+   [
+    "f3f6",
+    "f7"
+   ]
+  ],
+  [
+   "Trắng đưa mã ra e2 vì hậu đang chiếm f3. Hậu ra sớm có thể cản đường quân khác.",
+   [
+    "e2",
+    "f3"
+   ]
+  ],
+  [
+   "Tượng lên g7. Đen đã phát triển hai mã, một tượng và sẵn sàng nhập thành.",
+   [
+    "g7",
+    "e8g8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Đây là một phép thử sai lầm. Tốt c4 giữ d5, nhưng còn tốt đen nào có thể bắt mã ở đó?",
+   [
+    "c4d5",
+    "e6d5"
+   ]
+  ],
+  [
+   "Mã đến d5. Ô này nhìn có vẻ chắc nhưng tốt e6 vẫn còn quyền bắt.",
+   [
+    "e6d5"
+   ]
+  ],
+  [
+   "Tốt đen đã ăn mã. Trắng có thể bắt lại tốt nhưng mất một quân giá trị lớn hơn.",
+   [
+    "c4d5"
+   ]
+  ],
+  [
+   "Sau ba lượt đi, một mã đã đổi lấy một tốt. Hãy thử dời tốt e6 tới e5 trong hình ban đầu để so sánh.",
+   [
+    "d5",
+    "e5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Không có tốt nào trên cột d. Xe có thể đến hàng 7 trong một lượt để nhìn cả hai cánh.",
+   [
+    "d7",
+    "a7",
+    "f7"
+   ]
+  ],
+  [
+   "Xe công hai tốt. Vua g8 giữ f7 nhưng không thể bảo vệ a7 từ xa.",
+   [
+    "d7a7",
+    "d7f7",
+    "g8f7"
+   ]
+  ],
+  [
+   "Đen đẩy g6. Tốt a7 vẫn chưa được bảo vệ và đường từ d7 tới đó còn trống.",
+   [
+    "d7a7"
+   ]
+  ],
+  [
+   "Xe thu tốt và giữ hàng 7. So sánh số mục tiêu của xe ở a7 với lúc còn ở d1.",
+   [
+    "a7",
+    "f7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Quan sát tốt d5 của Đen. Nếu hai tốt c5 và d4 biến mất, Đen còn tốt ở cột bên cạnh d5 không?",
+   [
+    "d5",
+    "c5",
+    "d4"
+   ]
+  ],
+  [
+   "Trắng bắt c5. Đen phải dùng một quân khác để bắt lại vì tốt d5 không ăn ngang.",
+   [
+    "e7c5"
+   ]
+  ],
+  [
+   "Hậu đã lấy lại tốt c5. Không còn tốt đen nào ở cột c hoặc e để bảo vệ d5.",
+   [
+    "d5",
+    "d4"
+   ]
+  ],
+  [
+   "Tượng ra d3 và dọn đường nhập thành. Trắng có thể tính tới việc đưa mã f3 đến d4.",
+   [
+    "f3d4"
+   ]
+  ],
+  [
+   "Mã c6 kiểm soát d4, ô ngay trước tốt d5. Hai bên cùng muốn chiếm hoặc giữ ô này.",
+   [
+    "c6d4",
+    "f3d4"
+   ]
+  ],
+  [
+   "Sau nhập thành, hãy lập hai kế hoạch. Trắng muốn chặn d4, còn Đen tìm lúc đẩy d4.",
+   [
+    "d5d4",
+    "f3d4"
+   ]
+  ]
+ ],
+ [
+  [
+   "Hai tốt Trắng a và b đối đầu ba tốt Đen a, b, c. Trắng chuẩn bị đưa xe ra sau tốt b.",
+   [
+    "a2",
+    "b2",
+    "a7",
+    "b7",
+    "c6"
+   ]
+  ],
+  [
+   "Xe a1 sang b1, nhường cột a và hỗ trợ tốt b khi nó tiến lên.",
+   [
+    "b1b2"
+   ]
+  ],
+  [
+   "Tượng d6 hướng tới h2. Kế hoạch cánh hậu phải tính đến đe dọa quanh vua.",
+   [
+    "d6h2"
+   ]
+  ],
+  [
+   "Tốt b lên hàng 4. Nếu đến b5 nó có thể đổi lấy tốt c6.",
+   [
+    "b4b5",
+    "c6"
+   ]
+  ],
+  [
+   "Tốt a6 của Đen khống chế b5. Trắng cần thêm quân bảo vệ điểm tiến.",
+   [
+    "a6b5"
+   ]
+  ],
+  [
+   "Tốt a4 hỗ trợ b5. Sau khi đổi tốt, hãy kiểm tra xem c6 có trở thành mục tiêu lâu dài không.",
+   [
+    "a4b5",
+    "b5c6"
+   ]
+  ]
+ ],
+ [
+  [
+   "Thử cách thắng bằng hậu và xe rồi quay lại tìm nước ngắn hơn. Tượng c4 đang nhìn f7.",
+   [
+    "c4f7",
+    "e8"
+   ]
+  ],
+  [
+   "Hậu bắt f7 kèm chiếu. Vua không thể bắt hậu vì tượng c4 giữ ô đó.",
+   [
+    "c4f7",
+    "f7g8"
+   ]
+  ],
+  [
+   "Vua về h8. Đường dọc cột e trống, xe có thể đánh ngang từ e8.",
+   [
+    "e1e8",
+    "h8"
+   ]
+  ],
+  [
+   "Xe chiếu hết. Quay lại hình đầu, thử luôn Re8# để thấy nước ăn tốt thực ra không cần thiết.",
+   [
+    "e8h8",
+    "g7",
+    "h7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Trắng hơn một xe. Đổi hậu sẽ giảm đáng kể số nước chiếu đối phương có thể tạo ra.",
+   [
+    "d8",
+    "a8"
+   ]
+  ],
+  [
+   "Hậu Trắng chiếu ngang, xe a8 có thể bắt lại ở d8.",
+   [
+    "a8d8",
+    "d8g8"
+   ]
+  ],
+  [
+   "Hai hậu đã rời bàn. So sánh hai xe Trắng ở b1 và e1 với một xe Đen d8.",
+   [
+    "b1",
+    "e1",
+    "d8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Hãy dùng hậu khóa cột g trước. Để vua đen còn nước đi khi chưa thể chiếu hết.",
+   [
+    "g3",
+    "g8"
+   ]
+  ],
+  [
+   "Hậu chiếm cột g và nhốt vua trên cột h. Trắng vẫn cần đưa vua mình lại gần.",
+   [
+    "g3g8",
+    "h7"
+   ]
+  ],
+  [
+   "Vua Đen xuống h7. Vua Trắng có thể tới f6 để hỗ trợ hậu ở g6.",
+   [
+    "f5f6",
+    "g6"
+   ]
+  ],
+  [
+   "Vua f6 bảo vệ g6. Vua Đen vẫn có thể đi nên chưa có nguy cơ hòa bí ở lượt này.",
+   [
+    "f6g6",
+    "h6",
+    "h8"
+   ]
+  ],
+  [
+   "Vua chọn h6. Đặt hậu vào g6, nơi vua Trắng có thể bảo vệ hậu.",
+   [
+    "g3g6",
+    "f6g6"
+   ]
+  ],
+  [
+   "Hậu áp sát và chiếu hết. Vua đen không thể bắt hậu ở g6, cũng không thể đi dọc cột h.",
+   [
+    "f6g6",
+    "g6h6",
+    "h7",
+    "h5"
+   ]
+  ]
+ ],
+ [
+  [
+   "Nếu chiếu ngay ở a8, vua đen sẽ thoát qua h7. Hãy dùng vua mình kiểm soát ô đó trước.",
+   [
+    "h7",
+    "g6"
+   ]
+  ],
+  [
+   "Vua g6 khống chế ba ô hàng 7. Đen chỉ còn một nước vua hợp lệ.",
+   [
+    "f7",
+    "g7",
+    "h7",
+    "g8"
+   ]
+  ],
+  [
+   "Hai vua đối diện nhau. Xe có thể chiếu từ xa trên hàng cuối.",
+   [
+    "a1a8",
+    "f7",
+    "g7",
+    "h7"
+   ]
+  ],
+  [
+   "Xe cắt hàng 8, vua giữ hàng 7. Không có đường thoát giữa hai lớp khống chế.",
+   [
+    "a8g8",
+    "f7",
+    "g7",
+    "h7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tốt còn ba nước tới b8. So vị trí vua f4 với hình vuông có bốn góc b5, b8, e8, e5.",
+   [
+    "b5-b8-e8-e5",
+    "f4"
+   ]
+  ],
+  [
+   "Hình vuông thu lại sau b6. Vua Đen cần vào vùng này ngay để đuổi kịp.",
+   [
+    "b6-b8-d8-d6",
+    "f4"
+   ]
+  ],
+  [
+   "Vua e5 vẫn đứng ngoài. Đếm khoảng cách từ e5 tới b8 và số lượt còn lại của tốt.",
+   [
+    "b6-b8-d8-d6",
+    "e5"
+   ]
+  ],
+  [
+   "Chỉ còn một bước nữa. Từ e5, vua đen không thể áp sát ô b8 trong lượt tới.",
+   [
+    "b7-b8-c8-c7"
+   ]
+  ],
+  [
+   "Vua tới d6 quá muộn. Chú ý đường chéo từ ô phong cấp tới vua.",
+   [
+    "b8d6"
+   ]
+  ],
+  [
+   "Tốt phong hậu kèm chiếu. Vua ở d6 không thể bắt hậu vừa phong.",
+   [
+    "b8d6"
+   ]
+  ]
+ ],
+ [
+  [
+   "Hai vua đối diện qua e6. Đen đến lượt nên phải nhường một lối tiếp cận hàng 6.",
+   [
+    "d6",
+    "e6",
+    "f6"
+   ]
+  ],
+  [
+   "Vua Đen rời e7 sang d7. Vua Trắng có thể vượt qua phía cột f, chiếm ô f6.",
+   [
+    "e5f6"
+   ]
+  ],
+  [
+   "Vua Trắng đã giành một ô trọng yếu. Bây giờ có thể hộ tống tốt đi tiếp.",
+   [
+    "f6",
+    "e4"
+   ]
+  ],
+  [
+   "Vua Đen lui về e8. Tốt cần tiến lên, trong khi vua giữ các ô tiếp cận.",
+   [
+    "e4e5"
+   ]
+  ],
+  [
+   "Tốt tới e5 được vua f6 bảo vệ. Đừng đi vua quá xa tốt.",
+   [
+    "f6e5"
+   ]
+  ],
+  [
+   "Vua đen đến f8 đối diện vua Trắng. Một nước tốt cho phép Trắng giữ nguyên vua.",
+   [
+    "e5e6"
+   ]
+  ],
+  [
+   "Tốt trên e6 kiểm soát d7 và f7, ép vua phòng thủ phải ở phía sau.",
+   [
+    "e6d7",
+    "e6f7"
+   ]
+  ],
+  [
+   "Vua Đen quay lại e8. Trắng có thể đưa tốt tới e7 khi vua f6 đang giữ ô này.",
+   [
+    "f6e7"
+   ]
+  ],
+  [
+   "Nước e7 không chiếu. Vua e8 không thể ăn tốt nên phải rời ô phong cấp.",
+   [
+    "e8",
+    "f6e7"
+   ]
+  ],
+  [
+   "Vua d7 nhắm e7. Vua Trắng có thể giữ cả e7 lẫn e8 bằng cách tiến lên.",
+   [
+    "f7",
+    "e8"
+   ]
+  ],
+  [
+   "Vua f7 bảo vệ tốt e7 và ô e8. Tốt sẵn sàng phong cấp.",
+   [
+    "f7e7",
+    "f7e8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Ba tốt đối ba tốt. Đẩy tốt giữa để buộc một trong hai tốt biên rời cột.",
+   [
+    "a7",
+    "c7",
+    "b6"
+   ]
+  ],
+  [
+   "Cả hai tốt biên đều có thể bắt b6. Nhìn xem cột nào mở ra nếu tốt a bắt.",
+   [
+    "a7b6",
+    "c7b6"
+   ]
+  ],
+  [
+   "Cột a đã trống tốt đen nhưng tốt b7 vẫn có thể cản tốt a. Hãy kéo nó ra xa.",
+   [
+    "b7a6",
+    "c6"
+   ]
+  ],
+  [
+   "Tốt c6 là lần thí thứ hai. Nếu b7 ăn c6 thì tốt a5 sẽ có đường chạy.",
+   [
+    "b7c6",
+    "a6"
+   ]
+  ],
+  [
+   "Hai tốt đen đã bị kéo sang b6 và c6. Tốt a5 không còn bị cản ở phía trước.",
+   [
+    "a5a8"
+   ]
+  ],
+  [
+   "Tốt thông a6 chỉ còn hai bước. Đen không đủ thời gian để bắt kịp.",
+   [
+    "a6a8"
+   ]
+  ]
+ ],
+ [
+  [
+   "Vua h8 phải hướng tới cả tốt c6 và tốt h5. Một đường chéo giúp rút ngắn cả hai khoảng cách.",
+   [
+    "c6",
+    "h5"
+   ]
+  ],
+  [
+   "Từ g7, vua tiến lại gần cả hai cánh. Đen vẫn có thể đẩy tốt ngay.",
+   [
+    "g7f6",
+    "h5"
+   ]
+  ],
+  [
+   "Tốt h4 tiếp tục chạy. Đuổi thẳng theo cột h lúc này là quá chậm.",
+   [
+    "c6",
+    "h4"
+   ]
+  ],
+  [
+   "Vua f6 vừa hướng về e5, vừa có thể cứu tốt c nếu Đen chỉ lo đẩy tốt h.",
+   [
+    "f6e5",
+    "c6"
+   ]
+  ],
+  [
+   "Vua b6 đến gần tốt c6. Nước vua này cho Trắng thêm một lượt để truy đuổi.",
+   [
+    "b6c6",
+    "e5"
+   ]
+  ],
+  [
+   "Vua đứng ở ngã rẽ. Nếu Đen bắt tốt thì đi f4, nếu Đen đẩy h3 thì đi d6.",
+   [
+    "e5f4",
+    "e5d6"
+   ]
+  ],
+  [
+   "Đen đã dùng một lượt để bắt c6. Trắng chuyển hẳn sang đuổi tốt h.",
+   [
+    "e5f4",
+    "h4"
+   ]
+  ],
+  [
+   "Vua f4 sắp tới g3. Đen đẩy h3 vẫn không đủ nhanh.",
+   [
+    "f4g3",
+    "h3"
+   ]
+  ],
+  [
+   "Tốt h3 chỉ còn hai bước nhưng vua Trắng có đường đón ngay bên cạnh.",
+   [
+    "f4g3"
+   ]
+  ],
+  [
+   "Vua g3 đã bắt kịp. Nếu ...h2 thì Kxh2, hai vua còn lại hòa.",
+   [
+    "g3h3",
+    "g3h2"
+   ]
+  ]
+ ],
+ [
+  [
+   "Vua Trắng chắn ô phong của tốt d7. Chuẩn bị một điểm chắn trên hàng 4 trước khi rời d8.",
+   [
+    "d8",
+    "d4"
+   ]
+  ],
+  [
+   "Xe lên f4, sẵn sàng sang d4. Đây là điểm sẽ dùng để cắt chuỗi chiếu từ dưới.",
+   [
+    "f4d4"
+   ]
+  ],
+  [
+   "Xe Đen lùi xuống hàng 1 để chiếu từ xa. Vua Trắng chuẩn bị bước khỏi d8.",
+   [
+    "e7",
+    "d8"
+   ]
+  ],
+  [
+   "Vua e7 đã rời ô phong cấp. Đen có thể đuổi vua bằng các nước chiếu trên cột.",
+   [
+    "c1e1",
+    "d8"
+   ]
+  ],
+  [
+   "Xe e1 chiếu dọc cột e. Vua phải tránh chiếu mà không bỏ tốt d7.",
+   [
+    "e1e7",
+    "d6"
+   ]
+  ],
+  [
+   "Ở d6 vua vẫn bảo vệ tốt. Nó còn cách d4 hai hàng nên chưa thể đỡ cho xe chắn.",
+   [
+    "d6d7",
+    "d4"
+   ]
+  ],
+  [
+   "Xe d1 chiếu tiếp. Vua có thể đổi cột và giữ tốt từ e6.",
+   [
+    "d1d6",
+    "e6"
+   ]
+  ],
+  [
+   "Từ e6 vua giữ d7. Đích kế tiếp là d5 để tới gần điểm chắn d4.",
+   [
+    "e6d7",
+    "d5"
+   ]
+  ],
+  [
+   "Xe e1 lại chiếu. Lần này vua đã có thể tránh sang d5.",
+   [
+    "e1e6",
+    "d5"
+   ]
+  ],
+  [
+   "Vua d5 giữ d4. Bây giờ xe f4 có thể dựng cầu nếu Đen tiếp tục chiếu từ d1.",
+   [
+    "d5d4",
+    "f4d4"
+   ]
+  ],
+  [
+   "Xe d1 chiếu. Chọn ô giữa xe và vua mà cả vua lẫn xe Trắng đều kiểm soát.",
+   [
+    "d1d5",
+    "d4"
+   ]
+  ],
+  [
+   "Xe d4 chắn chiếu, được vua d5 bảo vệ. Đổi xe sẽ có lợi cho Trắng.",
+   [
+    "d5d4",
+    "d1d4"
+   ]
+  ],
+  [
+   "Xe Đen ăn xe kèm chiếu. Vua Trắng đứng đủ gần để bắt lại ngay.",
+   [
+    "d5d4"
+   ]
+  ],
+  [
+   "Hai xe rời bàn. Vua Đen ở g7 không kịp áp sát d8.",
+   [
+    "d7d8",
+    "g7"
+   ]
+  ],
+  [
+   "Kể cả tới f7, vua Đen vẫn cách ô d8 hai cột. Không cần thêm nước vua.",
+   [
+    "d7d8"
+   ]
+  ],
+  [
+   "Tốt đã phong hậu. Điểm mấu chốt là chuẩn bị xe ở f4 từ nước đầu tiên.",
+   [
+    "d8",
+    "d4"
+   ]
+  ]
+ ],
+ [
+  [
+   "Đen giữ hòa bằng cách ngăn vua Trắng vượt hàng 6. Hãy giữ xe trên hàng này cho tới khi tốt tiến.",
+   [
+    "a6h6",
+    "e8"
+   ]
+  ],
+  [
+   "Xe b6 khóa hàng 6. Vua f5 không thể tiến lên khi đường ngang còn trống.",
+   [
+    "b6h6"
+   ]
+  ],
+  [
+   "Tốt e6 đã tiến, lấy mất một ô trú của vua Trắng. Xe Đen cần chuyển ra phía sau để chiếu xa.",
+   [
+    "b6b1",
+    "e6"
+   ]
+  ],
+  [
+   "Xe tới b1. Hãy dự đoán vua Trắng sẽ lên cột nào rồi chuyển xe đến cột đó.",
+   [
+    "b1f1"
+   ]
+  ],
+  [
+   "Vua tới f6. Đường từ f1 lên f6 không có vật cản.",
+   [
+    "b1f1",
+    "f6"
+   ]
+  ],
+  [
+   "Xe chiếu trên cột f. Vua Trắng phải rời vị trí tích cực vừa chiếm.",
+   [
+    "f1f6"
+   ]
+  ],
+  [
+   "Vua chuyển sang e5. Đen có thể theo sang cột e với một nước chiếu khác.",
+   [
+    "f1e1",
+    "e5"
+   ]
+  ],
+  [
+   "Xe e1 tiếp tục chiếu từ xa. Tốt e6 không thể chắn vì nằm phía trước vua.",
+   [
+    "e1e5",
+    "e6"
+   ]
+  ],
+  [
+   "Vua sang d6. Đen vẫn đủ khoảng cách để chiếu dọc cột d.",
+   [
+    "e1d1",
+    "d6"
+   ]
+  ],
+  [
+   "Xe d1 đuổi vua ra khỏi hàng 6. Khi vua tiến gần xe, phải đánh giá lại thay vì lặp nước máy móc.",
+   [
+    "d1d6"
+   ]
+  ]
+ ],
+ [
+  [
+   "Tốt h6 muốn phong trên ô h8. So màu của ô h8 với màu đường chéo mà tượng c2 có thể đi.",
+   [
+    "c2",
+    "h8"
+   ]
+  ],
+  [
+   "Tượng ở b1 vẫn là tượng ô sáng, không thể chiếu vào h8. Vua đen có thể chờ ở g8.",
+   [
+    "b1",
+    "h8",
+    "g8"
+   ]
+  ],
+  [
+   "Vua g8 đứng cạnh ô phong. Tốt lên h7 sẽ chiếu nhưng lại cho Đen đường về h8.",
+   [
+    "h7",
+    "h8"
+   ]
+  ],
+  [
+   "Tốt h7 đánh g8. Ô h8 không bị tượng hoặc vua Trắng khống chế.",
+   [
+    "h7g8",
+    "h8"
+   ]
+  ],
+  [
+   "Đen trở về đúng góc. Vua Trắng giữ h7 nhưng không cách nào ép vua Đen rời h8 vĩnh viễn trong hình này.",
+   [
+    "h8",
+    "g6h7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Nếu phong hậu, hãy tính ...Rc4+ và Qxc4. Ô a2 sẽ bị khóa, gây hòa bí. Thử một quân khác.",
+   [
+    "c8",
+    "a2"
+   ]
+  ],
+  [
+   "Xe c8 vẫn dọa Ra8#. Nếu phải bắt xe ở c4, nó để ngỏ a2 cho vua đen.",
+   [
+    "c8a8",
+    "a2"
+   ]
+  ],
+  [
+   "Xe đen về a4 để canh cột a. Vua Trắng có thể vừa đánh xe vừa đe dọa chiếu hết.",
+   [
+    "a4",
+    "b3"
+   ]
+  ],
+  [
+   "Vua b3 tấn công xe a4 và bảo vệ các ô a2, b2. Trắng dọa Rc1# nếu Đen không ngăn cản.",
+   [
+    "b3a4",
+    "c8c1"
+   ]
+  ]
+ ],
+ [
+  [
+   "Mã f7 đang chắn đường chéo của hậu b3. Hãy mở đường cho hậu đồng thời dùng mã chiếu vua.",
+   [
+    "b3g8",
+    "f7"
+   ]
+  ],
+  [
+   "Mã h6 và hậu b3 cùng chiếu. Đen phải chạy vua, không thể dùng tốt ăn mã để thoát cả hai đường.",
+   [
+    "b3g8",
+    "h6g8"
+   ]
+  ],
+  [
+   "Vua đã về h8. Mã h6 bảo vệ g8 nên có thể đưa hậu tới đó kèm chiếu.",
+   [
+    "h6g8",
+    "b3g8"
+   ]
+  ],
+  [
+   "Vua không thể bắt hậu. Xe f8 buộc phải sang g8, tự bịt đường thoát của vua nhà.",
+   [
+    "f8g8",
+    "h6g8"
+   ]
+  ],
+  [
+   "Vua h8 bị xe và hai tốt vây quanh. Chỉ còn thiếu một nước mã chiếu không thể chắn.",
+   [
+    "g8",
+    "g7",
+    "h7",
+    "f7"
+   ]
+  ],
+  [
+   "Mã f7 chiếu hết. Vua không có ô chạy và xe g8 không thể ăn mã.",
+   [
+    "f7h8",
+    "g8",
+    "g7",
+    "h7"
+   ]
+  ]
+ ],
+ [
+  [
+   "Nhìn xe d1 và mã d7. Muốn đưa xe thứ hai vào cuộc, Trắng cần mở cột d bằng một chuỗi đổi quân.",
+   [
+    "d1d7",
+    "h1"
+   ]
+  ],
+  [
+   "Xe Trắng ăn mã, buộc Đen cân nhắc lấy lại bằng xe d8. Tượng b5 vẫn hướng tới d7.",
+   [
+    "d8d7",
+    "b5d7"
+   ]
+  ],
+  [
+   "Xe Đen đã tới d7. Đường từ xe Trắng h1 sang d1 hoàn toàn trống.",
+   [
+    "h1d1"
+   ]
+  ],
+  [
+   "Xe thứ hai chiếm cột d, phối hợp với tượng b5 để đánh xe d7.",
+   [
+    "d1d7",
+    "b5d7"
+   ]
+  ],
+  [
+   "Hậu rời e7. Đường từ tượng g5 tới d8 vẫn còn mã f6 chắn, cần buộc mã rời đi.",
+   [
+    "g5d8",
+    "f6"
+   ]
+  ],
+  [
+   "Tượng b5 ăn xe kèm chiếu. Nếu mã f6 bắt lại thì đường bảo vệ d8 sẽ mở.",
+   [
+    "d7e8",
+    "f6d7"
+   ]
+  ],
+  [
+   "Mã đến d7. Tượng g5 đã giữ d8, nhưng mã lại chặn đường xe d1. Hãy nhử mã đi lần nữa.",
+   [
+    "g5d8",
+    "d7"
+   ]
+  ],
+  [
+   "Hậu b8 chiếu. Mã d7 có thể bắt hậu, đổi lại nó phải nhường cột d.",
+   [
+    "b8e8",
+    "d7b8"
+   ]
+  ],
+  [
+   "Mã đã bị kéo đến b8. Xe Trắng có đường thẳng tới d8 và được tượng g5 bảo vệ.",
+   [
+    "d1d8",
+    "g5d8"
+   ]
+  ],
+  [
+   "Xe chiếu hết. Nếu bỏ tượng g5, vua Đen sẽ bắt được xe. Hãy lần lại đường chéo g5–d8 để thấy vai trò của tượng.",
+   [
+    "g5d8",
+    "d8e8"
+   ]
+  ]
+ ]
+]

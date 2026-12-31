@@ -1,0 +1,967 @@
+[
+ {
+  "i": 1,
+  "title": "Bàn cờ và tọa độ",
+  "f": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "m": [
+   "e2e4",
+   "e7e5"
+  ],
+  "s": "1. e4 e5",
+  "task": "Đưa tốt trước vua Trắng tiến hai ô. Gọi tên ô xuất phát và ô đến.",
+  "core": "Xoay bàn sao cho góc gần bên phải là ô sáng. Từ phía Trắng, các cột a đến h chạy từ trái sang phải, hàng 1 đến 8 đi từ gần ra xa. Đọc tên cột trước số hàng. Trắng đi trước, mỗi bên đi một nước luân phiên.",
+  "why": "Xếp hàng đầu theo thứ tự xe, mã, tượng, hậu, vua, tượng, mã, xe. Hậu đứng trên ô cùng màu với mình. Tám tốt che hàng phía trước. Tốt e2 đi qua e3 đến e4, Đen đáp e7 đến e5.",
+  "drill": "Một bạn đọc a1, h8, c6, f3, d5, bạn kia chạm ô. Đổi chỗ ngồi và làm lại. Sau đó trộn quân, thi xếp đúng cả bàn trong hai phút.",
+  "err": "Đọc từ phía người ngồi. Giữ nguyên tên ô khi xoay bàn, dùng d1 và e8 làm hai mốc.",
+  "q": "Hậu đen xuất phát ở đâu?",
+  "choices": [
+   "d8",
+   "e8",
+   "d1"
+  ],
+  "home": "Vẽ bàn 8 × 8, ghi tám cột và đặt bốn quân vua, hậu đúng ô. Tự kiểm bằng quy tắc màu ô.",
+  "t": "opening",
+  "prep": ""
+ },
+ {
+  "i": 2,
+  "title": "Xe, tượng, hậu và mã",
+  "f": "4k3/8/8/8/3N4/8/3P4/2B1K2R w - - 0 1",
+  "m": [
+   "d4f5",
+   "e8d7"
+  ],
+  "s": "1. Nf5 Kd7",
+  "task": "Dùng mã d4 đến một ô trên cột f, hàng 5. Có quân nào cản nó không?",
+  "core": "Xe đi thẳng theo hàng hoặc cột. Tượng đi chéo và luôn ở cùng màu ô. Hậu kết hợp hai đường đi ấy. Cả ba dừng trước quân mình và có thể bắt quân địch đầu tiên trên đường. Mã đi hai ô theo một trục rồi một ô theo trục kia, có thể nhảy qua quân.",
+  "why": "Mã d4 nhảy đến f5, đổi màu ô và khống chế e7, d6, d4, e3, g3, h4, h6, g7. Tượng c1 bị tốt d2 chặn ở một phía nhưng vẫn có đường đến b2 và a3.",
+  "drill": "Đặt lần lượt xe, tượng, hậu, mã ở d4 trên bàn trống. Đếm ô đến, rồi thêm tốt cùng màu ở d5 và đếm lại. Đổi mã ra a1 để so sánh.",
+  "err": "Cho hậu nhảy qua quân. Dùng ngón tay lần từng ô và dừng khi chạm vật cản đầu tiên.",
+  "q": "Trên bàn trống, mã ở a1 có mấy ô đến?",
+  "choices": [
+   "2",
+   "3",
+   "8"
+  ],
+  "home": "Ghi số ô đến từ d4 trên bàn trống cho cả bốn quân. Tìm đường mã a1 đến d4 trong hai lượt nhảy.",
+  "t": "fork",
+  "prep": ""
+ },
+ {
+  "i": 3,
+  "title": "Tốt, bắt quân và phong cấp",
+  "f": "7k/2P5/8/3p4/4P3/8/8/K7 w - - 0 1",
+  "m": [
+   "c7c8q",
+   "h8g7",
+   "e4d5"
+  ],
+  "s": "1. c8=Q+ Kg7 2. exd5",
+  "task": "Phong tốt c7 thành hậu kèm chiếu. Sau khi vua chạy, dùng tốt e4 bắt quân.",
+  "core": "Tốt Trắng tiến về hàng 8, tốt Đen về hàng 1. Tốt đi thẳng một ô trống, từ hàng xuất phát có thể đi hai ô nếu cả hai ô đều trống. Nó bắt chéo một ô về trước. Tới hàng cuối phải đổi ngay thành hậu, xe, tượng hoặc mã cùng màu.",
+  "why": "Hậu mới ở c8 chiếu dọc hàng 8. Khi vua rời h8 đến g7, tốt e4 có thể bắt chéo sang d5. Dấu x là bắt quân, dấu = ghi quân mới và dấu + báo chiếu.",
+  "drill": "Chơi chỉ với hai hàng tốt. Ai đưa được một tốt tới cuối trước thắng trò nhỏ. Chơi lại với một tốt bị chặn phía trước và nói rõ cách mở đường.",
+  "err": "Bắt thẳng hoặc chờ mất hậu mới được phong. Cho đặt thêm một hậu và kiểm tra ngay đường chiếu.",
+  "q": "Nếu c8 trống, tốt Trắng c7 có thể phong thành quân nào ngoài hậu?",
+  "choices": [
+   "Xe, tượng hoặc mã",
+   "Chỉ xe",
+   "Vua hoặc mã"
+  ],
+  "home": "Dựng lại hình. Thử cả bốn cách phong cấp, ghi hai cách chiếu ngay và hai cách không chiếu.",
+  "t": "promotion",
+  "prep": ""
+ },
+ {
+  "i": 4,
+  "title": "Vua, chiếu hết và hòa bí",
+  "f": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+  "m": [
+   "g6g7"
+  ],
+  "s": "1. Qg7#",
+  "task": "Vua đen chỉ còn góc h8. Đặt hậu sát vua, được vua Trắng bảo vệ, để chiếu hết.",
+  "core": "Vua đi một ô theo mọi hướng nhưng không được vào ô bị tấn công. Khi bị chiếu phải thoát bằng cách chạy vua, bắt quân chiếu hoặc chắn đường nếu có thể. Bị chiếu và hết nước hợp lệ là thua. Hết nước mà không bị chiếu là hòa bí.",
+  "why": "Hậu g7 chiếu h8, khóa h7 và g8. Vua f6 giữ g7 nên vua Đen không thể bắt hậu. So sánh Qf7, hậu khóa g8, g7 và h7 nhưng không chiếu h8, dẫn đến hòa bí.",
+  "drill": "Đổi vai người ra đề và người kiểm tra. Với mỗi nước hậu, bạn kiểm tra phải chỉ bằng tay ô chạy, đường bắt hoặc ô chắn. Thử Qg7 và Qf7 trước.",
+  "err": "Thấy vua bị nhốt liền tuyên bố thắng. Luôn hỏi vua có đang bị chiếu trước khi đếm nước.",
+  "q": "Trong hình, nếu Trắng đi Qf7 thì kết quả là gì?",
+  "choices": [
+   "Hòa bí",
+   "Trắng chiếu hết",
+   "Đen bắt hậu"
+  ],
+  "home": "Tạo một hình chiếu hết và một hình hòa bí chỉ với hai vua và một hậu. Vẽ các ô bị khóa.",
+  "t": "mateIn1",
+  "prep": ""
+ },
+ {
+  "i": 5,
+  "title": "Nhập thành và bắt tốt qua đường",
+  "f": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+  "m": [
+   "e5d6",
+   "c7d6",
+   "g1f3",
+   "g8f6",
+   "f1e2",
+   "e7e6",
+   "e1g1"
+  ],
+  "s": "3. exd6 cxd6 4. Nf3 Nf6 5. Be2 e6 6. O-O",
+  "task": "Đen vừa đi d7 đến d5. Bắt tốt qua đường ngay, sau đó chuẩn bị nhập thành gần.",
+  "core": "Tốt đối phương vừa đi hai ô từ hàng đầu và đứng cạnh tốt ta. Chỉ ngay lượt kế tiếp, ta có thể bắt như thể nó đi một ô. Khi nhập thành, vua và xe liên quan phải chưa từng đi, giữa chúng trống, vua không đang bị chiếu và không qua hay đến ô bị tấn công.",
+  "why": "Tốt e5 tới d6 và bỏ tốt đen ở d5. Sau khi Đen bắt lại, mã và tượng Trắng ra khỏi g1, f1. Nhập thành gần đưa vua e1 đến g1 và xe h1 đến f1. Nhập thành xa bên Trắng đưa vua tới c1, xe tới d1.",
+  "drill": "Chơi lại nhưng đi Nf3 trước. Sau ...Nf6, thử bắt qua đường. Dựng riêng vua e1, xe h1, vua đen a8 và xe đen f8 để kiểm tra ô đi qua.",
+  "err": "Để tốt bị bắt trên d5 hoặc nhập thành xuyên chiếu. Yêu cầu học viên gỡ tốt ra và rà đủ ba ô vua.",
+  "q": "Sau 3.Nf3 Nf6, Trắng còn được bắt qua đường ở d6 không?",
+  "choices": [
+   "Không, cơ hội đã qua",
+   "Có, nếu tốt d5 chưa đi",
+   "Có, trong hai lượt"
+  ],
+  "home": "Vẽ đích đến của vua và xe khi Đen nhập thành cả hai phía. Gạch ô phải kiểm tra an toàn cho vua.",
+  "t": "opening",
+  "prep": "e4 a6 e5 d5"
+ },
+ {
+  "i": 6,
+  "title": "Đọc biên bản và chơi trọn ván",
+  "f": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+  "m": [
+   "d8h4"
+  ],
+  "s": "2...Qh4#",
+  "task": "Đen đi. Tận dụng đường chéo vừa mở để chiếu hết sau hai lượt của mỗi bên.",
+  "core": "Trong ký hiệu quốc tế, K là vua, Q hậu, R xe, B tượng, N mã. Tốt chỉ ghi ô đến. Dấu # chỉ chiếu hết. O-O và O-O-O lần lượt là nhập thành gần và xa. Đọc từng cặp Trắng rồi Đen, ba chấm sau số lượt chỉ nước của Đen.",
+  "why": "Sau f3 và g4, đường h4–g3–f2–e1 trống. Hậu từ d8 qua e7, f6, g5 tới h4. Vua không thể chạy, bắt hoặc chắn. Ván kết thúc ngay, ghi 0–1.",
+  "drill": "Một bạn đọc 1.f3 e5 2.g4, bạn kia dựng bàn rồi tìm nước cuối. Làm lại với 2.e4 và tìm cách chắn nếu Đen vẫn đưa hậu ra. Chơi ván 8 phút mỗi bên, ghi đến cuối.",
+  "err": "Tưởng phải bắt vua. Dừng ở chiếu hết, bắt tay và đối chiếu biên bản. Khi thi đấu thật, xử lý chạm quân theo luật của giải.",
+  "q": "Ký hiệu Bxc6+ mô tả hành động nào?",
+  "choices": [
+   "Tượng bắt ở c6 và chiếu",
+   "Mã đến c6",
+   "Tượng chiếu hết tại c6"
+  ],
+  "home": "Ghi lại một ván ngắn và dựng lại từ giấy. Khoanh nước đầu tiên khiến biên bản khác bàn thật nếu có.",
+  "t": "mateIn1",
+  "prep": "f3 e5 g4"
+ },
+ {
+  "i": 7,
+  "title": "Quân treo và cuộc trao đổi",
+  "f": "4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1",
+  "m": [
+   "c3d5"
+  ],
+  "s": "1. Nxd5",
+  "task": "Quân nào của Đen đang bị tấn công mà không được bảo vệ? Thu quân đó.",
+  "core": "Dùng giá trị gần đúng để so sánh trao đổi. Tốt 1, mã và tượng khoảng 3, xe 5, hậu 9. Vua không có giá đổi. Trước khi ăn, tính nước bắt lại và mọi nước chiếu xen giữa. Vật chất chỉ là một phần của đánh giá.",
+  "why": "Mã c3 tấn công d5. Vua e8 không bảo vệ d5. Sau khi mất hậu, Đen còn mỗi vua. Trắng cũng không thể chiếu hết bằng vua và mã đơn độc nên ván đã hòa ngay sau nước bắt.",
+  "drill": "Thêm một tốt Trắng ở a2. Đếm lại vật chất và giải thích vì sao nay có thể chơi tiếp. Thêm tốt đen e6 để thử trường hợp Đen có thể bắt lại.",
+  "err": "Chỉ nhìn số điểm quân vừa ăn. Hỏi sau chuỗi đổi còn quân nào và có thể chiếu hết không.",
+  "q": "Chỉ còn vua và một mã đối đầu vua đơn độc. Kết quả là gì?",
+  "choices": [
+   "Hòa do thế chết",
+   "Bên có mã thắng",
+   "Phải đi thêm 50 nước"
+  ],
+  "home": "Tìm ba thời điểm trong ván cũ nơi một quân bị tấn công. Ghi người bảo vệ và nước bắt lại tốt nhất.",
+  "t": "hangingPiece",
+  "prep": ""
+ },
+ {
+  "i": 8,
+  "title": "Đòn đôi của mã",
+  "f": "r3k3/8/8/3N4/8/8/P7/4K3 w - - 0 1",
+  "m": [
+   "d5c7",
+   "e8d7",
+   "c7a8"
+  ],
+  "s": "1. Nc7+ Kd7 2. Nxa8",
+  "task": "Tìm nước mã chiếu vua đồng thời tấn công xe đen ở a8.",
+  "core": "Một đòn đôi tạo hai mối đe dọa cùng lúc. Nếu một mối là chiếu, đối thủ phải xử lý vua trước. Mã đặc biệt hiệu quả vì đường tấn công không thể bị chặn và hai mục tiêu có thể nằm trên hai đường khác nhau.",
+  "why": "Từ c7, mã đánh cả vua e8 lẫn xe a8. Sau khi vua sang d7, mã bắt xe. Kiểm tra ô c7 có bị quân khác bắt ngay không trước khi chọn đòn.",
+  "drill": "Giữ hai mục tiêu ở a8 và e8. Tìm tất cả ô từ đó mã đánh cả hai, rồi truy ngược các ô xuất phát. Đổi phía bàn và cho người phòng thủ đi trước.",
+  "err": "Thấy chiếu là đi ngay. Học viên phải gọi tên mục tiêu thứ hai và chứng minh mã sống qua nước đáp.",
+  "q": "Mã c7 tấn công cặp ô nào?",
+  "choices": [
+   "a8 và e8",
+   "a7 và e7",
+   "b7 và d7"
+  ],
+  "home": "Vẽ hai đòn đôi bằng tốt và mã. Ghi ít nhất một cách phòng ngừa trước khi đòn xuất hiện.",
+  "t": "fork",
+  "prep": ""
+ },
+ {
+  "i": 9,
+  "title": "Ghim tuyệt đối và ghim tương đối",
+  "f": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+  "m": [
+   "d4d5",
+   "e8d7",
+   "d5c6"
+  ],
+  "s": "1. d5 Kd7 2. dxc6+",
+  "task": "Dùng tốt d4 tấn công mã đang bị ghim. Giải thích vì sao mã chưa chạy được ngay.",
+  "core": "Tượng b5, mã c6 và vua e8 cùng nằm trên một đường chéo. Ghim vào vua là tuyệt đối, rời đường mà làm vua bị chiếu là bất hợp lệ. Nếu phía sau là hậu, đối thủ vẫn được phép bỏ hậu để tạo mối đe dọa mạnh hơn.",
+  "why": "Sau d5, mã c6 không có nước nhảy hợp lệ. Vua có thể rời đường ghim, nhưng trong biến ...Kd7 thì dxc6+ đã đến kịp. Tốt lên c6 được tượng b5 bảo vệ.",
+  "drill": "Thay vua e8 bằng hậu đen và đặt vua đen ở g8. Liệt kê các nước mã hợp lệ. Đổi lại hình ban đầu và thử giải ghim từ trước bằng cách dời vua.",
+  "err": "Gọi mọi quân bị ghim là bất động. Thử di chuyển dọc đường ghim với xe hoặc tượng cùng hướng.",
+  "q": "Nếu phía sau mã là hậu thay vì vua, mã có được rời đường ghim theo luật không?",
+  "choices": [
+   "Có, nếu vua vẫn an toàn",
+   "Không bao giờ",
+   "Chỉ khi đang chiếu"
+  ],
+  "home": "Vẽ một ghim dọc cột bằng xe. Tìm một nước giải ghim bằng cách chắn thêm quân.",
+  "t": "pin",
+  "prep": ""
+ },
+ {
+  "i": 10,
+  "title": "Xiên vua để lấy quân sau",
+  "f": "4k2q/8/8/8/8/8/8/R3K3 w - - 0 1",
+  "m": [
+   "a1a8",
+   "e8d7",
+   "a8h8"
+  ],
+  "s": "1. Ra8+ Kd7 2. Rxh8",
+  "task": "Đưa xe lên hàng cuối để vua Đen phải rời đường nối xe và hậu.",
+  "core": "Trong đòn xiên, mục tiêu phải tránh ở phía trước, mục tiêu cần lấy ở phía sau. Muốn chiếu xiên, kiểm tra xem đối thủ có thể chắn đường, đổi quân chiếu hoặc phản công mạnh hơn hay không.",
+  "why": "Xe a8 chiếu ngang qua b8, c8, d8. Vua e8 phải rời hàng, để lộ hậu h8. Khác với ghim, người tấn công muốn quân phía trước di chuyển.",
+  "drill": "Dời hậu h8 xuống h7 rồi thử lại. Cho học viên giải thích vì sao một nước vẫn chiếu nhưng mất tác dụng xiên. Thử tạo đòn tương tự bằng tượng.",
+  "err": "Bỏ qua khả năng chắn. Đặt thêm xe đen ở d7 và thử ...Rd8, sau đó tính Rxd8+ và ...Kxd8.",
+  "q": "Trong đòn xiên, mục tiêu bị lấy sau khi vua chạy ở đâu?",
+  "choices": [
+   "Phía sau vua trên cùng đường",
+   "Ngay cạnh xe ta",
+   "Ở ô khác màu bất kỳ"
+  ],
+  "home": "Dựng một đòn xiên trên đường chéo. Ghi đầy đủ nước chiếu, nước tránh và nước thu quân.",
+  "t": "skewer",
+  "prep": ""
+ },
+ {
+  "i": 11,
+  "title": "Chiếu mở và chiếu đôi",
+  "f": "4k3/8/8/8/4B3/8/8/K3R3 w - - 0 1",
+  "m": [
+   "e4c6",
+   "e8f7"
+  ],
+  "s": "1. Bc6+ Kf7",
+  "task": "Dời tượng khỏi cột e sao cho tượng cũng chiếu vua e8.",
+  "core": "Quân trước rời đường để quân sau tấn công gọi là tấn công mở. Nếu quân sau chiếu vua, đó là chiếu mở. Nếu quân vừa đi cũng chiếu, cả hai cùng chiếu và vua buộc phải di chuyển.",
+  "why": "Tượng c6 chiếu qua d7. Xe e1 đồng thời chiếu dọc cột e. Chắn một đường vẫn còn đường kia. Vua có thể chạy tới f7 trong hình này.",
+  "drill": "Thử Bd5 và Bc6. Gọi tên từng quân đang chiếu sau mỗi nước. Thay tượng bằng mã e4 rồi tìm hai ô cho mã tạo chiếu đôi.",
+  "err": "Chỉ nhìn quân vừa đi. Cho bạn học chỉ vào quân không hề di chuyển mà vẫn tạo chiếu.",
+  "q": "Khi bị chiếu đôi, bên thủ phải đi quân nào?",
+  "choices": [
+   "Vua",
+   "Bất kỳ quân nào chắn được một đường",
+   "Hậu"
+  ],
+  "home": "Dùng xe và tượng tạo hai ví dụ, một chiếu mở đơn và một chiếu đôi. Đánh dấu đường bị mở.",
+  "t": "discoveredCheck",
+  "prep": ""
+ },
+ {
+  "i": 12,
+  "title": "Hàng cuối và quân phòng thủ",
+  "f": "6k1/5ppp/8/8/2B5/8/8/3QR1K1 w - - 0 1",
+  "m": [
+   "e1e8"
+  ],
+  "s": "1. Re8#",
+  "task": "Chiếu hết bằng xe trên hàng cuối. Xác định ba ô bị chính tốt đen chiếm.",
+  "core": "Vua nhập thành thường núp sau hàng tốt. Khi các ô thoát bị khóa, một xe hoặc hậu xâm nhập có thể quyết định ván. Tìm quân canh hàng cuối, thử đổi nó hoặc buộc nó rời nhiệm vụ trước khi chiếu.",
+  "why": "Xe e8 khống chế f8, g8 và h8. Các tốt f7, g7, h7 bít đường chạy. Hãy thêm xe đen ở a8 để thấy vì sao cần tính ...Rxe8 trước khi kết luận.",
+  "drill": "Chơi hai lượt. Lượt đầu dùng hình mẫu. Lượt sau thêm xe a8 và thử để hậu Trắng từ d1 chiếu trên d8 trước. Tính ...Rxd8 rồi Re8+ và kiểm tra ...Rxe8.",
+  "err": "Gán nhãn chiếu hết quá sớm. Nếu xe thủ còn ở d8, nó vẫn có thể bắt e8. Cho học viên tự bác bỏ biến sai.",
+  "q": "Nếu tốt h7 đã ở h6 và mọi quân khác giữ nguyên, sau Re8+ vua có ô nào?",
+  "choices": [
+   "h7",
+   "f8",
+   "g7"
+  ],
+  "home": "Tìm một ván có vua bí hàng cuối. Đề xuất nước mở ô thoát và nêu một điểm yếu mà nước đó tạo ra.",
+  "t": "backRankMate",
+  "prep": ""
+ },
+ {
+  "i": 13,
+  "title": "Khai cuộc Ý và nhịp phát triển",
+  "f": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "m": [
+   "f1c4",
+   "f8c5",
+   "c2c3",
+   "g8f6",
+   "d2d3",
+   "d7d6",
+   "e1g1"
+  ],
+  "s": "3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O",
+  "task": "Đưa tượng f1 tới ô vừa nhắm f7 vừa dọn đường nhập thành. Thử thế trận Ý chậm.",
+  "core": "Bốn ô d4, e4, d5, e5 tạo thành trung tâm. Một quân phát triển tốt vừa tham gia tranh chấp vừa mở đường cho quân sau. Nước c3 chuẩn bị d4, còn d3 củng cố e4 khi chưa muốn mở trung tâm.",
+  "why": "Tượng từ f1 sang c4 nhìn d5 và f7. Sau ...Bc5, c3 kiểm soát d4 nhưng lấy ô c3 của mã b1. Trong cách bố trí này, mã có thể đi d2. Nhập thành trước khi mở đường giữa giúp giảm nguy cơ bị chiếu.",
+  "drill": "Chơi từ sau 3.Bc4, cho Đen chọn ...Bc5 hoặc ...Nf6. Sau năm lượt mỗi bên, đếm quân nhẹ đã phát triển và chỉ cách mỗi bên giữ e4 hay e5.",
+  "err": "Ăn f7 chỉ vì thấy vua bảo vệ một mình. Dựng 3...Bc5 4.Bxf7+ Kxf7 và yêu cầu chứng minh phần bù cho tượng.",
+  "q": "Sau c3, mã b1 thường còn đường phát triển nào về phía trung tâm?",
+  "choices": [
+   "d2 sau khi tốt d đã đi",
+   "c3 ngay lập tức",
+   "e2 từ b1"
+  ],
+  "home": "Tập lại năm lượt đầu với cả hai màu, sau đó thử 4.d3. Viết một ưu và một nhược điểm của c3.",
+  "t": "attackingF2F7",
+  "prep": "e4 e5 Nf3 Nc6"
+ },
+ {
+  "i": 14,
+  "title": "Gambit Hậu không chấp nhận",
+  "f": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2",
+  "m": [
+   "c2c4",
+   "e7e6",
+   "b1c3",
+   "g8f6",
+   "c1g5",
+   "f8e7",
+   "e2e3",
+   "e8g8"
+  ],
+  "s": "2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O",
+  "task": "Dùng tốt c để gây sức ép lên d5, sau đó phát triển hai quân nhẹ phía hậu.",
+  "core": "Sau 1.d4 d5, tốt c4 thách thức tốt trung tâm của Đen. Đen chọn ...e6, giữ d5 và mở đường cho tượng f8 nhưng tạm hạn chế tượng c8. Trắng có thể duy trì sức ép hoặc đổi ở d5 để thay đổi cấu trúc.",
+  "why": "Mã c3 tăng sức ép lên d5. Tượng c1 ra g5 trước khi e3 khép đường chéo. Sau ...Be7, mã f6 đã có thêm quân che hậu, vì thế cần đánh giá lại ý nghĩa của ghim.",
+  "drill": "Chơi hai lần tới 5.e3. Lần hai cho Trắng đi e3 trước khi phát triển tượng c1. So sánh số ô tượng còn dùng được. Đổi bên, đề xuất ...c5 để phản công.",
+  "err": "Gọi ...dxc4 là nước bắt buộc. Đặt hai nhánh ...e6 và ...dxc4 cạnh nhau, xác định tốt nào còn giữ trung tâm.",
+  "q": "Sau 2...e6, tượng nào của Đen bị chính tốt e6 hạn chế?",
+  "choices": [
+   "Tượng c8",
+   "Tượng f8",
+   "Cả hai đều hoàn toàn bị nhốt"
+  ],
+  "home": "Ghi hai cách đáp 2.c4 và một kế hoạch cho mỗi bên sau mỗi cách. Chơi chậm đến lượt 10.",
+  "t": "pin",
+  "prep": "d4 d5"
+ },
+ {
+  "i": 15,
+  "title": "Sicilia mở và cột c",
+  "f": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+  "m": [
+   "d2d4",
+   "c5d4",
+   "f3d4",
+   "g8f6",
+   "b1c3",
+   "a7a6"
+  ],
+  "s": "3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6",
+  "task": "Mở trung tâm bằng tốt d rồi lấy lại bằng mã. Quan sát hai cột nửa mở.",
+  "core": "Đen trả lời e4 bằng c5 để tranh d4 từ cánh. Khi tốt c đổi lấy tốt d, hai bên có cấu trúc bất đối xứng. Cột nửa mở cho bạn là cột không còn tốt của bạn nhưng còn tốt đối phương.",
+  "why": "Trắng có cột d nửa mở, Đen có cột c nửa mở. Mã f6 công e4 nên Nc3 phát triển kèm giữ tốt. Nước ...a6 trong biến Najdorf kiểm soát b5 và có thể chuẩn bị ...b5.",
+  "drill": "Sau 5...a6, cho mỗi bên ba phút chọn vị trí xe tương lai, một đòn đẩy tốt trung tâm và một nguy cơ quanh vua. Chơi sáu lượt rồi kiểm lại.",
+  "err": "Tưởng cột c đã mở hoàn toàn. Đặt tay lên tốt c2 và hỏi xe nào có thể gây áp lực vào nó.",
+  "q": "Sau 3...cxd4 4.Nxd4, cột nào nửa mở cho Đen?",
+  "choices": [
+   "Cột c",
+   "Cột d",
+   "Cột e"
+  ],
+  "home": "Dựng lại thế sau 5.Nc3. So sánh ...a6 với ...Nc6 bằng số ô được kiểm soát và quân đã phát triển.",
+  "t": "opening",
+  "prep": "e4 c5 Nf3 d6"
+ },
+ {
+  "i": 16,
+  "title": "Caro–Kann và chuỗi tốt",
+  "f": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+  "m": [
+   "c8f5",
+   "g1f3",
+   "e7e6",
+   "f1e2",
+   "c6c5",
+   "e1g1"
+  ],
+  "s": "3...Bf5 4. Nf3 e6 5. Be2 c5 6. O-O",
+  "task": "Cầm Đen. Đưa tượng c8 ra ngoài chuỗi tốt trước khi khép đường bằng ...e6.",
+  "core": "Trong biến Tiến, tốt e5 cho Trắng thêm không gian và hạn chế mã g8. Đen có thể gây sức ép lên chân chuỗi d4 bằng ...c5. Thời điểm ra tượng quyết định nó đứng trong hay ngoài hàng tốt.",
+  "why": "Từ c8 tượng qua d7, e6 tới f5. Đen mới đi ...e6 rồi ...c5. Hai lần di chuyển tốt c có mục đích riêng, lần đầu đỡ d5, lần sau đánh d4. Trắng cần ra quân và giữ vững trung tâm.",
+  "drill": "Cho Đen chơi ...e6 trước, sau đó thử tìm đường cho tượng ô sáng của Đen ở c8. Đặt lại, chơi ...Bf5 và cho Trắng chọn cách quấy rối tượng bằng tốt.",
+  "err": "Máy móc cấm đi một quân hai lần. Mỗi khi đi lại, học viên phải nêu mục tiêu mới và cái giá về thời gian.",
+  "q": "Trong chuỗi tốt Trắng d4–e5, ...c5 tấn công trực tiếp tốt nào?",
+  "choices": [
+   "d4",
+   "e5",
+   "c2"
+  ],
+  "home": "Cầm Đen chơi ba ván từ 3.e5. Ghi thời điểm đi ...c5 và xem tốt d4 có bị cô lập sau đổi không.",
+  "t": "opening",
+  "prep": "e4 c6 d4 d5 e5"
+ },
+ {
+  "i": 17,
+  "title": "Tây Ban Nha và áp lực lên e5",
+  "f": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "m": [
+   "f1b5",
+   "a7a6",
+   "b5a4",
+   "g8f6",
+   "e1g1",
+   "f8e7",
+   "f1e1",
+   "b7b5",
+   "a4b3"
+  ],
+  "s": "3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3",
+  "task": "Đưa tượng f1 tấn công quân đang giữ e5. Bảo toàn tượng khi bị đuổi.",
+  "core": "Tượng b5 nhắm mã c6, quân bảo vệ e5. Việc gây áp lực không đồng nghĩa có thể thắng tốt ngay. Phải xem phản công ở trung tâm và nguy cơ hậu đánh đôi.",
+  "why": "Sau ...a6, Ba4 duy trì sức ép. Trắng nhập thành rồi Re1 để giữ e4. Khi ...b5, tượng rút b3 nhìn f7. Ở nhánh đổi sớm, 4.Bxc6 dxc6 5.Nxe5 Qd4 đánh cả mã e5 và tốt e4.",
+  "drill": "Chia lớp làm hai nửa. Một bên thử biến đổi ở c6, một bên giữ tượng. Chơi tới lượt 10 rồi so cặp tượng, tốt chồng và độ an toàn của vua.",
+  "err": "Gọi mã c6 bị ghim tuyệt đối. Dò đường b5–c6–d7–e8, tốt d7 vẫn còn đó lúc 3.Bb5.",
+  "q": "Sau 3...a6 4.Bxc6 dxc6 5.Nxe5, nước hậu nào tạo đòn đôi?",
+  "choices": [
+   "Qd4",
+   "Qh4",
+   "Qe7"
+  ],
+  "home": "Diễn lại biến đổi và tìm cách đáp ...Qd4 mà không mất mã. Kiểm tra Đen có lấy lại được tốt không.",
+  "t": "fork",
+  "prep": "e4 e5 Nf3 Nc6"
+ },
+ {
+  "i": 18,
+  "title": "Chống bẫy hậu ra sớm",
+  "f": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+  "m": [
+   "g7g6",
+   "h5f3",
+   "g8f6",
+   "g1e2",
+   "f8g7"
+  ],
+  "s": "3...g6 4. Qf3 Nf6 5. Ne2 Bg7",
+  "task": "Đen đi. Đẩy tốt để chặn đường tới f7 và tấn công hậu h5, rồi đỡ đòn lần hai.",
+  "core": "Luôn hỏi đối thủ vừa đe dọa gì. Hậu h5 và tượng c4 cùng nhắm f7. Đưa quân ra mà vẫn để đối thủ chiếu hết là sai ưu tiên. Tìm nước vừa phòng thủ vừa giành thời gian.",
+  "why": "Mã c6 đã giữ e5 nên ...g6 đuổi hậu và cắt đường chéo h5–f7. Khi Qf3 lại nhắm f7, ...Nf6 chắn cột f và phát triển. Tượng f8 có ô g7 để ra quân.",
+  "drill": "Thử 3...Nf6 ngay và cho Trắng tìm Qxf7#. Đặt lại, yêu cầu Đen tự nói rõ tại sao ...Nf6 ở lượt 4 lại có tác dụng khác.",
+  "err": "Học thuộc ...g6 ở mọi thời điểm. Nếu 2...g6 quá sớm, Qxe5+ có thể nhắm tiếp xe h8. Cho học viên tìm quân giữ e5 trước.",
+  "q": "Vì sao 3...Nf6 ngay không cứu được f7?",
+  "choices": [
+   "Hậu vẫn có thể đến f7 từ h5",
+   "Mã không được đi f6",
+   "Vua ở f7"
+  ],
+  "home": "Ghi một cây hai nhánh từ 3.Bc4. Dùng dấu # cho nhánh thua và khoanh nước phát triển an toàn ở nhánh kia.",
+  "t": "attackingF2F7",
+  "prep": "e4 e5 Qh5 Nc6 Bc4"
+ },
+ {
+  "i": 19,
+  "title": "Ô tiền đồn cho mã",
+  "f": "3r2k1/pp3ppp/4p3/8/2P5/2N5/PP3PPP/5RK1 w - - 0 1",
+  "m": [
+   "c3d5",
+   "e6d5",
+   "c4d5"
+  ],
+  "s": "1. Nd5 exd5 2. cxd5",
+  "task": "Thử nhảy mã tới d5 để kiểm tra một sai lầm. Đối thủ có thể đuổi hoặc ăn nó bằng tốt nào?",
+  "core": "Tiền đồn tốt thường được tốt mình bảo vệ và khó bị tốt địch đánh đuổi. Một ô trông đẹp chưa chắc là tiền đồn. Trước khi đưa mã vào, kiểm tra cả hai cột tốt lân cận của đối thủ.",
+  "why": "Trong hình, tốt c4 giữ d5 nhưng tốt e6 có thể bắt mã. Sau ...exd5 và cxd5, Trắng đã đổi mã lấy tốt. Đây là biến minh họa sai lầm. Dời tốt đen e6 về e5 để so sánh, mã d5 khi đó khó bị tốt đuổi.",
+  "drill": "Chơi từ hai hình chỉ khác vị trí tốt e. Với mỗi hình, khoanh ô d5, đếm người giữ, người công và tính cả xe d8. Hỏi cặp nào còn có thể đổi mã bằng xe.",
+  "err": "Chỉ đếm quân giữ ô. So giá trị quân sau chuỗi đổi, đặc biệt khi đối thủ có thể dùng tốt lấy mã.",
+  "q": "Trong hình gốc, quân nào có thể lập tức ăn mã vừa tới d5 với chi phí thấp nhất?",
+  "choices": [
+   "Tốt e6",
+   "Tốt f7",
+   "Vua g8"
+  ],
+  "home": "Tìm một ô yếu trong ván của mình. Vẽ đường đi hai bước đưa mã đến đó và thử phản bác bằng tốt.",
+  "t": "hangingPiece",
+  "prep": ""
+ },
+ {
+  "i": 20,
+  "title": "Chiếm cột mở và hàng bảy",
+  "f": "6k1/p4pp1/1p5p/8/8/1P6/P4PPP/3R2K1 w - - 0 1",
+  "m": [
+   "d1d7",
+   "g7g6",
+   "d7a7"
+  ],
+  "s": "1. Rd7 g6 2. Rxa7",
+  "task": "Đưa xe qua cột trống tới hàng có nhiều mục tiêu của Đen. Nhìn cả hai phía.",
+  "core": "Cột mở không có tốt của bên nào. Xe cần một điểm xâm nhập an toàn để biến quyền kiểm soát thành áp lực cụ thể. Hàng bảy thường có tốt chưa di chuyển và có thể giới hạn vua.",
+  "why": "Xe d7 tấn công a7 qua c7, b7 và f7 qua e7. Vua g8 bảo vệ f7, còn a7 không được bảo vệ. Sau ...g6, Rxa7 lấy tốt và vẫn giữ xe hoạt động.",
+  "drill": "Thêm xe đen ở d8 và tìm phương án nếu 1.Rd7 không còn an toàn. Đặt xe đen ở c8 thay thế rồi thử ...Rc2. So hai cuộc xâm nhập.",
+  "err": "Tự động đưa xe lên hàng bảy. Luôn đánh dấu ô xâm nhập và xem đối thủ có thể đổi xe hoặc chiếu liên tục không.",
+  "q": "Vua g8 đang bảo vệ mục tiêu nào trên hàng bảy trong hình?",
+  "choices": [
+   "f7",
+   "a7",
+   "d7"
+  ],
+  "home": "Từ một ván đã chơi, tìm cột mở hoặc nửa mở. Chỉ đích đến của xe sau khi chiếm cột.",
+  "t": "rookEndgame",
+  "prep": ""
+ },
+ {
+  "i": 21,
+  "title": "Tốt Hậu cô lập và đòn d5",
+  "f": "rnb2rk1/pp2qppp/8/2pp4/3P4/4PN2/PP3PPP/R2QKB1R w KQ - 0 10",
+  "m": [
+   "d4c5",
+   "e7c5",
+   "f1d3",
+   "b8c6",
+   "e1g1"
+  ],
+  "s": "10. dxc5 Qxc5 11. Bd3 Nc6 12. O-O",
+  "task": "Đổi tốt d4 lấy tốt c5, buộc Đen nhận một tốt d cô lập sau nước hậu bắt lại.",
+  "core": "Một tốt cô lập không còn tốt cùng màu trên hai cột kề. Nó có thể thành mục tiêu khi thế trận đơn giản. Đổi lại, bên sở hữu có thể dùng không gian, đường mở và đòn đẩy tốt để đưa quân vào trận.",
+  "why": "Sau Qxc5, Đen có tốt d5 không được tốt c hay e hỗ trợ. Trắng có thể phong tỏa ở d4 bằng mã f3. Đen muốn phát triển nhanh và cân nhắc ...d4 khi lực lượng cho phép.",
+  "drill": "Đánh dấu d4 rồi cho Đen đi trước sau khi Trắng nhập thành. Bên Đen tìm cách hoạt hóa quân, bên Trắng tìm thời điểm đổi hậu. Chơi tám lượt và đổi màu.",
+  "err": "Coi tốt cô lập là một tốt miễn phí. Đếm số quân bảo vệ d5 và những nước chiếu nếu Trắng vội ăn.",
+  "q": "Ô phong tỏa ngay trước tốt đen d5 là ô nào?",
+  "choices": [
+   "d4",
+   "d6",
+   "e4"
+  ],
+  "home": "Ghi hai ưu thế động và hai bất lợi lâu dài của tốt cô lập. Tìm một nhánh ...d4 hợp lý hoặc lý do cần chờ.",
+  "t": "middlegame",
+  "prep": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 c5 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5"
+ },
+ {
+  "i": 22,
+  "title": "Tấn công thiểu số",
+  "f": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/R4RK1 w - - 2 11",
+  "m": [
+   "a1b1",
+   "e7d6",
+   "b2b4",
+   "a7a6",
+   "a2a4"
+  ],
+  "s": "11. Rab1 Bd6 12. b4 a6 13. a4",
+  "task": "Trong cấu trúc Carlsbad, đưa xe cánh hậu ra sau tốt b rồi chuẩn bị b4–b5.",
+  "core": "Trắng có hai tốt a, b đối đầu ba tốt a, b, c. Đẩy b4–b5 nhằm đổi tốt b lấy tốt c hoặc buộc đối thủ đổi để lại mục tiêu. Kế hoạch chậm chỉ có giá trị nếu chống được phản công bên vua.",
+  "why": "Xe a1 đến b1 đứng sau tốt b. Sau ...a6, a4 hỗ trợ việc mở rộng cánh hậu. Nếu đổi trên c6 và ...bxc6, tốt c6 có thể thành mục tiêu trên cột c nửa mở. Đen có thể tìm ...Ne4.",
+  "drill": "Chơi hai ván từ hình mẫu. Ván đầu Đen tập trung giữ c6, ván sau Đen đánh vào trung tâm hoặc cánh vua. Dừng sau tám lượt để so thời gian hai kế hoạch.",
+  "err": "Đánh giá thành công bằng số tốt đã ăn. Chỉ một điểm yếu mới tạo ra và đường để quân nặng tiếp cận nó.",
+  "q": "Sau bxc6 bxc6, tốt nào của Đen thường trở thành mục tiêu trên cột c?",
+  "choices": [
+   "Tốt c6",
+   "Tốt a6",
+   "Tốt f7"
+  ],
+  "home": "Vẽ cấu trúc tốt hai cánh trước và sau khi đổi ở c6. Đề xuất một nước phòng thủ chủ động cho Đen.",
+  "t": "middlegame",
+  "prep": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 c6 O-O Nf8"
+ },
+ {
+  "i": 23,
+  "title": "Mở đường vào vua",
+  "f": "6k1/5ppp/8/7Q/2B5/8/8/4R1K1 w - - 0 1",
+  "m": [
+   "h5f7",
+   "g8h8",
+   "e1e8"
+  ],
+  "s": "1. Qxf7+ Kh8 2. Re8#",
+  "task": "Tìm đường thắng bằng hậu ăn tốt rồi xe chiếu. Sau đó tìm cách chiếu hết nhanh hơn.",
+  "core": "Trước khi đánh vua, tìm đường vào của từng quân. Đếm người tấn công, quân phòng thủ và ô chạy. Một nước mở đường có thể mạnh hơn kéo thêm quân nếu buộc đối thủ đáp trả ngay.",
+  "why": "Hậu ăn f7 được tượng c4 bảo vệ. Vua không thể bắt hậu, g7 và h7 bị tốt nhà chiếm, f8 bị hậu khóa. Sau ...Kh8, xe e8 chiếu dọc hàng cuối và hậu giữ g8. So sánh với 1.Re8# ngay từ đầu, đòn ngắn hơn nhờ cả ba tốt đen tự khóa vua.",
+  "drill": "Che xe e1 và tính lại sau ...Kh8. Thêm xe phòng thủ ở a8 trong hình gốc, tìm cách phản bác biến mẫu. Yêu cầu người tấn công kiểm lại mọi nước chiếu.",
+  "err": "Dừng ở nước chiếu đầu. Buộc học viên ghi nước đáp của đối thủ và quân sẽ kết thúc đòn tấn công.",
+  "q": "Quân nào bảo vệ hậu Trắng trên f7?",
+  "choices": [
+   "Tượng c4",
+   "Xe e1",
+   "Vua g1"
+  ],
+  "home": "Dựng lại mà không nhìn hình, viết đủ ba nửa nước. Tìm thêm một cách chiếu hết nếu có.",
+  "t": "kingsideAttack",
+  "prep": ""
+ },
+ {
+  "i": 24,
+  "title": "Đổi quân để chuyển giai đoạn",
+  "f": "r2q2k1/5ppp/8/8/8/8/5PPP/1R1QR1K1 w - - 0 1",
+  "m": [
+   "d1d8",
+   "a8d8"
+  ],
+  "s": "1. Qxd8+ Rxd8",
+  "task": "Đang hơn xe, hãy đổi hậu bằng một nước chiếu. Hình dung số quân mỗi bên còn lại.",
+  "core": "Khi hơn vật chất, đổi quân tấn công của đối phương có thể giảm rủi ro. Trước khi đổi, dựng trong đầu thế cờ mới. Kiểm tra vua, tốt thông và khả năng chiếu hết của lực lượng còn lại.",
+  "why": "Xe a8 bảo vệ hậu d8. Sau khi hai hậu rời bàn, Trắng có hai xe đấu một xe, số tốt ngang nhau. Xe đen còn kiểm soát cột d. Trắng phải lưu ý hàng cuối khi định đưa cả hai xe lên cao.",
+  "drill": "Chơi tiếp mười lượt. Trắng tìm cách tạo ô thoát cho vua rồi phối hợp hai xe. Đen tìm nước chiếu và đổi tốt. Đặt lại, bỏ xe a8 và xe b1 và xem Qxd8 có còn là đổi hậu không.",
+  "err": "Cho rằng cứ hơn quân là nên đổi mọi tốt. Hãy thử thế còn đúng vua và mã chống vua rồi nhắc lại kết quả.",
+  "q": "Nếu bỏ xe a8 và xe b1 ngay từ đầu, nước Qxd8 sẽ làm gì?",
+  "choices": [
+   "Chiếu hết",
+   "Đổi hậu ngang giá",
+   "Làm hòa bí"
+  ],
+  "home": "Tìm hai lựa chọn đổi trong một ván thắng của em. Vẽ bàn sau mỗi lựa chọn và gọi tên một nguồn phản công của đối thủ.",
+  "t": "middlegame",
+  "prep": ""
+ },
+ {
+  "i": 25,
+  "title": "Thu hẹp vùng chạy bằng hậu",
+  "f": "7k/8/8/5K2/8/8/5Q2/8 w - - 0 1",
+  "m": [
+   "f2g3",
+   "h8h7",
+   "f5f6",
+   "h7h6",
+   "g3g6"
+  ],
+  "s": "1. Qg3 Kh7 2. Kf6 Kh6 3. Qg6#",
+  "task": "Khóa cột g bằng hậu rồi đưa vua tới trợ chiến. Trong biến mẫu hãy bắt đầu ở g3.",
+  "core": "Với vua và hậu chống vua, dùng hậu giới hạn một vùng hình chữ nhật. Mỗi khi vua yếu chạy ra biên, thu nhỏ vùng nếu an toàn. Khi chỉ còn rất ít ô chạy, giữ nguyên hậu và đưa vua mình đến giúp.",
+  "why": "Hậu g3 ngăn vua Đen rời cột h. Sau ...Kh7, Kf6 bảo vệ g6 nhưng vẫn để vua Đen có nước. Nếu ...Kh6, hậu g6 khép lưới với sự hỗ trợ của vua. Nếu ...Kh8, tìm Qg7#.",
+  "drill": "Đặt vua đen ở d5, vua Trắng a1, hậu b1 và để Trắng đi. Đếm diện tích vùng chạy sau mỗi nước. Khi vua tới biên, đổi vai để người thứ hai hoàn tất.",
+  "err": "Dí hậu sát vua khi vua mình còn xa. Trước mọi nước thu hẹp, chỉ ít nhất một nước hợp lệ còn lại của bên yếu nếu chưa chiếu.",
+  "q": "Trong biến mẫu, quân nào bảo vệ hậu khi nó tới g6?",
+  "choices": [
+   "Vua f6",
+   "Không có quân nào",
+   "Chính hậu từ g3"
+  ],
+  "home": "Thắng ba lần từ ba vị trí vua khác nhau. Ghi số nước và số lần suýt hòa bí, ưu tiên chính xác.",
+  "t": "mateIn2",
+  "prep": ""
+ },
+ {
+  "i": 26,
+  "title": "Dồn vua bằng xe",
+  "f": "7k/8/5K2/8/8/8/8/R7 w - - 0 1",
+  "m": [
+   "f6g6",
+   "h8g8",
+   "a1a8"
+  ],
+  "s": "1. Kg6 Kg8 2. Ra8#",
+  "task": "Đưa vua Trắng sang g6, chờ vua Đen đứng đối diện rồi chiếu bằng xe.",
+  "core": "Xe dựng một hàng rào dọc hoặc ngang. Dùng vua mình áp sát, đẩy vua địch về biên khi hai vua đối diện và xe có thể chiếu từ xa. Nếu vua đối phương đuổi xe, đổi cánh cho xe mà vẫn giữ rào.",
+  "why": "Sau Kg6, vua Trắng giữ f7, g7, h7. Vua h8 chỉ còn g8. Xe a8 chiếu dọc hàng cuối. Nếu hấp tấp 1.Ra8+, vua Đen còn h7 nên ván chưa kết thúc.",
+  "drill": "Dời vua đen tới d5, vua Trắng tới d2, xe a1. Đánh dấu một hàng muốn cắt và chơi đến hết. Sau mỗi nước chiếu, kiểm xem vua địch có được nhiều không gian hơn không.",
+  "err": "Chiếu liên tục mà không tiến bộ. Tính số hàng hoặc cột bị cắt sau nước xe, rồi thử một nước vua yên lặng.",
+  "q": "Trong hình ban đầu, sau 1.Ra8+ vua Đen chạy đi đâu?",
+  "choices": [
+   "h7",
+   "g7",
+   "g8"
+  ],
+  "home": "Thực hiện lại từ phía Đen với vua và xe. Viết quy tắc chọn lúc đổi cánh cho xe.",
+  "t": "rookEndgame",
+  "prep": ""
+ },
+ {
+  "i": 27,
+  "title": "Quy tắc hình vuông",
+  "f": "8/8/8/1P6/5k2/8/8/7K w - - 0 1",
+  "m": [
+   "b5b6",
+   "f4e5",
+   "b6b7",
+   "e5d6",
+   "b7b8q"
+  ],
+  "s": "1. b6 Ke5 2. b7 Kd6 3. b8=Q+",
+  "task": "Đếm bước của tốt b và vua Đen. Chạy thẳng tới ô phong cấp khi còn kịp.",
+  "core": "Tốt b5 cần ba nước tới b8. Dựng hình vuông b5–b8–e8–e5. Vua f4 ở ngoài. Nếu tới lượt Đen, ...Ke5 vào hình vuông kịp. Khi tốt còn ở hàng đầu, nhớ tính khả năng đi hai ô.",
+  "why": "Sau b6, hình vuông co lại tới cột d. Vua chạy chéo về e5 vẫn chậm. Trắng phong hậu kèm chiếu vì b8, c7, d6 nằm cùng đường chéo. Một nước vua Trắng thừa sẽ làm mất thắng lợi.",
+  "drill": "Đổi lượt cho Đen. Đi ...Ke5 rồi b6 Kd6 b7 Kc7 b8=Q+ Kxb8. Cho học viên giải thích vì sao phong cấp rồi mà chưa thắng.",
+  "err": "Chỉ đếm số bước đến hàng cuối. Vua có thể bắt ngay quân vừa phong nếu ô đó không được bảo vệ.",
+  "q": "Nếu Đen đi trước, nước nào vào hình vuông ngay?",
+  "choices": [
+   "Ke5",
+   "Kg5",
+   "Ke3"
+  ],
+  "home": "Dời tốt về b2, đặt vua Đen ở g3. Vẽ lại hình vuông có tính bước đôi và kiểm trên bàn.",
+  "t": "pawnEndgame",
+  "prep": ""
+ },
+ {
+  "i": 28,
+  "title": "Đối vua và ô trọng yếu",
+  "f": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+  "m": [
+   "e7d7",
+   "e5f6",
+   "d7e8",
+   "e4e5",
+   "e8f8",
+   "e5e6",
+   "f8e8",
+   "e6e7",
+   "e8d7",
+   "f6f7"
+  ],
+  "s": "1...Kd7 2. Kf6 Ke8 3. e5 Kf8 4. e6 Ke8 5. e7 Kd7 6. Kf7",
+  "task": "Đen đi trước. Thử ...Kd7 rồi đưa vua Trắng vượt qua ở phía đối diện.",
+  "core": "Hai vua cùng cột cách nhau một ô. Bên phải đi thường phải nhường đường. Với tốt Trắng e4, các ô d6, e6, f6 là ô trọng yếu trong tàn cuộc này. Đưa vua tới đó khi tốt còn an toàn giúp giành thắng lợi.",
+  "why": "Sau ...Kd7, Kf6 đưa vua tới một ô trọng yếu. Tốt theo sau. Khi tốt đến e7 không chiếu, vua Đen phải rời e8 trong biến mẫu. Nếu Trắng đi trước ở hình gốc, Đen có thể giữ hòa bằng đối vua.",
+  "drill": "Chơi hai ván, chỉ đổi lượt đầu. Khi Trắng đi trước, thử Kd5 Kd7 rồi e5 Ke7. Khi Đen đi trước, thử ...Kf7 và cho Trắng tìm Kd6.",
+  "err": "Đẩy tốt ngay khi thấy đường trống. Hãy đánh dấu ô vua cần đạt trước khi đưa tốt lên quá xa.",
+  "q": "Sau ...Kf7 ở hình gốc, vua Trắng nên giành ô trọng yếu nào?",
+  "choices": [
+   "d6",
+   "f6",
+   "e6"
+  ],
+  "home": "Dựng hình từ trí nhớ và ghi hai kết quả theo lượt đi. Giải thích vì sao e6 bị khống chế sau ...Kf7.",
+  "t": "pawnEndgame",
+  "prep": ""
+ },
+ {
+  "i": 29,
+  "title": "Đột phá ba tốt",
+  "f": "8/ppp5/8/PPP5/7k/8/8/7K w - - 0 1",
+  "m": [
+   "b5b6",
+   "a7b6",
+   "c5c6",
+   "b7c6",
+   "a5a6"
+  ],
+  "s": "1. b6 axb6 2. c6 bxc6 3. a6",
+  "task": "Ba tốt đối ba tốt. Thí tốt giữa để mở đường cho một tốt biên.",
+  "core": "Tốt thông không bị tốt địch chặn ở phía trước trên cùng cột hay hai cột kề. Có thể thí hai tốt để kéo các tốt đối phương khỏi đường đua. Trước khi thí, kiểm tra khoảng cách hai vua và tốc độ phản đua.",
+  "why": "Nếu ...axb6 thì c6 buộc Đen cân nhắc tốt c, sau ...bxc6 thì a6 không còn tốt nào cản. Nếu ...cxb6, đảo cách làm với a6, ...bxa6 rồi c6. Hai cánh cho cùng một ý tưởng.",
+  "drill": "Cho người thủ thử ...a6 sau b6. Người công tìm bxc7 và đếm nước tới đích. Sau đó đặt vua Đen gần cánh hậu hơn để thấy giới hạn của mẫu hình.",
+  "err": "Đẩy tốt biên trước vì gần đích. Dừng lại, vẽ đường bắt của cả ba tốt đối phương và tìm cách phá hai đường cùng lúc.",
+  "q": "Sau 1.b6 cxb6, nước thí tiếp theo theo mẫu là gì?",
+  "choices": [
+   "a6",
+   "c6",
+   "Kh2"
+  ],
+  "home": "Ghi đủ hai nhánh bắt tốt b6. Chọn một nhánh, tính đến lúc phong hậu và kiểm tra đối thủ có chiếu trước không.",
+  "t": "advancedPawn",
+  "prep": ""
+ },
+ {
+  "i": 30,
+  "title": "Nghiên cứu Réti và đường chéo",
+  "f": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+  "m": [
+   "h8g7",
+   "h5h4",
+   "g7f6",
+   "a6b6",
+   "f6e5",
+   "b6c6",
+   "e5f4",
+   "h4h3",
+   "f4g3"
+  ],
+  "s": "1. Kg7 h4 2. Kf6 Kb6 3. Ke5 Kxc6 4. Kf4 h3 5. Kg3",
+  "task": "Cứu hòa bằng đường vua vừa đuổi tốt h vừa tiến gần tốt c của mình.",
+  "core": "Vua đi chéo có thể đồng thời tiến theo cả hàng và cột. Trong nghiên cứu nổi tiếng của Réti, đường vòng tạo hai đe dọa. Đối phương mất thời gian nếu phải quay lại chặn tốt c.",
+  "why": "Sau Kg7 và Kf6, ...Kb6 tốn một nhịp. Ke5 tiếp cận cả hai mục tiêu. Nếu ...Kxc6, Kf4 rồi Kg3 bắt kịp tốt h. Nếu ...h3, Kd6 rồi c7 giúp Trắng cùng phong cấp.",
+  "drill": "Đầu tiên đuổi tốt bằng đường thẳng trên cột h và đếm khoảng cách. Sau đó đi theo đường chéo. Yêu cầu người cầm Đen chọn một trong hai mục tiêu để ngăn.",
+  "err": "Đo khoảng cách như đi trên đường phố. Hãy đếm nước vua theo khoảng cách lớn hơn giữa độ lệch hàng và cột trên bàn trống.",
+  "q": "Sau 1.Kg7 h4 2.Kf6 Kb6, nước nào tiếp tục giữ cả hai mục tiêu?",
+  "choices": [
+   "Ke5",
+   "Kf7",
+   "Kg7"
+  ],
+  "home": "Vẽ hai đường từ h8. Tính nhánh hai bên cùng phong hậu và xác định nước phong có kèm chiếu không.",
+  "t": "pawnEndgame",
+  "prep": ""
+ },
+ {
+  "i": 31,
+  "title": "Lucena và kỹ thuật xây cầu",
+  "f": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+  "m": [
+   "f1f4",
+   "c2c1",
+   "d8e7",
+   "c1e1",
+   "e7d6",
+   "e1d1",
+   "d6e6",
+   "d1e1",
+   "e6d5",
+   "e1d1",
+   "f4d4",
+   "d1d4",
+   "d5d4",
+   "g7f7",
+   "d7d8q"
+  ],
+  "s": "1. Rf4 Rc1 2. Ke7 Re1+ 3. Kd6 Rd1+ 4. Ke6 Re1+ 5. Kd5 Rd1+ 6. Rd4 Rxd4+ 7. Kxd4 Kf7 8. d8=Q",
+  "task": "Đưa xe tới hàng bốn, rời ô phong cấp rồi dùng xe chắn chuỗi chiếu.",
+  "core": "Vua Trắng đang chắn chính tốt d7, vua Đen bị xe cắt trên cột f. Đưa xe lên hàng bốn tạo một điểm chắn. Khi vua đi ra, nó phải tiến đủ gần điểm chắn để xe không bị bắt miễn phí.",
+  "why": "Sau Rf4, xe sẵn sàng tới d4. Trắng đưa vua qua e7, d6, e6 rồi d5 trong nhánh chiếu từ dưới. Tại d5 vua bảo vệ d4. Đổi xe ở d4 cho phép tốt phong trước khi vua Đen tới.",
+  "drill": "Một người chỉ được chiếu từ xa khi có thể, người kia phải nêu trước ô định chắn. Sau khi đổi vai, cho bên thủ thử một nước chờ khác thay ...Rc1 và phân tích lại.",
+  "err": "Chắn khi vua chưa bảo vệ xe. Đặt lại hình ở Kd6 và so hai khoảng cách từ d6 và d5 tới d4.",
+  "q": "Vì sao Rd4 phát huy tác dụng khi vua đã ở d5?",
+  "choices": [
+   "Vua bảo vệ xe d4",
+   "Xe chiếu hết ngay",
+   "Vua đen bị chiếu ở g7"
+  ],
+  "home": "Dựng Lucena trên cột e bằng cách tịnh tiến toàn bộ hình một cột sang phải. Diễn lại và kiểm tra từng ô.",
+  "t": "rookEndgame",
+  "prep": ""
+ },
+ {
+  "i": 32,
+  "title": "Philidor và hàng sáu",
+  "f": "4k3/7R/r7/4PK2/8/8/8/8 b - - 0 1",
+  "m": [
+   "a6b6",
+   "e5e6",
+   "b6b1",
+   "f5f6",
+   "b1f1",
+   "f6e5",
+   "f1e1",
+   "e5d6",
+   "e1d1"
+  ],
+  "s": "1...Rb6 2. e6 Rb1 3. Kf6 Rf1+ 4. Ke5 Re1+ 5. Kd6 Rd1+",
+  "task": "Cầm Đen giữ hòa. Đi xe ngang trên hàng sáu, rồi chuyển ra sau khi tốt Trắng tiến lên.",
+  "core": "Vua Đen ở trước tốt, xe giữ hàng 6 để vua Trắng không vào. Khi tốt e lên hàng 6, chính nó lấy mất chỗ trú của vua. Lúc ấy xe có thể xuống hàng 1 để chiếu từ xa.",
+  "why": "Sau ...Rb6, nếu e6 thì ...Rb1 tạo khoảng cách chiếu. Vua Trắng lên f6 gặp ...Rf1+, về e5 gặp ...Re1+. Đừng lặp nước mù quáng khi vua đi gần xe, hãy kiểm tra lại hình.",
+  "drill": "Cho Trắng tìm cách giữ tốt ở e5 và đưa vua vượt hàng sáu. Đen chỉ di chuyển ngang nếu an toàn. Đổi vai và chơi đến khi đổi được tốt hoặc phải tra kết quả.",
+  "err": "Chiếu sát vua làm xe dễ bị tấn công. Hãy chỉ một hàng xa nhất còn an toàn để xe có khoảng cách.",
+  "q": "Trong phương án mẫu, sự kiện nào báo hiệu lúc chuyển xe về phía sau?",
+  "choices": [
+   "Tốt Trắng đến e6",
+   "Xe Trắng về h1",
+   "Vua Đen chạy xa tốt"
+  ],
+  "home": "Ghi ba khác biệt giữa hình này và Lucena. Chỉ ra bên nào cần đổi tốt, bên nào muốn đổi xe khi thắng được tàn tốt.",
+  "t": "rookEndgame",
+  "prep": ""
+ },
+ {
+  "i": 33,
+  "title": "Tượng sai màu với tốt biên",
+  "f": "7k/8/6KP/8/8/8/2B5/8 w - - 0 1",
+  "m": [
+   "c2b1",
+   "h8g8",
+   "h6h7",
+   "g8h8"
+  ],
+  "s": "1. Bb1 Kg8 2. h7+ Kh8",
+  "task": "Thử ép vua Đen khỏi góc bằng tượng ô sáng và tốt h. Tìm giới hạn của ưu thế vật chất.",
+  "core": "Tốt h phong ở h8, một ô tối. Tượng c2 chỉ đi trên ô sáng. Nếu vua phòng thủ đã chiếm được góc thích hợp và có thể giữ nó trong cấu hình này, bên hơn tượng không thể ép thắng.",
+  "why": "Sau Bb1, vua Đen đi g8. Tốt h7 chiếu, vua quay về h8. Vua Trắng trên g6 giữ h7, nhưng tượng không thể chiếu vào h8. Khóa nốt mọi ô chạy mà không chiếu chỉ tạo hòa bí.",
+  "drill": "Dời tượng c2 sang c1 để đổi màu ô. Dùng bàn phân tích thử một phương án buộc vua rời góc. Dời vua Đen xa h8 và tính xem có kịp về không.",
+  "err": "Cứ có tốt biên và tượng khác màu ô phong là tuyên hòa. Trước hết kiểm tra xem vua yếu có thể đến hoặc giữ góc không.",
+  "q": "Tại sao tượng c2 không thể tự chiếu vua trên h8?",
+  "choices": [
+   "Hai ô khác màu",
+   "Tượng bị tốt h6 chặn mãi mãi",
+   "Tượng không được phép chiếu"
+  ],
+  "home": "Phản chiếu hình sang cột a. Xác định màu ô a8 và màu tượng cần có để khống chế ô đó.",
+  "t": "bishopEndgame",
+  "prep": ""
+ },
+ {
+  "i": 34,
+  "title": "Saavedra và phong xe",
+  "f": "8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1",
+  "m": [
+   "c7c8r",
+   "d4a4",
+   "c2b3"
+  ],
+  "s": "1. c8=R Ra4 2. Kb3",
+  "task": "Tìm cách phong cấp tránh bẫy hòa bí sau ...Rc4+. Đừng mặc định chọn quân mạnh nhất.",
+  "core": "Đây là đoạn kết của nghiên cứu Saavedra. Sau 1.c8=Q, Đen có 1...Rc4+ 2.Qxc4 và hòa bí. Hậu c4 kiểm soát a2, vua c2 khống chế b1 và b2. Vua Đen không bị chiếu.",
+  "why": "Phong xe vẫn tạo đe dọa Ra8#. Nếu ...Rc4+ thì Rxc4 để vua có a2. Sau ...Ra4 để ngăn chiếu hết, Kb3 vừa đánh xe a4 vừa dọa Rc1#. Đen không cứu được cả hai.",
+  "drill": "Chia lớp thành nhóm hậu và nhóm xe. Dựng cả hai thế sau khi bắt xe ở c4, không di chuyển quân nào khác. Mỗi nhóm đánh dấu ô hợp lệ cho vua Đen.",
+  "err": "Chọn hậu theo phản xạ. Luôn thử cả bốn quân nếu có khả năng hòa bí, chiếu bằng mã hoặc cần tránh chiếu liên tục.",
+  "q": "Trong nhánh Rxc4, ô nào vua a1 còn đi được mà Qxc4 sẽ khóa?",
+  "choices": [
+   "a2",
+   "b2",
+   "b1"
+  ],
+  "home": "Từ vị trí gốc, thử phong mã và tượng. So sánh với phong xe bằng kết quả tra bảng tàn cuộc.",
+  "t": "promotion",
+  "prep": ""
+ },
+ {
+  "i": 35,
+  "title": "Tính biến và chiếu hết thắt cổ",
+  "f": "5rk1/5Npp/8/8/8/1Q6/8/6K1 w - - 0 1",
+  "m": [
+   "f7h6",
+   "g8h8",
+   "b3g8",
+   "f8g8",
+   "h6f7"
+  ],
+  "s": "1. Nh6+ Kh8 2. Qg8+ Rxg8 3. Nf7#",
+  "task": "Dùng chiếu đôi, thí hậu kéo xe về sát vua và kết thúc bằng mã.",
+  "core": "Khi tính một tổ hợp, dựng hình sau từng nửa nước. Liệt kê mọi cách thoát chiếu trước khi tin vào nước thí. Ở đây, hậu b3 nhìn g8 qua c4, d5, e6, f7. Mã đang che đường ấy.",
+  "why": "Nh6+ vừa chiếu bằng mã vừa mở hậu nên vua phải chạy h8. Qg8+ được mã h6 giữ, buộc xe ăn hậu. Sau Nf7#, chính xe g8 và hai tốt khóa vua. Không quân nào có thể chắn một nước chiếu mã.",
+  "drill": "Yêu cầu tính thầm 90 giây trước khi chạm quân. Một bạn đọc biến, một bạn tìm nước phòng thủ bị bỏ sót. Bỏ tốt h7 và tìm chỗ biến mẫu mất tính bắt buộc.",
+  "err": "Thí Qg8 quá sớm. Ở vị trí đầu hậu chưa thể qua f7, sau khi mã dời phải kiểm cả ô bảo vệ g8.",
+  "q": "Sau Qg8+, quân nào khiến vua h8 không thể ăn hậu?",
+  "choices": [
+   "Mã h6",
+   "Vua g1",
+   "Tốt h7"
+  ],
+  "home": "Viết cây tính đến chiếu hết. Tại mỗi lượt của Đen, gạch một phương án trái luật và giải thích.",
+  "t": "mateIn3",
+  "prep": ""
+ },
+ {
+  "i": 36,
+  "title": "Ván Opera và tự phân tích",
+  "f": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+  "m": [
+   "d1d7",
+   "d8d7",
+   "h1d1",
+   "e7e6",
+   "b5d7",
+   "f6d7",
+   "b3b8",
+   "d7b8",
+   "d1d8"
+  ],
+  "s": "13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#",
+  "task": "Cầm Trắng trong ván Opera năm 1858. Tìm cách loại mã d7, đưa xe còn lại vào trận và kết thúc.",
+  "core": "Trắng đã nhập thành xa, xe d1 nhìn thẳng mã d7. Tượng b5, tượng g5 và hậu b3 phối hợp. Đen chưa kịp đưa tượng f8 và xe h8 vào trận. Đánh giá thời gian phát triển trước khi đếm quân thí.",
+  "why": "Xe d1 đổi lấy mã d7 để kéo xe đen tới đó. Xe h1 vào d1. Sau Bxd7+ Nxd7, hậu b8 chiếu kéo mã khỏi d7. Xe d8 chiếu hết, tượng g5 giữ d8 qua f6 và e7.",
+  "drill": "Xem lại từ đầu. Dừng trước nước 8, 10 và 16 của Trắng. Mỗi người nộp hai ứng viên, một phản biện và kết luận. Sau đó áp dụng đúng cách này vào một ván của mình.",
+  "err": "Chỉ nhớ nước thí hậu cuối. Bỏ tượng g5 ra khỏi hình cuối và yêu cầu Đen thử bắt xe d8 bằng vua.",
+  "q": "Sau 16.Qb8+ Nxb8, đường nào vừa được mở cho xe Trắng?",
+  "choices": [
+   "Cột d",
+   "Cột b",
+   "Đường chéo a1–h8"
+  ],
+  "home": "Nộp một ván tự ghi có ba thời điểm quyết định. Phân tích tay trước, đối chiếu Stockfish sau và viết một bài tập để sửa lỗi hay lặp lại.",
+  "t": "sacrifice",
+  "prep": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8"
+ }
+]

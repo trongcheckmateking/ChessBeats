@@ -32,12 +32,15 @@ Stockfish chạy trên thiết bị người dùng, không phải API phân tíc
 
 **Chuyển tiến độ từ MyChess v7** bằng cách xuất tệp JSON tiến độ ở bản cũ. Mở **Học cờ → Tiến độ trên thiết bị → Nhập tệp JSON**. ChessBeats chỉ gộp số bài đã học, thế đã giải và thế cần ôn. Mỗi bài hoàn thành được tính một lần, 20 XP cho bài học và 5 XP cho thế cờ. Dữ liệu nằm trong trình duyệt, tách theo tài khoản và hồ sơ khách. Dùng **Tải tiến độ** trước khi đổi thiết bị hoặc xóa dữ liệu trình duyệt.
 
-**Phân tích sâu** ở `/analysis` mở được từ lịch sử, màn xem lại và ván đã kết thúc. Trang này dùng các quân cờ và bản Stockfish đi kèm ChessBeats. Nút phân tích trong phòng online chỉ hiện sau khi ván kết thúc.
+**Phân tích sâu** ở `/analysis` mở được từ lịch sử, màn xem lại và ván đã kết thúc. Trang này dùng các quân cờ và bản Stockfish đi kèm ChessBeats. Nút phân tích trong phòng online chỉ hiện sau khi ván kết thúc. Từ hộp kết quả, một lượt trong lịch sử hoặc màn hoàn thành bài tập, chọn **Phân tích sâu** để máy chấm thế đang xem trước rồi chấm phần còn lại. Khi có kết quả đã lưu đủ cho ván này, ứng dụng mở lại ngay.
 
 1. Chọn **Mở ván** để dán PGN, FEN, tải tệp, chọn ván mẫu hoặc tìm biến khai cuộc theo tên tiếng Anh hay mã ECO. Giới hạn mỗi ván là 600 lượt đi và tệp nhập là 100 KB.
 2. Chọn **Chấm cả ván** hoặc **Chấm nước này**. Với FEN, chọn **Phân tích thế**. Bốn mức đặt độ sâu tối đa 10, 14, 18 và 20, với ngân sách thời gian lần lượt 0,5, 1,8, 6,5 và 16 giây mỗi thế. Máy có thể dừng sớm hơn. Kết quả hiển thị độ sâu thực tế và tối đa ba biến.
-3. Chọn **Xem nước hay** rồi dùng hai phím mũi tên để đi từng bước. **Thử sửa** đưa bàn về trước nước sai. Trong **Tổng quan**, lọc lỗi theo màu quân hoặc tải PGN có chú thích để dùng trong lớp. Kết quả chấm thuộc phiên xem hiện tại, hãy xuất trước khi đổi ván.
-4. Để minh họa cho lớp, chọn **Đòn đánh vào f7**, quan sát nước 3…Nf6 rồi thử 3…g6. Ván Opera cho thấy nước thí hậu 16.Qb8+ và cách chiếu hết sau khi đối thủ nhận hậu.
+3. Trong **Biên bản**, chạm một nước của Trắng hoặc Đen. Chọn **Xem nước hay** rồi dùng hai phím mũi tên để đi từng bước. **Thử sửa** đưa bàn về trước nước sai.
+4. Vào **Tổng quan**, chọn bên cần ôn rồi bấm **Luyện … lỗi**. Bàn cờ quay về phía người cần đi, bắt đầu từ lỗi làm giảm cơ hội thắng nhiều nhất. Tìm nước tốt hơn, chọn **Lỗi tiếp theo** và cuối cùng **Về tổng quan** để trở lại lượt đã xem. Có thể chạm từng lỗi riêng lẻ.
+5. Để minh họa cho lớp, chọn **Đòn đánh vào f7**, quan sát nước 3…Nf6 rồi thử 3…g6. Ván Opera cho thấy nước thí hậu 16.Qb8+ và cách chiếu hết sau khi đối thủ nhận hậu.
+
+**Dừng và tiếp tục chấm.** Chọn **Dừng** rồi **Tiếp tục chấm** ở cùng mức để bỏ qua các thế đã tính. Nếu trình duyệt cho phép, ChessBeats lưu kết quả của ván gần nhất cho mỗi tài khoản hoặc hồ sơ khách trong thẻ đang mở. Để khôi phục một ván nhập, mở lại đúng biên bản trong thẻ đó. Bộ nhớ tạm này dùng thế xuất phát và chuỗi nước đi, không lưu tên người chơi hoặc lời bình PGN. Chọn **Tổng quan → Tải PGN có chú thích** trước khi đóng thẻ hoặc chấm ván khác để giữ nhận xét cho lớp.
 
 Các nhãn và điểm chính xác là ước tính riêng của ChessBeats. Chế độ nhanh ngay dưới bàn chơi dùng sai lệch điểm quân. Phân tích sâu quy đổi điểm máy thành cơ hội thắng ước tính, ưu tiên so sánh các nước ở cùng một thế. Mốc giảm 5, 10 và 20 điểm phần trăm tương ứng với chưa chính xác, sai lầm và sai lầm nghiêm trọng. Các trường hợp chiếu hết, bỏ lỡ, khai cuộc và nước bắt buộc được xét riêng. Nhãn **Thiên tài** đòi hỏi một nước thí quân nổi bật có biến nhận quân được xác nhận. Nước bắt buộc không tính vào độ chính xác chung.
 
@@ -230,6 +233,9 @@ Chạy tại thư mục có `package.json`, sau khi đã cài thư viện:
 | `npm run test:durability` | Kiểm thử dữ liệu bền vững và các luồng liên quan |
 | `npm run email:check` | Kiểm tra kết nối/đăng nhập SMTP theo `.env` |
 | `npm run test:e2e` | Kiểm thử tích hợp; cần một development server chạy riêng |
+| `npm run test:study-browser` | Build ứng dụng rồi dùng Chromium để thử học, giải thế, phân tích, sửa lỗi, dừng và tiếp tục chấm, tải PGN và mở lại từ lịch sử |
+
+Chạy `npx playwright install chromium` một lần trước bài kiểm thử trình duyệt hoặc đặt `CHROMIUM_EXECUTABLE` tới Chromium có sẵn. Bài thử tự mở máy chủ nội bộ, dùng Stockfish thật và mô phỏng chạm với các chiều rộng 320, 360, 390 px cùng màn hình máy tính 1.366 px. Đặt biến `SCREENSHOT_DIR` khi cần ảnh kiểm tra bố cục. Vẫn cần kiểm tra hiệu năng trên điện thoại thật.
 
 Các test email tự động dùng SMTP giả lập và dữ liệu tạm, không chứng minh Gmail thật đã nhận thư. Test tự động cũng không thay thế việc kiểm tra hình ảnh, kéo thả, âm thanh và mạng thực tế. Chỉ ghi số liệu kiểm thử đã đo được vào báo cáo.
 

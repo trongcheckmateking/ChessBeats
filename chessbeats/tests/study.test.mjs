@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   Review,
   START,
+  levels,
   parseNotation,
   prepareGame,
   searchOpenings,
@@ -10,6 +11,7 @@ import {
   explain,
   annotatedPgn,
 } from '../src/study/analysis.js'
+import { cacheKey, hasScan, packScan, readScan } from '../src/study/scanCache.js'
 import { blank, mergeProgress, readProgress, recordAttempt } from '../src/study/progress.js'
 import { makePositions, selectPuzzles } from '../src/study/training.js'
 import lessons from '../src/study/data/lessons.json' with { type: 'json' }
@@ -136,4 +138,37 @@ test('MultiPV ignores bounds and incomplete depths and normalizes black scores',
   )
   assert.equal(Review.label(res.lines[0]), '−0.52')
   assert.equal(Review.collect('w', 3)('bestmove e2e4'), null)
+})
+
+test('a saved partial review is scoped to the viewer, opening position and moves, without player names', () => {
+  const game = prepareGame({ moves: ['e4', 'e5'], white: 'Test Player', autoReview: true })
+  assert.equal(game.autoReview, true)
+  const scan = { level: 'normal', depth: 13, lines: [{ value: 28, mate: 0, pv: ['e2e4', 'e7e5'] }] }
+  const raw = packScan(game, 'normal', [scan, null, null])
+  assert.notEqual(cacheKey('test-id'), cacheKey())
+  assert.ok(!raw.includes('Test Player'))
+  assert.deepEqual(readScan(raw, prepareGame({ moves: ['e2e4', 'e7e5'] }), levels), {
+    scans: [scan, null, null],
+    level: 'normal',
+  })
+  assert.equal(readScan(raw, prepareGame({ moves: ['e4', 'c5'] }), levels), null)
+  const start = START.replace('KQkq', '-')
+  assert.equal(readScan(raw, prepareGame({ start, moves: ['e4', 'e5'] }), levels), null)
+  assert.equal(readScan(raw, { ...game, demo: true }, levels), null)
+  assert.ok(hasScan(scan, 'normal'))
+  assert.ok(!hasScan(scan, 'deep'))
+  assert.ok(!hasScan(null, 'normal'))
+})
+
+test('review recovery ignores invalid entries and gets terminal positions from the board', () => {
+  const game = prepareGame({ moves: ['f3', 'e5', 'g4', 'Qh4#'] })
+  const scan = { level: 'fast', depth: 10, lines: [{ value: 26, mate: 0, pv: ['e2e4'] }] }
+  const bad = { ...scan, lines: [{ value: 0, mate: 0, pv: ['zzzz'] }] }
+  const raw = packScan(game, 'fast', [scan, bad, null, null, scan])
+  assert.equal(readScan('not json', game, levels), null)
+  assert.equal(readScan(raw.replaceAll('fast', 'unknown'), game, levels), null)
+  const { scans } = readScan(raw, game, levels)
+  assert.deepEqual(scans.slice(0, 4), [scan, null, null, null])
+  assert.equal(scans[4].end, 'Chiếu hết')
+  assert.ok(hasScan(scans[4], 'expert'))
 })

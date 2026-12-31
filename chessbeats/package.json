@@ -14,6 +14,7 @@
     "dev:client": "vite",
     "start": "node --env-file-if-exists=.env server/index.js",
     "test:e2e": "node tests/e2e.mjs",
+    "test:study-browser": "npm run build && node --test tests/study-browser.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:durability": "node tests/durability.mjs",
     "test:email-auth": "node tests/email-auth.mjs",

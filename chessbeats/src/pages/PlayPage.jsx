@@ -1,18 +1,20 @@
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
-import { t as translate } from "../i18n/locale.js";
+import { t as translate, useLanguage } from "../i18n/locale.js";
 import { classicPieces, ChessPiece } from '../components/ClassicPieces.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import SmoothChessboard from '../components/SmoothChessboard.jsx';
 import { Alert, Box, Button, Card, CardContent, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Grid, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import PawnMark from '../components/PawnMark.jsx';
 import { copyText } from '../utils/clipboard.js';
 import { DEFAULT_MODE, DEFAULT_TIME_CONTROL, buildCanonicalPgn, formatMoveText, getGameOutcome } from '../utils/gameHistory.js';
 import { makeId, readActiveGame, readHistory, writeActiveGame, writeHistory } from '../utils/storage.js';
 import { materialFromFen } from '../utils/material.js';
 import { isMuted, playSfx, setMuted } from '../utils/sfx.js';
-import { BOARD_THEMES, detectOpening, readBoardTheme, writeBoardTheme } from '../utils/openings.js';
+import { PaletteButton } from '../components/BoardLooks.jsx'
+import { detectOpening } from '../utils/openings.js';
 import { evalToWhitePercent, evaluateBoard } from '../utils/chessAi.js';
 import StockfishCoach from '../components/StockfishCoach.jsx';
 import GameAnalysis from '../components/GameAnalysis.jsx';
@@ -56,7 +58,16 @@ function getLastMove(game) {
 }
 export default function PlayPage() {
   const initialSnapshotRef = useRef(undefined);
-  if (initialSnapshotRef.current === undefined) initialSnapshotRef.current = readActiveGame();
+  const english = useLanguage() === 'en'
+  const tr = (vi, en) => english ? en : vi
+  const location = useLocation()
+  const navigation = useNavigationType()
+  if (initialSnapshotRef.current === undefined) {
+    const saved = readActiveGame()
+    const mode = navigation === 'PUSH' ? location.state?.opponent : null
+    const active = saved?.sanMoves?.length && getGameOutcome(hydrateGame(saved), saved.manualOutcome, saved.whiteTime, saved.blackTime).result === '*'
+    initialSnapshotRef.current = !active && ['human', 'easy', 'medium', 'hard'].includes(mode) ? { opponentMode: mode } : saved
+  }
   const initialSnapshot = initialSnapshotRef.current;
   const gameRef = useRef(null);
   if (!gameRef.current) gameRef.current = hydrateGame(initialSnapshot);
@@ -68,7 +79,6 @@ export default function PlayPage() {
   const [hintMove, setHintMove] = useState(null);
   const [orientation, setOrientation] = useState(initialSnapshot?.orientation === 'black' ? 'black' : 'white');
   const [opponentMode, setOpponentMode] = useState(initialSnapshot?.opponentMode || 'human'); // 'human' | 'easy' | 'medium' | 'hard'
-  const [boardThemeKey, setBoardThemeKey] = useState(() => readBoardTheme());
   const [sfxOff, setSfxOff] = useState(() => isMuted());
   const [whiteTime, setWhiteTime] = useState(() => Number.isFinite(initialSnapshot?.whiteTime) ? initialSnapshot.whiteTime : START_SECONDS);
   const [blackTime, setBlackTime] = useState(() => Number.isFinite(initialSnapshot?.blackTime) ? initialSnapshot.blackTime : START_SECONDS);
@@ -102,13 +112,12 @@ export default function PlayPage() {
   const currentFingerprint = `${outcome.result}|${historyKey}`;
   const isCurrentSaved = Boolean(savedEntryId) && savedFingerprint === currentFingerprint;
 
-  const boardTheme = BOARD_THEMES[boardThemeKey] || BOARD_THEMES.classic;
   const material = useMemo(() => materialFromFen(displayFen), [displayFen]);
   const evalPercent = useMemo(() => evalToWhitePercent(evaluateBoard(displayFen)), [displayFen]);
   const opening = useMemo(() => detectOpening(history), [historyKey]);
 
   const blackLabel = opponentMode === 'human'
-    ? 'Guest player'
+    ? translate('Người chơi 2')
     : opponentMode === 'easy'
       ? translate('Máy (Dễ)')
       : opponentMode === 'medium'
@@ -375,14 +384,14 @@ export default function PlayPage() {
   }
   function requestResign() {
     if (isFinished) {
-      setMessage(translate('Ván đã kết thúc. Hãy chọn New game để bắt đầu ván mới.'));
+      setMessage(tr('Ván đã kết thúc. Chọn Ván mới để chơi tiếp.', 'Game over. Select New game to play again.'));
       return;
     }
     setConfirmFinishAction('resign');
   }
   function requestDraw() {
     if (isFinished) {
-      setMessage(translate('Ván đã kết thúc. Hãy chọn New game để bắt đầu ván mới.'));
+      setMessage(tr('Ván đã kết thúc. Chọn Ván mới để chơi tiếp.', 'Game over. Select New game to play again.'));
       return;
     }
     setConfirmFinishAction('draw');
@@ -488,17 +497,38 @@ export default function PlayPage() {
       setMessage(translate('Không thể sao chép lịch sử nước đi trên trình duyệt này.'));
     }
   }
+  const sideName = color => color === 'w' ? tr('Trắng', 'White') : tr('Đen', 'Black')
+  const activeSide = sideName(game.turn())
+  const winner = sideName(outcome.result === '1-0' ? 'w' : 'b')
+  const resultTitle = outcome.winner ? winner + tr(' thắng!', ' wins!') : tr('Ván cờ hòa', 'Draw')
+  const resultReason = String(translate(outcome.reason) || '').replace('White', sideName('w')).replace('Black', sideName('b'))
   const status = isReviewing
-    ? safeReviewPly === 0
-      ? translate('Review · vị trí bắt đầu')
-      : `Review · ${reviewPosition?.san || ''}`
-    : isFinished
-      ? outcome.winner
-        ? `${outcome.winner} wins · ${outcome.reason}`
-        : `Draw · ${outcome.reason}`
-      : game.isCheck()
-        ? `${game.turn() === 'w' ? 'White' : 'Black'} is in check`
-        : `${game.turn() === 'w' ? 'White' : 'Black'} to move`;
+    ? tr('Xem lại · ', 'Review · ') + (safeReviewPly === 0 ? tr('Ban đầu', 'Start') : reviewPosition?.san)
+    : isFinished ? resultTitle
+    : activeSide + (game.isCheck() ? tr(' bị chiếu', ' in check') : tr(' đi', ' to move'))
+  const seat = (color, position) => {
+    const white = color === 'w'
+    const label = white ? (opponentMode === 'human' ? tr('Người chơi 1', 'Player 1') : tr('Bạn', 'You')) : blackLabel
+    const running = game.turn() === color && started && !isFinished && !isReviewing
+    return (
+      <Box className={'player-row ' + position} data-color={color}>
+        <Box className={'player-avatar ' + (white ? 'white' : '')}>
+          <ChessPiece code={color + 'P'} size={29} />
+        </Box>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Stack className="local-seat-name" direction="row" alignItems="center" sx={{ columnGap: 1 }}>
+            <Typography fontWeight={800}>{sideName(color)}</Typography>
+            <Typography variant="caption" color="text.secondary">{label}</Typography>
+          </Stack>
+          <Box className="captured-row" aria-label={translate('Quân đã ăn')}>
+            {material[color].pieces.map((g, i) => <ChessPiece key={i} code={g} size={18} />)}
+            {material[color].lead > 0 && <b>+{material[color].lead}</b>}
+          </Box>
+        </Box>
+        <Box className={'clock' + (running ? ' active' : '')}>{formatTime(white ? whiteTime : blackTime)}</Box>
+      </Box>
+    )
+  }
 
   const boardOptions = {
     pieces: classicPieces,
@@ -509,12 +539,6 @@ export default function PlayPage() {
     boardOrientation: orientation,
     animationDurationInMs: 160,
     squareStyles,
-    darkSquareStyle: {
-      backgroundColor: boardTheme.dark
-    },
-    lightSquareStyle: {
-      backgroundColor: boardTheme.light
-    },
     boardStyle: {
       borderRadius: '8px',
       overflow: 'hidden'
@@ -528,56 +552,22 @@ export default function PlayPage() {
       <Grid container spacing={{ xs: 2, lg: 2.5 }} alignItems="flex-start">
         <Grid size={{ xs: 12, lg: 8 }}>
           <Box className="game-area">
-            <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between" flexWrap="wrap" useFlexGap sx={{ mb: 0.8 }}>
-              <ToggleButtonGroup
-                size="small"
-                exclusive
-                value={opponentMode}
-                onChange={(_, v) => v && setOpponentMode(v)}
-                aria-label="Opponent mode"
-              >
-                <ToggleButton value="human" sx={{ py: 0.3, px: 1.2, fontSize: 12 }}>{translate("2 người")}</ToggleButton>
-                <ToggleButton value="easy" sx={{ py: 0.3, px: 1.2, fontSize: 12 }}>{translate("Máy (Dễ)")}</ToggleButton>
-                <ToggleButton value="medium" sx={{ py: 0.3, px: 1.2, fontSize: 12 }}>{translate("Máy (Vừa)")}</ToggleButton>
-                <ToggleButton value="hard" sx={{ py: 0.3, px: 1.2, fontSize: 12 }}>{translate("Máy (Khó)")}</ToggleButton>
+            <div className="local-game-tools">
+              <ToggleButtonGroup size="small" exclusive value={opponentMode}
+                onChange={(_, v) => v && setOpponentMode(v)} aria-label={tr('Chế độ chơi', 'Opponent mode')}>
+                <ToggleButton value="human">{translate('2 người')}</ToggleButton>
+                <ToggleButton value="easy">{tr('Máy dễ', 'Easy AI')}</ToggleButton>
+                <ToggleButton value="medium">{tr('Máy vừa', 'Mid AI')}</ToggleButton>
+                <ToggleButton value="hard">{tr('Máy khó', 'Hard AI')}</ToggleButton>
               </ToggleButtonGroup>
-
-              <Stack direction="row" spacing={0.8} alignItems="center">
-                {opening && <span className="opening-pill">{opening.code} · {opening.name}</span>}
-                {Object.values(BOARD_THEMES).map(t => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    title={t.label}
-                    aria-label={t.label}
-                    className={`theme-swatch-btn ${boardThemeKey === t.id ? 'active' : ''}`}
-                    style={{ background: `linear-gradient(135deg, ${t.light} 50%, ${t.dark} 50%)` }}
-                    onClick={() => {
-                      setBoardThemeKey(t.id);
-                      writeBoardTheme(t.id);
-                    }}
-                  />
-                ))}
-              </Stack>
-            </Stack>
+              <div className="local-opening">
+                {opening && <span className="opening-pill" title={opening.name}>{opening.code} · {opening.name}</span>}
+              </div>
+              <PaletteButton />
+            </div>
 
             <Box className="play-board-stage">
-              <Box className="player-row top-player">
-                <Box className="player-avatar pawn-avatar-dark"><PawnMark size={30} /></Box>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Typography fontWeight={800}>Black</Typography>
-                    <Typography variant="caption" color="text.secondary">{blackLabel}</Typography>
-                  </Stack>
-                  <Box className="captured-row" aria-label={translate("Quân đã ăn")}>
-                    {material.b.pieces.map((g, i) => <ChessPiece key={i} code={g} size={18} />)}
-                    {material.b.lead > 0 && <b>+{material.b.lead}</b>}
-                  </Box>
-                </Box>
-                <Box className={`clock ${game.turn() === 'b' && started && !isFinished && !isReviewing ? 'active' : ''}`}>
-                  {translate(formatTime(blackTime))}
-                </Box>
-              </Box>
+              {seat(orientation === 'white' ? 'b' : 'w', 'top-player')}
 
               <Box className="eval-bar-strip" title="Evaluation Bar">
                 <Box className="eval-bar-white" style={{ width: `${evalPercent}%` }} />
@@ -585,26 +575,11 @@ export default function PlayPage() {
 
               <Box className={`board-shell ${isReviewing ? 'board-reviewing' : ''}`}>
                 <SmoothChessboard options={boardOptions} reviewMove={isFinished ? analysisRows[activePly - 1] : null} />
-                {translate(isReviewing && <Box className="review-board-badge">{translate("Review mode · nước")}{' '}{translate(safeReviewPly)}/{translate(history.length)}
+                {translate(isReviewing && <Box className="review-board-badge">{tr('Xem lại · nước', 'Review · ply')}{' '}{translate(safeReviewPly)}/{translate(history.length)}
                   </Box>)}
               </Box>
 
-              <Box className="player-row bottom-player">
-                <Box className="player-avatar white pawn-avatar-light"><PawnMark size={30} /></Box>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Typography fontWeight={800}>White</Typography>
-                    <Typography variant="caption" color="text.secondary">You</Typography>
-                  </Stack>
-                  <Box className="captured-row" aria-label={translate("Quân đã ăn")}>
-                    {material.w.pieces.map((g, i) => <ChessPiece key={i} code={g} size={18} />)}
-                    {material.w.lead > 0 && <b>+{material.w.lead}</b>}
-                  </Box>
-                </Box>
-                <Box className={`clock ${game.turn() === 'w' && started && !isFinished && !isReviewing ? 'active' : ''}`}>
-                  {translate(formatTime(whiteTime))}
-                </Box>
-              </Box>
+              {seat(orientation === 'white' ? 'w' : 'b', 'bottom-player')}
             </Box>
 
             {translate(message && <Alert severity="info" sx={{ mt: 1.5 }} onClose={() => setMessage('')}>{translate(message)}</Alert>)}
@@ -616,11 +591,11 @@ export default function PlayPage() {
             <CardContent sx={{ p: 0 }}>
               <Box className="play-panel-top-actions">
                 <Button fullWidth size="large" variant="contained" onClick={requestNewGame}>
-                  New game
+                  {tr('Ván mới', 'New game')}
                 </Button>
                 <Stack direction="row" spacing={1}>
                   <Button fullWidth variant="outlined" onClick={() => setOrientation(value => value === 'white' ? 'black' : 'white')}>
-                    Flip board
+                    {tr('Xoay bàn', 'Flip board')}
                   </Button>
                   <Button fullWidth variant="outlined" onClick={showHint} disabled={isFinished || isReviewing || hintBusy} startIcon={<UiIcon name="💡" size={17} />}>
                     {hintBusy ? translate("Đang phân tích…") : translate("Gợi ý")}
@@ -630,6 +605,9 @@ export default function PlayPage() {
 
               <Divider />
 
+              {opening && <Box sx={{ px: 2, pb: 1, display: 'none', '@media(max-width:670px)': { display: 'block' } }}>
+                <span className="opening-pill">{opening.code} · {opening.name}</span>
+              </Box>}
               <Box className="live-moves-header">
                 <Box>
                   <Typography variant="h6" fontWeight={850}>{translate("Nước đi")}</Typography>
@@ -664,7 +642,7 @@ export default function PlayPage() {
 
               <Divider />
 
-              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
+              {isFinished && <Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={history} reviewPlayers={{ white: translate('Bạn'), black: blackLabel }} result={outcome.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jumpToPly} /></Box>}
               {isFinished && <Divider />}
 
               <Box sx={{ p: 1.2 }}>
@@ -689,19 +667,19 @@ export default function PlayPage() {
               <Box className="game-controls-footer">
                 <Typography variant="caption" color="text.secondary" className="game-controls-label">{translate("Điều khiển ván đấu")}</Typography>
                 <Box className="game-controls-grid">
-                  <Button variant="outlined" onClick={undoMove}>Undo</Button>
-                  <Button variant="outlined" onClick={requestDraw}>Draw</Button>
-                  <Button variant="outlined" color="warning" onClick={requestResign}>Resign</Button>
+                  <Button variant="outlined" onClick={undoMove}>{tr('Đi lại', 'Undo')}</Button>
+                  <Button variant="outlined" onClick={requestDraw}>{tr('Hòa', 'Draw')}</Button>
+                  <Button variant="outlined" color="warning" onClick={requestResign}>{tr('Xin thua', 'Resign')}</Button>
                 </Box>
               </Box>
 
               <Divider />
 
               <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap alignItems="center" sx={{ p: 1.2 }}>
-                <Button size="small" variant="text" onClick={copyCurrentMoves} disabled={!history.length && !isFinished}>Copy moves</Button>
-                <Button size="small" variant="text" onClick={copyCurrentPgn} disabled={!history.length && !isFinished}>Copy PGN</Button>
-                <Button component={Link} to="/history" size="small" variant="text">History</Button>
-                <Button component={Link} to="/music" size="small" variant="text">Music</Button>
+                <Button size="small" variant="text" onClick={copyCurrentMoves} disabled={!history.length && !isFinished}>{tr('Sao chép nước đi', 'Copy moves')}</Button>
+                <Button size="small" variant="text" onClick={copyCurrentPgn} disabled={!history.length && !isFinished}>{tr('Sao chép PGN', 'Copy PGN')}</Button>
+                <Button component={Link} to="/history" size="small" variant="text">{tr('Lịch sử', 'History')}</Button>
+                <Button component={Link} to="/music" size="small" variant="text">{tr('Nhạc', 'Music')}</Button>
                 <Button size="small" variant="text" startIcon={<UiIcon name={sfxOff ? '🔇' : '🔊'} size={15} />} onClick={() => {
                   setMuted(!sfxOff);
                   setSfxOff(!sfxOff);
@@ -719,13 +697,13 @@ export default function PlayPage() {
         <DialogTitle>{translate(confirmFinishAction === 'resign' ? translate('Xác nhận xin thua?') : translate('Xác nhận hòa?'))}</DialogTitle>
         <DialogContent>
           <Typography color="text.secondary">
-            {translate(confirmFinishAction === 'resign' ? translate(`${game.turn() === 'w' ? 'White' : 'Black'} sẽ xin thua và ván đấu kết thúc.`) : translate('Ván đấu sẽ được kết thúc với kết quả hòa 1/2-1/2.'))}
+            {translate(confirmFinishAction === 'resign' ? activeSide + tr(' sẽ xin thua và ván đấu kết thúc.', ' will resign and end the game.') : translate('Ván đấu sẽ được kết thúc với kết quả hòa 1/2-1/2.'))}
           </Typography>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmFinishAction(null)}>{translate("Hủy")}</Button>
           <Button variant="contained" color={confirmFinishAction === 'resign' ? 'warning' : 'primary'} onClick={applyFinishAction}>
-            {translate(confirmFinishAction === 'resign' ? translate('Xác nhận Resign') : translate('Xác nhận Draw'))}
+            {translate(confirmFinishAction === 'resign' ? tr('Xin thua', 'Resign') : tr('Đồng ý hòa', 'Accept draw'))}
           </Button>
         </DialogActions>
       </Dialog>
@@ -772,16 +750,17 @@ export default function PlayPage() {
           <Box className={`game-over-icon ${outcome.winner ? 'win' : 'draw'}`}>
             {outcome.winner ? <ChessPiece code={outcome.winner[0].toLowerCase() + 'Q'} size={68} /> : '½'}
           </Box>
-          <Typography variant="overline" color="text.secondary">GAME OVER</Typography>
+          <Typography variant="overline" color="text.secondary">{tr('Kết thúc ván đấu', 'GAME OVER')}</Typography>
           <Typography variant="h4" sx={{ mt: 0.5 }}>
-            {translate(outcome.winner ? translate(`${outcome.winner} thắng!`) : translate('Ván cờ hòa'))}
+            {resultTitle}
           </Typography>
-          <Typography color="text.secondary" sx={{ mt: 1 }}>{translate(outcome.reason)}</Typography>
+          <Typography color="text.secondary" sx={{ mt: 1 }}>{resultReason}</Typography>
           <Chip label={translate(outcome.result)} color="primary" sx={{ mt: 2, fontWeight: 900 }} />
 
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3 }}>
-            <Button variant="contained" onClick={resetGame}>{translate("Chơi ván mới")}</Button>
-            <Button component={Link} to="/history" variant="outlined">History</Button>
+          <DeepReviewLink moves={history} white={translate('Bạn')} black={blackLabel} result={outcome.result} variant="contained" fullWidth sx={{ mt: 2.5 }} />
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 1.5 }}>
+            <Button variant="outlined" onClick={resetGame}>{translate("Chơi ván mới")}</Button>
+            <Button component={Link} to="/history" variant="outlined">{translate('History')}</Button>
           </Stack>
           <Button size="small" color="inherit" onClick={() => {
             setShowGameOver(false);

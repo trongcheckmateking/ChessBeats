@@ -1,91 +1,338 @@
-import UiIcon from '../components/UiIcon.jsx'
-import { t as translate } from "../i18n/locale.js";
-import { useEffect, useMemo, useState } from 'react';
-import { Box, Button, Card, CardContent, Chip, Grid, Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
-import PawnMark from '../components/PawnMark.jsx';
-import StatCard from '../components/StatCard.jsx';
-import { normalizeStoredGame, outcomeForPlayer } from '../utils/gameHistory.js';
-import { HISTORY_UPDATED_EVENT, readHistory } from '../utils/storage.js';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useTheme } from '@mui/material/styles'
+import { Chess } from 'chess.js'
+import Icon, { Emblem } from '../components/ActionIcon.jsx'
+import KnightArt from '../components/KnightArt.jsx'
+import { useSession } from '../context/SessionContext.jsx'
+import { useLanguage } from '../i18n/locale.js'
+import { getGameOutcome, outcomeForPlayer } from '../utils/gameHistory.js'
+import { readActiveGame } from '../utils/storage.js'
+import useAccountHistory from '../hooks/useAccountHistory.js'
+import { useLearning } from '../study/useLearning.js'
+import { useNotebook } from '../study/useNotebook.js'
+import {
+  activityEvent,
+  activityKey,
+  goals,
+  readLocalActivity,
+  saveActivity,
+  weekly,
+} from '../study/activity.js'
+import { dailyPuzzle, exerciseUrl, lessonUrl, selectPuzzles } from '../study/training.js'
+import lessons from '../study/data/lessons.json'
+import DailyPuzzle from '../study/DailyPuzzle.jsx'
+import './home.css'
 
-const features = [
-  ['⚡', translate('Chơi online'), 'Tạo phòng hoặc ghép trận nhanh: hai người chơi cờ thời gian thực qua WebSocket, kèm chat và nghe nhạc đồng bộ.', '/online'],
-  ['pawn', 'Play Chess', 'Bàn cờ tương tác với AI Bot 3 cấp độ hoặc 2 người, nhận diện khai cuộc ECO, thanh đánh giá thế cờ và gợi ý nước đi.', '/play'],
-  ['♪', 'Music & Lyrics', 'Nghe nhạc local hoặc nạp kho nhạc mẫu, visualizer sóng âm và lời .LRC/.TXT chạy đồng bộ karaoke.', '/music'],
-  ['▥', 'Dashboard', 'Theo dõi số ván, thắng/thua/hòa, tỷ lệ thắng theo màu quân và hoạt động gần đây.', '/dashboard'],
-  ['↺', 'History', 'Replay từng nước bằng phím mũi tên, lọc kết quả, sao chép PGN và tải file ván đấu.', '/history'],
-  ['⇄', translate('Phòng thí nghiệm'), 'Đo trực tiếp HTTP so với WebSocket và xem số liệu máy chủ được đẩy mỗi giây.', '/lab']
-];
-
-export default function HomePage() {
-  const [games, setGames] = useState(() => readHistory().map(normalizeStoredGame));
+function ongoing() {
+  const game = readActiveGame()
+  if (!game?.sanMoves?.length) return false
+  try {
+    const chess = new Chess()
+    for (const san of game.sanMoves) chess.move(san)
+    return getGameOutcome(chess, game.manualOutcome, game.whiteTime, game.blackTime).result === '*'
+  } catch {
+    return false
+  }
+}
+function QuickPlay({ tr }) {
+  const [resume] = useState(ongoing)
+  return (
+    <div className="home-quick">
+      <Link className="quick-online" to="/online">
+        <KnightArt />
+        <span>
+          <Icon name="world" size={18} />
+          ChessBeats
+        </span>
+        <strong>
+          {tr('Chơi trực tuyến', 'Play online')} <Icon name="next" size={24} />
+        </strong>
+      </Link>
+      <div className="quick-offline">
+        {resume ? (
+          <Link to="/play">
+            <Icon name="play" />
+            {tr('Tiếp tục ván đấu', 'Resume game')} <Icon name="next" />
+          </Link>
+        ) : (
+          <>
+            <Link to="/play" state={{ opponent: 'easy' }}>
+              <Icon name="bot" />
+              {tr('Chơi với máy', 'Computer')}
+            </Link>
+            <Link to="/play" state={{ opponent: 'human' }}>
+              <Icon name="people" />
+              {tr('Hai người', 'Two players')}
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+function Tracker({ activity, change, today, tr }) {
+  const { days, total, streak } = weekly(activity, today)
+  const [show, setShow] = useState(false)
+  const target = activity.goal
+  return (
+    <article className="home-module home-track">
+      <div className="home-caption">
+        <h2>{tr('Nhịp luyện tập', 'Training rhythm')}</h2>
+        <span className="daily-flame">
+          <Icon name="fire" size={18} />
+          {streak} {tr('ngày', streak === 1 ? 'day' : 'days')}
+        </span>
+      </div>
+      <div className="training-week">
+        {days.map(({ date, count }) => {
+          const d = new Date(date * 86400000)
+          const dow = d.getUTCDay()
+          const name = d.toLocaleDateString(tr('vi-VN', 'en-US'), {
+            day: 'numeric',
+            month: 'numeric',
+            timeZone: 'UTC',
+          })
+          return (
+            <div
+              key={date}
+              className={count ? 'trained' : ''}
+              aria-current={date === today ? 'date' : undefined}
+              title={name + ' · ' + count + ' ' + tr('lượt', 'tasks')}
+              aria-label={name + ' · ' + count + ' ' + tr('lượt', 'tasks')}
+            >
+              <span>
+                {
+                  tr(['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'])[
+                    dow
+                  ]
+                }
+              </span>
+              <b>{count ? <Icon name="check" size={17} /> : d.getUTCDate()}</b>
+            </div>
+          )
+        })}
+      </div>
+      <button className="home-goal" aria-expanded={show} onClick={() => setShow((v) => !v)}>
+        <span>
+          <Icon name="goal" size={17} />
+          {tr('Mục tiêu hôm nay', 'Daily goal')}
+        </span>
+        <b>
+          {total}/{target} {tr('lượt', 'tasks')} <Icon name="down" size={16} />
+        </b>
+      </button>
+      <progress
+        max={target}
+        value={Math.min(target, total)}
+        aria-label={tr('Tiến độ hôm nay', 'Daily progress')}
+      />
+      {show && (
+        <div className="goal-editor">
+          <div>
+            {goals.map((n) => (
+              <button
+                key={n}
+                aria-pressed={n === target}
+                onClick={() => {
+                  change({ goal: n })
+                  setShow(false)
+                }}
+              >
+                {n} {tr('lượt', n === 1 ? 'task' : 'tasks')}
+              </button>
+            ))}
+          </div>
+          <small>
+            {tr(
+              'Mỗi bài học và thế giải đúng tính một lần mỗi ngày. Tự giải đúng trong Sổ ôn tính thêm tối đa một lượt. Luyện mỗi ngày để giữ chuỗi.',
+              'Each lesson and puzzle counts once per day. Solve independently in your notebook for one more task. Practice every day to maintain your streak.',
+            )}
+          </small>
+        </div>
+      )}
+    </article>
+  )
+}
+function Shortcut({ icon, title, desc, to, state, tint }) {
+  return (
+    <Link className="home-shortcut" to={to} state={state}>
+      <i className={tint}>
+        <Icon name={icon} size={21} />
+      </i>
+      <div>
+        <b>{title}</b>
+        <small>{desc}</small>
+      </div>
+      <Icon name="arrow" size={17} />
+    </Link>
+  )
+}
+function Launchpad({ user, english }) {
+  const tr = (vi, en) => (english ? en : vi)
+  const { progress, record, warning } = useLearning(user?.id)
+  const { cards, today } = useNotebook(user?.id)
+  const { games } = useAccountHistory()
+  const [activity, setActivity] = useState(() => readLocalActivity(user?.id, today))
+  const [error, setError] = useState(false)
   useEffect(() => {
-    const refresh = () => setGames(readHistory().map(normalizeStoredGame));
-    window.addEventListener(HISTORY_UPDATED_EVENT, refresh);
-    window.addEventListener('storage', refresh);
+    function sync(e) {
+      if (!e?.key || e.key === activityKey(user?.id)) setActivity(readLocalActivity(user?.id, today))
+    }
+    sync()
+    window.addEventListener(activityEvent, sync)
+    window.addEventListener('storage', sync)
     return () => {
-      window.removeEventListener(HISTORY_UPDATED_EVENT, refresh);
-      window.removeEventListener('storage', refresh);
-    };
-  }, []);
-  const stats = useMemo(() => {
-    const completed = games.filter(game => game.result !== '*');
-    const wins = completed.filter(game => outcomeForPlayer(game) === 'win').length;
-    const draws = completed.filter(game => outcomeForPlayer(game) === 'draw').length;
-    const winRate = completed.length ? Math.round(wins / completed.length * 100) : 0;
-    return {
-      completed: completed.length,
-      wins,
-      draws,
-      winRate
-    };
-  }, [games]);
-  return <Box>
-      <Box className="home-hero-card">
-        <Stack spacing={2.2} alignItems="flex-start" sx={{ maxWidth: 860 }}>
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            <Chip label="React 19 + Material UI" color="primary" size="small" />
-            <Chip label="Chess + Synchronized Music" variant="outlined" size="small" />
-            <Chip label="WebSocket · Socket.IO + SQLite" variant="outlined" size="small" />
-          </Stack>
-          <Typography variant="h3">Play Chess and Feel the Music</Typography>
-          <Typography variant="h6" color="text.secondary" fontWeight={400} sx={{ lineHeight: 1.55 }}>
-            ChessBeats là không gian kết hợp cờ vua và âm nhạc thời gian thực: đấu trực tuyến với bạn bè qua WebSocket, nghe chung một bài nhạc đồng bộ từng mili-giây, hoặc luyện tập với AI Bot và kho nhạc LRC.
-          </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 0.5 }}>
-            <Button component={Link} to="/online" variant="contained" size="large" startIcon={<UiIcon name="⚡" size={18} />}>{translate("Chơi online")}</Button>
-            <Button component={Link} to="/play" variant="outlined" size="large" startIcon={<PawnMark size={20} />}>{translate("Luyện tập")}</Button>
-            <Button component={Link} to="/music" variant="text" size="large" startIcon={<UiIcon name="♪" size={18} />}>Mở Music</Button>
-          </Stack>
-        </Stack>
-      </Box>
-
-      <Grid container spacing={2} sx={{ mb: 3 }}>
-        <Grid size={{ xs: 6, md: 3 }}><StatCard label="Completed" value={stats.completed} helper={translate("Ván đã kết thúc")} /></Grid>
-        <Grid size={{ xs: 6, md: 3 }}><StatCard label="Wins" value={stats.wins} helper={translate("Cả ván luyện tập và ván online")} /></Grid>
-        <Grid size={{ xs: 6, md: 3 }}><StatCard label="Draws" value={stats.draws} helper={translate("Số ván hòa")} /></Grid>
-        <Grid size={{ xs: 6, md: 3 }}><StatCard label="Win rate" value={`${stats.winRate}%`} helper={translate("Cập nhật từ History")} /></Grid>
-      </Grid>
-
-      <Grid container spacing={2}>
-        {translate(features.map(([icon, title, description, to]) => <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={title}>
-            <Card component={Link} to={to} className="home-feature-card" sx={{
-              height: '100%',
-              textDecoration: 'none',
-              color: 'inherit'
-            }}>
-              <CardContent sx={{ p: 2.5 }}>
-                <Box className="home-icon-badge">
-                  {translate(icon === 'pawn' ? <PawnMark size={30} className="home-pawn-mark" /> : <UiIcon name={icon} size={26} />)}
-                </Box>
-                <Typography variant="h6" sx={{ mb: 0.6 }}>{translate(title)}</Typography>
-                <Typography color="text.secondary" variant="body2" sx={{ lineHeight: 1.6 }}>{translate(description)}</Typography>
-                <Typography className="home-feature-link" variant="body2" sx={{ mt: 2, fontWeight: 800 }}>
-                  Mở trang →
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>))}
-      </Grid>
-    </Box>;
+      window.removeEventListener(activityEvent, sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [user?.id, today])
+  function change(values) {
+    setActivity((prev) => ({ ...prev, ...values }))
+    setError(!saveActivity(user?.id, (prev) => ({ ...prev, ...values }), today))
+  }
+  const puzzleId = dailyPuzzle(today, activity.tier)
+  const solved = !!activity.days[today]?.includes('puzzle:' + puzzleId)
+  const learned = Object.keys(progress.lessons).length
+  const puzzles = Object.keys(progress.done).length
+  const xp = learned * 20 + puzzles * 5
+  const lesson = lessons.find((l) => !progress.lessons[l.i])
+  const later = cards.filter((c) => c.due <= today).length
+  const mistakes = selectPuzzles('wrong', progress)
+  const recent = games.find((g) => g.result !== '*' && g.sanMoves?.length)
+  const completed = games.filter((g) => g.result !== '*')
+  const wins = completed.filter((g) => outcomeForPlayer(g) === 'win').length
+  const draws = completed.filter((g) => outcomeForPlayer(g) === 'draw').length
+  const winRate = completed.length ? Math.round((wins / completed.length) * 100) : 0
+  const date = new Date(today * 86400000).toLocaleDateString(tr('vi-VN', 'en-GB'), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  })
+  const currentTheme = useTheme().palette.mode
+  return (
+    <section className={'cb-study cb-home cb-' + currentTheme}>
+      <header className="home-top">
+        <div className="home-identity">
+          <Emblem size={31} />
+          <b>
+            Chess<span>Beats</span>
+          </b>
+        </div>
+        <div className="home-date">{date}</div>
+        <Link to="/learn" className="home-xp" aria-label={xp + ' XP'}>
+          <Icon name="bolt" size={17} />
+          {xp} XP
+        </Link>
+        {user && (
+          <Link className="home-avatar" to="/account" aria-label={user.name}>
+            {user.name?.slice(0, 1).toUpperCase()}
+          </Link>
+        )}
+      </header>
+      {(warning || error) && (
+        <p className="cb-warning" role="alert">
+          {warning || tr('Tùy chọn chỉ áp dụng cho lần mở này.', 'Preferences could not be saved.')}
+        </p>
+      )}
+      <div className="home-columns">
+        <DailyPuzzle
+          id={puzzleId}
+          key={today + '-' + puzzleId}
+          tier={activity.tier}
+          changeTier={(tier) => change({ tier })}
+          record={record}
+          completed={solved}
+          already={!!progress.done[puzzleId]}
+          english={english}
+        />
+        <aside className="home-side">
+          <QuickPlay tr={tr} />
+          <Tracker activity={activity} change={change} today={today} tr={tr} />
+          <section className="home-module home-training">
+            <div className="home-caption">
+              <h2>{tr('Góc học tập', 'Study room')}</h2>
+              <Link to="/learn">
+                {learned}/36 {tr('bài', 'lessons')}
+              </Link>
+            </div>
+            <Shortcut
+              icon="learn"
+              tint="violet"
+              to={lesson ? lessonUrl(lesson.i) : '/learn'}
+              title={lesson ? tr('Học tiếp', 'Continue learning') : tr('Xem lại bài học', 'Review lessons')}
+              desc={
+                lesson
+                  ? tr('Bài ' + lesson.i + ' · ' + lesson.title, 'Lesson ' + lesson.i + ' · ' + lesson.title)
+                  : tr('Đã hoàn thành lộ trình', 'Course completed')
+              }
+            />
+            <Shortcut
+              icon="puzzle"
+              tint="gold"
+              to={mistakes.length ? exerciseUrl(mistakes[0], 'wrong') : '/learn/puzzles'}
+              title={tr('Giải thế cờ', 'Puzzles')}
+              desc={
+                mistakes.length
+                  ? mistakes.length + tr(' thế cần sửa', ' puzzles to retry')
+                  : puzzles + tr(' / 1.200 thế đã giải', ' / 1,200 puzzles solved')
+              }
+            />
+            <Shortcut
+              icon="bookmark"
+              tint="blue"
+              to="/learn/review"
+              title={tr('Sổ ôn', 'Notebook')}
+              desc={
+                later
+                  ? later + tr(' thế đến hạn', ' due today')
+                  : tr('Luyện lại và nhận bài tập', 'Review and import assignments')
+              }
+            />
+          </section>
+          {recent && (
+            <Link
+              className="home-module home-last"
+              to="/analysis"
+              state={{
+                moves: recent.sanMoves,
+                white: recent.white,
+                black: recent.black,
+                result: recent.result,
+                autoReview: true,
+              }}
+            >
+              <Icon name="review" size={22} />
+              <div>
+                <b>{tr('Phân tích ván gần nhất', 'Review last game')}</b>
+                <small>
+                  {recent.white} · {recent.black} · {recent.result}
+                </small>
+              </div>
+              <Icon name="arrow" size={18} />
+            </Link>
+          )}
+        </aside>
+      </div>
+      {!!completed.length && (
+        <Link className="home-results" to="/dashboard">
+          <Icon name="stats" />
+          <strong>
+            {completed.length} {tr('ván', 'games')}
+          </strong>
+          <span>
+            {wins} {tr('thắng', 'wins')} · {draws} {tr('hòa', 'draws')} · {winRate}%{' '}
+            {tr('tỉ lệ thắng', 'win rate')}
+          </span>
+          <Icon name="arrow" size={17} />
+        </Link>
+      )}
+    </section>
+  )
+}
+export default function HomePage() {
+  const { user } = useSession()
+  const english = useLanguage() === 'en'
+  return <Launchpad key={user?.id ?? 'guest'} user={user} english={english} />
 }

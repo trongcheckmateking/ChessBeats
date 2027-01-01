@@ -1,3 +1,4 @@
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
 import ReactionIcon from '../components/ReactionIcon.jsx'
 import { t as translate } from "../i18n/locale.js";
@@ -25,7 +26,8 @@ import { REASON_LABELS } from '../utils/clock.js';
 import { materialFromFen } from '../utils/material.js';
 import { isMuted, playSfx, setMuted } from '../utils/sfx.js';
 import { makeId, readHistory, writeHistory } from '../utils/storage.js';
-import { BOARD_THEMES, detectOpening, readBoardTheme, writeBoardTheme } from '../utils/openings.js';
+import { PaletteButton } from '../components/BoardLooks.jsx'
+import { detectOpening } from '../utils/openings.js';
 import { evalToWhitePercent, evaluateBoard } from '../utils/chessAi.js';
 
 const LAST_MOVE = 'rgba(246, 246, 105, 0.72)';
@@ -73,7 +75,6 @@ function Room({
   const [showOver, setShowOver] = useState(false);
   const [copied, setCopied] = useState(false);
   const [sfxOff, setSfxOff] = useState(isMuted());
-  const [boardThemeKey, setBoardThemeKey] = useState(() => readBoardTheme());
   const savedKey = useRef('');
   const prevPly = useRef(null);
 
@@ -108,7 +109,6 @@ function Room({
   const result = room?.result || gameOverEvent?.result;
   const myTurn = Boolean(connected && !room?.recovering && myColor && room && room.turn === myColor && (room.status === 'ready' || room.status === 'playing'));
 
-  const boardTheme = BOARD_THEMES[boardThemeKey] || BOARD_THEMES.classic;
   const opening = useMemo(() => detectOpening(moves), [movesKey]);
   const evalPercent = useMemo(() => evalToWhitePercent(evaluateBoard(displayFen)), [displayFen]);
 
@@ -322,20 +322,7 @@ function Room({
                 {opening && <span className="opening-pill">{opening.code} · {opening.name}</span>}
               </Box>
               <Stack direction="row" spacing={0.7} alignItems="center">
-                {Object.values(BOARD_THEMES).map(t => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    title={t.label}
-                    aria-label={t.label}
-                    className={`theme-swatch-btn ${boardThemeKey === t.id ? 'active' : ''}`}
-                    style={{ background: `linear-gradient(135deg, ${t.light} 50%, ${t.dark} 50%)` }}
-                    onClick={() => {
-                      setBoardThemeKey(t.id);
-                      writeBoardTheme(t.id);
-                    }}
-                  />
-                ))}
+                <PaletteButton />
               </Stack>
             </Stack>
 
@@ -354,8 +341,7 @@ function Room({
                   boardOrientation: orientation,
                   animationDurationInMs: 160,
                   squareStyles,
-                  darkSquareStyle: { backgroundColor: boardTheme.dark },
-                  lightSquareStyle: { backgroundColor: boardTheme.light },
+
                   boardStyle: { borderRadius: '8px', overflow: 'hidden' },
                   dropSquareStyle: { boxShadow: 'inset 0 0 1px 5px rgba(40,90,35,.7)' }
                 }} />
@@ -425,7 +411,7 @@ function Room({
                             </button>))}
                         </Box>))}
                     </Box>
-                    {finished && <><Divider /><Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={moves} result={result?.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jump} initialRows={analysisRows} /></Box></>}
+                    {finished && <><Divider /><Box sx={{ p: 1.2 }}><GameAnalysis key={analysisKey} sanMoves={moves} reviewPlayers={{ white: seatName('w'), black: seatName('b') }} result={result?.result} onRowsChange={onRowsChange} activePly={activePly} onSelectPly={jump} initialRows={analysisRows} /></Box></>}
                     <Divider />
                     <Box className="review-controls">
                       <Stack direction="row" spacing={0.8} justifyContent="center">
@@ -522,9 +508,10 @@ function Room({
           </Typography>
           <Typography color="text.secondary" sx={{ mt: 1 }}>{translate(REASON_LABELS[result?.reason] || result?.reason)}</Typography>
           <Chip label={translate(result?.result)} color="primary" sx={{ mt: 2, fontWeight: 900 }} />
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3 }}>
-            {translate(myColor && <Button variant="contained" onClick={() => actions.rematch().then(r => !r.ok && setToast(r.error))} disabled={room.rematchVotes?.includes(user.id)}>{translate("Tái đấu")}</Button>)}
-            <Button component={Link} to="/history" variant="outlined">History</Button>
+          <DeepReviewLink moves={moves} white={seatName('w')} black={seatName('b')} result={result?.result} variant="contained" fullWidth sx={{ mt: 2.5 }} />
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 1.5 }}>
+            {translate(myColor && <Button variant="outlined" onClick={() => actions.rematch().then(r => !r.ok && setToast(r.error))} disabled={room.rematchVotes?.includes(user.id)}>{translate("Tái đấu")}</Button>)}
+            <Button component={Link} to="/history" variant="outlined">{translate('History')}</Button>
           </Stack>
           <Button size="small" color="inherit" onClick={() => {
             setShowOver(false);

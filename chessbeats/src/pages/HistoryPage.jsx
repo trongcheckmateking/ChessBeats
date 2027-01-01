@@ -1,3 +1,4 @@
+import DeepReviewLink from '../components/DeepReviewLink.jsx'
 import UiIcon from '../components/UiIcon.jsx'
 import { t as translate } from "../i18n/locale.js";
 import useAccountHistory from '../hooks/useAccountHistory.js';
@@ -8,7 +9,8 @@ import { Alert, Box, Button, Card, CardContent, Chip, Dialog, DialogActions, Dia
 import { copyText } from '../utils/clipboard.js';
 import { buildReplayPositions, formatMoveText, outcomeForPlayer } from '../utils/gameHistory.js';
 import { clearStoredHistory, writeHistory } from '../utils/storage.js';
-import { BOARD_THEMES, detectOpening, readBoardTheme } from '../utils/openings.js';
+import { useBoardLook } from '../components/BoardLooks.jsx'
+import { detectOpening } from '../utils/openings.js';
 import { evalToWhitePercent, evaluateBoard } from '../utils/chessAi.js';
 
 const LAST_MOVE = 'rgba(246, 246, 105, 0.72)';
@@ -51,7 +53,7 @@ export default function HistoryPage() {
     severity: 'success'
   });
   const [confirmDelete, setConfirmDelete] = useState(null);
-  const boardTheme = BOARD_THEMES[readBoardTheme()] || BOARD_THEMES.classic;
+  const { theme: boardTheme, tone } = useBoardLook()
 
   const filteredGames = useMemo(() => {
     let list = games;
@@ -258,6 +260,7 @@ export default function HistoryPage() {
 
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                   <Button variant="contained" onClick={() => openReplay(game)}>{translate("Xem lại")}</Button>
+                  <DeepReviewLink moves={game.sanMoves} white={game.white} black={game.black} result={game.result} />
                   <Button variant="outlined" onClick={() => handleCopy('PGN', game.pgn)}>Copy PGN</Button>
                   <Button variant="outlined" onClick={() => handleCopy(translate('Lịch sử nước đi'), formatMoveText(game.sanMoves, game.result))}>Copy moves</Button>
                   <Button variant="outlined" onClick={() => downloadPgn(game)}>{translate("Tải .PGN")}</Button>
@@ -318,7 +321,7 @@ export default function HistoryPage() {
                   <Box className="eval-bar-strip" title="Evaluation Bar" sx={{ maxWidth: 660, mx: 'auto', mb: 1 }}>
                     <Box className="eval-bar-white" style={{ width: `${replayEvalPercent}%` }} />
                   </Box>
-                  <Box className="replay-board-shell">
+                  <Box className="replay-board-shell" data-pieces={tone}>
                     <Chessboard options={{
                       pieces: classicPieces,
                       position: currentReplay?.fen,
@@ -389,6 +392,7 @@ export default function HistoryPage() {
                     </Box>
                     <Divider />
                     <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ p: 1.5 }}>
+                      <DeepReviewLink moves={replayGame.sanMoves} white={replayGame.white} black={replayGame.black} result={replayGame.result} ply={replayPly} size="small" variant="contained" />
                       <Button size="small" variant="outlined" onClick={() => handleCopy('PGN', replayGame.pgn)}>Copy PGN</Button>
                       <Button size="small" variant="outlined" onClick={() => downloadPgn(replayGame)}>{translate("Tải .PGN")}</Button>
                     </Stack>

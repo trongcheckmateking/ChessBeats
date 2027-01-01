@@ -1,0 +1,101 @@
+.look-open {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #80808042;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 8px;
+  min-width: 38px;
+  min-height: 38px;
+}
+.look-open:hover {
+  background: #87b24d27;
+}
+.look-preview {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 10px;
+  overflow: hidden;
+}
+.look-preview > span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+.look-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.look-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 3px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 13px;
+  color: inherit;
+  border: 1px solid #80808047;
+  background: #8080800a;
+}
+.look-options button[aria-pressed='true'] {
+  border-color: #87b54c;
+  box-shadow: inset 0 0 0 1px #87b54c;
+  background: #87b54c1a;
+}
+.look-options button i {
+  width: 32px;
+  height: 25px;
+  border-radius: 5px;
+}
+.board-looks-dialog h3 {
+  font-size: 15px;
+  margin: 18px 0 9px;
+}
+.board-looks-dialog p {
+  font-size: 13px;
+  margin: 18px 0 0;
+  opacity: 0.8;
+}
+[data-pieces='ink'] .chess-piece-art[data-side='w'] {
+  fill: #fffef9;
+  stroke: #101315;
+  stroke-width: 3.2;
+  color: #111;
+}
+[data-pieces='ink'] .chess-piece-art[data-side='b'] {
+  fill: #13161a;
+  stroke: #040506;
+  stroke-width: 3.2;
+  color: #a4a8a8;
+}
+[data-pieces='amber'] .chess-piece-art[data-side='w'] {
+  fill: #ffdf92;
+  stroke: #693d17;
+  stroke-width: 2.6;
+  color: #704823;
+}
+[data-pieces='amber'] .chess-piece-art[data-side='b'] {
+  fill: #422825;
+  stroke: #23110c;
+  stroke-width: 2.8;
+  color: #dcab78;
+}
+@media (max-width: 370px) {
+  .board-looks-dialog .MuiDialog-paper {
+    margin: 12px;
+    width: calc(100% - 24px);
+  }
+  .board-looks-dialog .MuiDialogContent-root {
+    padding-inline: 16px;
+  }
+}

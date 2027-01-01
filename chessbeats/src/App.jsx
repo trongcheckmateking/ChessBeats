@@ -16,6 +16,8 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
 const HistoryPage = lazy(() => import('./pages/HistoryPage.jsx'))
 const LobbyPage = lazy(() => import('./pages/LobbyPage.jsx'))
 const RoomPage = lazy(() => import('./pages/RoomPage.jsx'))
+const LearnPage = lazy(() => import('./pages/LearnPage.jsx'))
+const AnalysisPage = lazy(() => import('./pages/AnalysisPage.jsx'))
 const LabPage = lazy(() => import('./pages/LabPage.jsx'))
 
 export default function App() {
@@ -116,6 +118,11 @@ export default function App() {
             <Route path="/online" element={<LobbyPage />} />
             <Route path="/room/:roomId" element={<RoomPage />} />
             <Route path="/play" element={<PlayPage />} />
+            <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn/review" element={<LearnPage mode="review" />} />
+            <Route path="/learn/lesson/:id" element={<LearnPage mode="lesson" />} />
+            <Route path="/learn/puzzles/:id?" element={<LearnPage mode="puzzle" />} />
+            <Route path="/analysis" element={<AnalysisPage />} />
             <Route path="/lab" element={<LabPage />} />
             <Route path="/music" element={<MusicPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />

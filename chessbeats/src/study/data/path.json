@@ -1,0 +1,462 @@
+[
+ {
+  "target": "e2",
+  "question": "Chạm vào tốt Trắng ở ô e2.",
+  "why": "Đọc chữ trước, số sau. Theo cột e tới hàng 2, em sẽ thấy tốt trước vua Trắng.",
+  "cue": "Hậu Đen đứng trên ô tối, cùng cột với hậu Trắng.",
+  "goals": [
+   "Đưa tốt trước vua Trắng tiến hai ô. Gọi tên ô xuất phát và ô đến."
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "last": ""
+ },
+ {
+  "target": "d4",
+  "question": "Quân nào có thể nhảy qua quân khác?",
+  "why": "Mã d4 nhảy theo hình chữ L. Quân nằm trên đường không cản được mã.",
+  "cue": "Từ a1, đếm những ô cách một cột và hai hàng, hoặc hai cột và một hàng.",
+  "goals": [
+   "Dùng mã d4 đến một ô trên cột f, hàng 5. Có quân nào cản nó không?"
+  ],
+  "fen": "8/8/8/8/8/8/8/N7 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "c7",
+  "question": "Tốt nào chỉ cách hàng phong cấp một bước?",
+  "why": "Tốt c7 có thể biến thành hậu, xe, tượng hoặc mã khi tới hàng 8.",
+  "cue": "Có bốn loại quân để phong. Không được chọn vua.",
+  "goals": [
+   "Phong tốt c7 thành hậu kèm chiếu. Sau khi vua chạy, dùng tốt e4 bắt quân.",
+   "Dùng tốt e4 bắt chéo tốt đen."
+  ],
+  "fen": "7k/2P5/8/3p4/4P3/8/8/K7 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "h8",
+  "question": "Chạm vào vua Đen đang ở góc bàn.",
+  "why": "Vua h8 chỉ có ba ô kế bên. Hậu có thể khóa cả ba nếu được vua Trắng bảo vệ.",
+  "cue": "Xét xem vua h8 có đang bị chiếu không rồi đếm các ô có thể đi.",
+  "goals": [
+   "Vua đen chỉ còn góc h8. Đặt hậu sát vua, được vua Trắng bảo vệ, để chiếu hết."
+  ],
+  "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 1 1",
+  "last": "g6f7"
+ },
+ {
+  "target": "d5",
+  "question": "Tìm tốt Đen vừa đi từ d7 xuống d5.",
+  "why": "Tốt này vừa vượt ô d6. Trắng chỉ có thể bắt qua đường ngay trong lượt này.",
+  "cue": "Đã qua bao nhiêu lượt từ lúc tốt Đen tiến hai ô?",
+  "goals": [
+   "Đen vừa đi d7 đến d5. Bắt tốt qua đường ngay, sau đó chuẩn bị nhập thành gần.",
+   "Phát triển mã cánh vua đến f3.",
+   "Dọn ô f1 bằng cách đưa tượng tới e2.",
+   "Nhập thành gần. Chọn vua rồi chạm g1."
+  ],
+  "fen": "rnbqkb1r/1pp1pppp/p4n2/3pP3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+  "last": "g8f6"
+ },
+ {
+  "target": "e1",
+  "question": "Tìm vua Trắng đang yếu vì hai tốt f và g đã tiến.",
+  "why": "Sau f3 và g4, đường chéo từ h4 đến vua e1 đã mở.",
+  "cue": "B là tượng, dấu × chỉ bắt quân và dấu cộng chỉ nước chiếu.",
+  "goals": [
+   "Đen đi. Tận dụng đường chéo vừa mở để chiếu hết sau hai lượt của mỗi bên."
+  ],
+  "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "d5",
+  "question": "Tìm quân Đen có giá trị cao nhất ngoài vua.",
+  "why": "Hậu d5 bị mã c3 tấn công. Vua Đen ở xa nên không thể bảo vệ hậu.",
+  "cue": "Một mã và vua có thể chiếu hết vua đơn độc không?",
+  "goals": [
+   "Quân nào của Đen đang bị tấn công mà không được bảo vệ? Thu quân đó."
+  ],
+  "fen": "4k3/8/8/3N4/8/8/8/4K3 b - - 0 1",
+  "last": "c3d5"
+ },
+ {
+  "target": "a8",
+  "question": "Tìm xe Đen mà mã có thể nhắm tới.",
+  "why": "Từ một ô thích hợp, mã có thể đồng thời tấn công xe a8 và vua e8.",
+  "cue": "Đếm hai cột rồi một hàng từ c7.",
+  "goals": [
+   "Tìm nước mã chiếu vua đồng thời tấn công xe đen ở a8.",
+   "Vua đã chạy. Hãy thu xe bằng mã."
+  ],
+  "fen": "r3k3/2N5/8/8/8/8/P7/4K3 b - - 1 1",
+  "last": "d5c7"
+ },
+ {
+  "target": "c6",
+  "question": "Quân nào đang nằm giữa tượng b5 và vua Đen?",
+  "why": "Mã c6 đang chắn đường chéo tới e8. Nó không thể nhảy để lộ vua.",
+  "cue": "Để lộ hậu có vi phạm luật bảo vệ vua không?",
+  "goals": [
+   "Dùng tốt d4 tấn công mã đang bị ghim. Giải thích vì sao mã chưa chạy được ngay.",
+   "Vua vừa rời đường chéo. Bắt mã ngay bằng tốt."
+  ],
+  "fen": "4q1k1/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "h8",
+  "question": "Tìm quân có thể mất khi vua Đen rời hàng 8.",
+  "why": "Vua e8 và hậu h8 cùng hàng. Một nước chiếu có thể buộc vua nhường đường.",
+  "cue": "Kẻ đường thẳng qua xe a8 và vua e8. Quân tiếp theo là gì?",
+  "goals": [
+   "Đưa xe lên hàng cuối để vua Đen phải rời đường nối xe và hậu.",
+   "Vua đã rời hàng 8. Thu hậu bằng xe."
+  ],
+  "fen": "R3k2q/8/8/8/8/8/8/4K3 b - - 1 1",
+  "last": "a1a8"
+ },
+ {
+  "target": "e4",
+  "question": "Quân Trắng nào đang che đường chiếu của xe e1?",
+  "why": "Tượng e4 đứng trên cột e. Khi rời cột, tượng có thể tự chiếu cùng lúc với xe.",
+  "cue": "Chắn đường của xe có đồng thời hóa giải được đường chiếu của tượng không?",
+  "goals": [
+   "Dời tượng khỏi cột e sao cho tượng cũng chiếu vua e8."
+  ],
+  "fen": "4k3/8/2B5/8/8/8/8/K3R3 b - - 1 1",
+  "last": "e4c6"
+ },
+ {
+  "target": "g7",
+  "question": "Tìm tốt đứng ngay phía trước vua Đen.",
+  "why": "Tốt g7 cùng hai tốt cạnh nó chặn lối thoát của vua g8.",
+  "cue": "Tốt đã rời h7. Kiểm tra ô đó có trong tầm xe e8 không.",
+  "goals": [
+   "Chiếu hết bằng xe trên hàng cuối. Xác định ba ô bị chính tốt đen chiếm."
+  ],
+  "fen": "4R1k1/5pp1/7p/8/2B5/8/8/3Q2K1 b - - 1 1",
+  "last": "e1e8"
+ },
+ {
+  "target": "f7",
+  "question": "Tìm tốt cạnh vua Đen trên cột f.",
+  "why": "Tốt f7 chỉ được vua bảo vệ. Tượng Trắng có thể gây áp lực từ đường chéo a2–g8.",
+  "cue": "Tốt c3 chiếm một ô phát triển. Tốt d2 vừa nhường chỗ ở đâu?",
+  "goals": [
+   "Đưa tượng f1 tới ô vừa nhắm f7 vừa dọn đường nhập thành. Thử thế trận Ý chậm.",
+   "Tiến tốt c một bước để chuẩn bị d4.",
+   "Hỗ trợ tốt e4 bằng tốt d, đưa nó tới d3.",
+   "Đưa vua đến g1 để nhập thành."
+  ],
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+  "last": "d2d3"
+ },
+ {
+  "target": "d5",
+  "question": "Chạm vào tốt Đen đang chiếm trung tâm.",
+  "why": "Trắng có thể dùng tốt c để thách thức tốt d5, vẫn giữ tốt ở d4.",
+  "cue": "Từ e6, nhìn ngược theo đường chéo qua d7 tới hàng cuối.",
+  "goals": [
+   "Dùng tốt c để gây sức ép lên d5, sau đó phát triển hai quân nhẹ phía hậu.",
+   "Phát triển mã b1 tới c3 để tăng sức ép.",
+   "Ghim mã f6 vào hậu bằng tượng c1.",
+   "Tiến tốt e một bước để mở đường cho tượng f1."
+  ],
+  "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+  "last": "e7e6"
+ },
+ {
+  "target": "c5",
+  "question": "Tốt Đen nào đang kiểm soát ô d4 từ cánh hậu?",
+  "why": "Tốt c5 có thể đổi lấy tốt d4. Cột c sẽ nửa mở cho Đen.",
+  "cue": "Cột nửa mở cho Đen không còn tốt Đen nhưng vẫn có tốt Trắng.",
+  "goals": [
+   "Mở trung tâm bằng tốt d rồi lấy lại bằng mã. Quan sát hai cột nửa mở.",
+   "Dùng mã f3 bắt lại tốt vừa vào d4.",
+   "Phát triển mã còn lại đến c3 để bảo vệ e4."
+  ],
+  "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+  "last": "f3d4"
+ },
+ {
+  "target": "c8",
+  "question": "Tìm tượng Đen sẽ bị nhốt nếu đi e6 quá sớm.",
+  "why": "Tượng c8 nên vượt ra ngoài chuỗi tốt trước khi tốt e7 tiến một bước.",
+  "cue": "Tốt đen tấn công chéo về phía hàng có số nhỏ hơn.",
+  "goals": [
+   "Cầm Đen. Đưa tượng c8 ra ngoài chuỗi tốt trước khi khép đường bằng ...e6.",
+   "Củng cố d5 bằng tốt e7.",
+   "Thách thức d4 bằng cách đẩy tốt c thêm một bước."
+  ],
+  "fen": "rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+  "last": "c6c5"
+ },
+ {
+  "target": "c6",
+  "question": "Tìm quân Đen đang giữ tốt e5.",
+  "why": "Mã c6 phòng thủ e5. Đưa tượng tới b5 sẽ tấn công quân phòng thủ này.",
+  "cue": "Tìm ô để hậu vừa đánh chéo mã e5 vừa nhắm ngang tốt e4.",
+  "goals": [
+   "Đưa tượng f1 tấn công quân đang giữ e5. Bảo toàn tượng khi bị đuổi.",
+   "Giữ tượng trên đường chéo bằng cách lùi đến a4.",
+   "Nhập thành gần với vua Trắng.",
+   "Dùng xe f1 bảo vệ tốt e4.",
+   "Lùi tượng về b3 để nhắm vào f7."
+  ],
+  "fen": "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+  "last": "f3e5"
+ },
+ {
+  "target": "f7",
+  "question": "Tìm điểm yếu bị cả hậu h5 và tượng c4 nhắm tới.",
+  "why": "Nếu mất tốt f7, Đen có thể bị chiếu hết. Cần chặn đường của hậu.",
+  "cue": "Theo đường chéo h5–g6–f7. Mã vừa đi có chặn được đường này không?",
+  "goals": [
+   "Đen đi. Đẩy tốt để chặn đường tới f7 và tấn công hậu h5, rồi đỡ đòn lần hai.",
+   "Dùng mã g8 chặn đường từ f3 đến f7.",
+   "Phát triển tượng f8 tới ô vừa mở phía sau tốt g."
+  ],
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+  "last": "g8f6"
+ },
+ {
+  "target": "e6",
+  "question": "Tốt đen nào có thể bắt một mã trắng vừa đến d5?",
+  "why": "Tốt e6 kiểm soát d5. Vì thế d5 chưa phải là một tiền đồn an toàn.",
+  "cue": "Tìm tốt Đen nằm chéo một ô với d5.",
+  "goals": [
+   "Thử nhảy mã tới d5 để kiểm tra một sai lầm. Đối thủ có thể đuổi hoặc ăn nó bằng tốt nào?",
+   "Bắt lại bằng tốt c4. So sánh giá trị mã vừa mất và tốt vừa lấy."
+  ],
+  "fen": "3r2k1/pp3ppp/4p3/8/2P5/2N5/PP3PPP/5RK1 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "d1",
+  "question": "Tìm xe Trắng có cả cột trống trước mặt.",
+  "why": "Cột d không có tốt cản. Xe có đường thẳng vào hàng 7.",
+  "cue": "So sánh khoảng cách từ vua g8 đến ba ô được nêu.",
+  "goals": [
+   "Đưa xe qua cột trống tới hàng có nhiều mục tiêu của Đen. Nhìn cả hai phía.",
+   "Dùng xe bắt tốt ngoài cùng ở cột a."
+  ],
+  "fen": "6k1/p4pp1/1p5p/8/8/1P6/P4PPP/3R2K1 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "c5",
+  "question": "Tìm tốt Đen có thể bị tốt d4 bắt ngay.",
+  "why": "Sau khi mất tốt c5, Đen không còn tốt c hay e để hỗ trợ tốt d5.",
+  "cue": "Tốt Đen tiến về hàng 1. Xét ô ngay trước nó.",
+  "goals": [
+   "Đổi tốt d4 lấy tốt c5, buộc Đen nhận một tốt d cô lập sau nước hậu bắt lại.",
+   "Phát triển tượng f1 tới d3.",
+   "Nhập thành gần để giữ an toàn cho vua."
+  ],
+  "fen": "rnb2rk1/pp3ppp/8/2qp4/8/4PN2/PP3PPP/R2QKB1R w KQ - 0 11",
+  "last": "e7c5"
+ },
+ {
+  "target": "c6",
+  "question": "Tìm tốt Đen ở cột c, mục tiêu của đợt tấn công thiểu số.",
+  "why": "Trắng chỉ có hai tốt cánh hậu đối đầu ba tốt. Đẩy tốt b có thể tạo điểm yếu trên c6.",
+  "cue": "Quan sát cột b và c sau khi tốt b7 bắt chéo.",
+  "goals": [
+   "Trong cấu trúc Carlsbad, đưa xe cánh hậu ra sau tốt b rồi chuẩn bị b4–b5.",
+   "Tiến tốt b hai ô để lấy không gian.",
+   "Hỗ trợ kế hoạch b5 bằng cách đẩy tốt a lên a4."
+  ],
+  "fen": "r1bqrnk1/p3bppp/2p2n2/3p2B1/3P4/2NBP3/P1Q1NPPP/R4RK1 w - - 0 12",
+  "last": "b7c6"
+ },
+ {
+  "target": "f7",
+  "question": "Tìm tốt bị cả tượng c4 và hậu h5 nhắm tới.",
+  "why": "Hậu bắt tốt f7 kèm chiếu sẽ ép vua rời vị trí. Hãy luyện biến dùng hai nước.",
+  "cue": "Lần theo đường chéo từ hậu f7 về phía cánh hậu của Trắng.",
+  "goals": [
+   "Tìm đường thắng bằng hậu ăn tốt rồi xe chiếu. Sau đó tìm cách chiếu hết nhanh hơn.",
+   "Chiếu hết bằng xe trên hàng 8."
+  ],
+  "fen": "6k1/5Qpp/8/8/2B5/8/8/4R1K1 b - - 0 1",
+  "last": "h5f7"
+ },
+ {
+  "target": "d8",
+  "question": "Tìm quân có thể đổi với hậu Trắng ngay bây giờ.",
+  "why": "Trắng hơn một xe. Đổi hậu giúp giảm cơ hội phản công của Đen.",
+  "cue": "Có quân nào cản đường chiếu trên hàng 8 hay không?",
+  "goals": [
+   "Đang hơn xe, hãy đổi hậu bằng một nước chiếu. Hình dung số quân mỗi bên còn lại."
+  ],
+  "fen": "3Q2k1/5ppp/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+  "last": "d1d8"
+ },
+ {
+  "target": "h8",
+  "question": "Tìm vua cần bị giữ ở biên.",
+  "why": "Hậu có thể giới hạn vùng hoạt động của vua mà chưa cần chiếu.",
+  "cue": "Vua bảo vệ các ô ở ngay cạnh mình.",
+  "goals": [
+   "Khóa cột g bằng hậu rồi đưa vua tới trợ chiến. Trong biến mẫu hãy bắt đầu ở g3.",
+   "Tiến vua Trắng lên f6 để trợ chiến.",
+   "Đưa hậu vào g6 để kết thúc."
+  ],
+  "fen": "8/8/5KQk/8/8/8/8/8 b - - 5 3",
+  "last": "g3g6"
+ },
+ {
+  "target": "f6",
+  "question": "Chạm vào vua Trắng sẽ hỗ trợ xe.",
+  "why": "Muốn chiếu hết bằng xe, vua Trắng phải khống chế các ô thoát ở hàng kế bên.",
+  "cue": "Xe trên a8 khống chế hàng 8. Tìm ô trống trên hàng 7 ngoài tầm vua Trắng.",
+  "goals": [
+   "Đưa vua Trắng sang g6, chờ vua Đen đứng đối diện rồi chiếu bằng xe.",
+   "Chiếu dọc hàng 8 bằng xe."
+  ],
+  "fen": "R6k/8/5K2/8/8/8/8/8 b - - 1 1",
+  "last": "a1a8"
+ },
+ {
+  "target": "b8",
+  "question": "Tốt Trắng cần đến ô trống nào để phong cấp?",
+  "why": "Tốt b5 cách b8 ba bước. Vua Đen ở f4 nằm ngoài hình vuông của tốt.",
+  "cue": "Từ f4 hãy thử bước vào hình vuông có cạnh b5–b8.",
+  "goals": [
+   "Đếm bước của tốt b và vua Đen. Chạy thẳng tới ô phong cấp khi còn kịp.",
+   "Tiếp tục chạy về phía b8.",
+   "Phong hậu kèm chiếu."
+  ],
+  "fen": "8/8/8/1P6/5k2/8/8/7K b - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "e7",
+  "question": "Chạm vào vua Đen đang đối diện vua Trắng.",
+  "why": "Chỉ một ô trống ngăn hai vua. Bên phải đi trước sẽ nhường một lối vào.",
+  "cue": "Khi vua Đen rời cột e, vua Trắng có thể lách sang phía đối diện.",
+  "goals": [
+   "Đen đi trước. Thử ...Kd7 rồi đưa vua Trắng vượt qua ở phía đối diện.",
+   "Lùi vua đến e8 để đón tốt.",
+   "Đi ngang sang f8 để theo vua Trắng.",
+   "Trở về e8, giữ ô phía trước tốt.",
+   "Vua không thể đứng yên. Hãy thử d7."
+  ],
+  "fen": "8/5k2/8/4K3/4P3/8/8/8 w - - 1 2",
+  "last": "e7f7"
+ },
+ {
+  "target": "b5",
+  "question": "Chạm vào tốt giữa trong hàng ba tốt Trắng.",
+  "why": "Đẩy tốt giữa lên để kéo một tốt đen lệch cột, mở đường cho một tốt biên.",
+  "cue": "Cần kéo tốt b7 khỏi vị trí để mở đường cho tốt c.",
+  "goals": [
+   "Ba tốt đối ba tốt. Thí tốt giữa để mở đường cho một tốt biên.",
+   "Đẩy tốt c lên c6 để kéo tốt b7 khỏi đường bảo vệ.",
+   "Đường cột a đã trống. Tiến tốt a."
+  ],
+  "fen": "8/pp6/1p6/P1P5/7k/8/8/7K w - - 0 2",
+  "last": "c7b6"
+ },
+ {
+  "target": "c6",
+  "question": "Chạm vào tốt Trắng có thể buộc vua Đen dừng lại.",
+  "why": "Vua Trắng cần vừa đuổi tốt h vừa tiếp cận tốt c6. Đường chéo phục vụ cả hai mục tiêu.",
+  "cue": "Chọn nước vừa tiến về c6 vừa giữ cơ hội đuổi theo tốt h.",
+  "goals": [
+   "Cứu hòa bằng đường vua vừa đuổi tốt h vừa tiến gần tốt c của mình.",
+   "Tiếp tục đi chéo về f6.",
+   "Đưa vua tới e5, tiến gần cả hai cánh.",
+   "Vua Đen đã ăn tốt. Chuyển hướng tới f4.",
+   "Đuổi kịp tốt bằng cách đưa vua tới g3."
+  ],
+  "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3",
+  "last": "a6b6"
+ },
+ {
+  "target": "d8",
+  "question": "Chạm vào ô phong cấp đang bị chính vua Trắng chiếm.",
+  "why": "Vua cần rời d8. Hãy chuẩn bị một chiếc cầu bằng xe để đỡ các nước chiếu sau đó.",
+  "cue": "Xe chắn ở d4 cần có một quân sẵn sàng bắt lại.",
+  "goals": [
+   "Đưa xe tới hàng bốn, rời ô phong cấp rồi dùng xe chắn chuỗi chiếu.",
+   "Nhường ô phong cấp bằng cách đi vua tới e7.",
+   "Tránh chiếu bằng cách đưa vua tới d6.",
+   "Vua bước sang e6 để thoát chiếu.",
+   "Tiến tới d5 để giữ ô chắn d4.",
+   "Dùng xe chắn chiếu ở d4.",
+   "Vua bắt lại xe vừa đổi.",
+   "Phong tốt d thành hậu."
+  ],
+  "fen": "8/3P2k1/8/3K4/3R4/8/8/3r4 b - - 11 6",
+  "last": "f4d4"
+ },
+ {
+  "target": "a6",
+  "question": "Tìm xe Đen đang giữ hàng 6.",
+  "why": "Xe ngăn vua Trắng tiến lên. Khi tốt vượt hàng 5, xe có thể chuyển ra sau để chiếu.",
+  "cue": "Khi tốt e tiến, nó chiếm ô trú mà vua Trắng muốn dùng.",
+  "goals": [
+   "Cầm Đen giữ hòa. Đi xe ngang trên hàng sáu, rồi chuyển ra sau khi tốt Trắng tiến lên.",
+   "Tốt đã tiến. Chuyển xe xuống b1.",
+   "Chiếu xa trên cột f.",
+   "Bám theo vua bằng một nước chiếu ở e1.",
+   "Chiếu tiếp trên cột d."
+  ],
+  "fen": "4k3/7R/1r2P3/5K2/8/8/8/8 b - - 0 2",
+  "last": "e5e6"
+ },
+ {
+  "target": "h8",
+  "question": "Chạm vào ô phong cấp của tốt h.",
+  "why": "Góc h8 màu tối. Tượng c2 chỉ đi trên ô sáng nên không thể đuổi vua khỏi góc đó.",
+  "cue": "So sánh màu nền của c2 và h8.",
+  "goals": [
+   "Thử ép vua Đen khỏi góc bằng tượng ô sáng và tốt h. Tìm giới hạn của ưu thế vật chất.",
+   "Đẩy tốt h một bước kèm chiếu và quan sát vua Đen quay về góc."
+  ],
+  "fen": "7k/8/6KP/8/8/8/2B5/8 w - - 0 1",
+  "last": ""
+ },
+ {
+  "target": "a2",
+  "question": "Tìm ô a2, đường thoát có thể bị khóa nếu Trắng phong hậu.",
+  "why": "Sau khi phong hậu và bắt xe trên c4, hậu sẽ khống chế cả a2, dẫn tới hòa bí. Xe không kiểm soát đường chéo đó.",
+  "cue": "Từ c4, hậu còn khống chế một đường chéo mà xe không thể kiểm soát.",
+  "goals": [
+   "Tìm cách phong cấp tránh bẫy hòa bí sau ...Rc4+. Đừng mặc định chọn quân mạnh nhất.",
+   "Dùng vua tới b3, vừa đánh xe vừa tạo đe dọa chiếu hết."
+  ],
+  "fen": "8/8/8/8/2R5/8/2K5/k7 b - - 0 2",
+  "last": "c8c4"
+ },
+ {
+  "target": "f8",
+  "question": "Tìm xe Đen đang nằm cạnh vua.",
+  "why": "Xe f8 có thể bị dẫn dụ đến g8, chặn luôn lối thoát của vua mình.",
+  "cue": "Tìm quân Trắng nhảy theo chữ L đến được g8.",
+  "goals": [
+   "Dùng chiếu đôi, thí hậu kéo xe về sát vua và kết thúc bằng mã.",
+   "Thí hậu ở g8 kèm chiếu để dụ xe.",
+   "Đưa mã trở về f7 để chiếu hết."
+  ],
+  "fen": "5rQk/6pp/7N/8/8/8/8/6K1 b - - 3 2",
+  "last": "b3g8"
+ },
+ {
+  "target": "d7",
+  "question": "Tìm mã Đen chắn đường xe Trắng trên cột d.",
+  "why": "Mã d7 đang che vua e8 khỏi tượng b5. Trắng sẽ phá lớp chắn và huy động xe còn lại.",
+  "cue": "Mã vừa rời d7 để bắt hậu. Từ d1, xe có thể đi thẳng tới đâu?",
+  "goals": [
+   "Cầm Trắng trong ván Opera năm 1858. Tìm cách loại mã d7, đưa xe còn lại vào trận và kết thúc.",
+   "Đưa xe h1 vào cột d.",
+   "Dùng tượng b5 bắt xe ở d7 kèm chiếu.",
+   "Thí hậu trên b8 kèm chiếu.",
+   "Dùng xe kết thúc ở d8."
+  ],
+  "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+  "last": "d7b8"
+ }
+]

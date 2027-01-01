@@ -26,6 +26,16 @@ Các chức năng chính:
 
 Stockfish chạy trên thiết bị người dùng, không phải API phân tích bên ngoài. Đánh giá nước đi phụ thuộc giới hạn độ sâu/thời gian tính toán. Dự án chưa cung cấp đăng nhập Google OAuth hoặc xác minh SMS.
 
+### Trang chủ và mục tiêu hằng ngày
+
+Mở **Thế cờ hôm nay** để giải ngay trên bàn. Mỗi ngày có một thế ở mỗi mức. **Cơ bản** dành cho thế có điểm bài tập dưới 1.000, **Trung cấp** từ 1.000 đến 1.599 và **Nâng cao** từ 1.600 trở lên. Đây là điểm trong bộ dữ liệu Lichess đã lưu. Các chủ đề luân phiên theo ngày trên thiết bị. Chọn **Gợi ý** để tìm quân cần đi rồi **Mũi tên** để xem đích đến. Sau khi giải có thể xem lại bằng Stockfish hoặc làm lại.
+
+- Trong **Nhịp luyện tập**, chạm **Mục tiêu hôm nay** để chọn 1, 3 hoặc 5 lượt. Mỗi bài hoàn tất và mỗi thế giải đúng tính một lần mỗi ngày. Tự giải đúng trong **Sổ ôn** cộng tối đa một lượt mỗi ngày. Chuỗi tăng khi có ít nhất một lượt trong ngày, kể cả khi chưa đạt mục tiêu. Biểu đồ hiển thị bảy ngày gần nhất.
+- XP tính theo số bài và thế đã hoàn tất lần đầu. Làm lại vào hôm sau vẫn tính vào mục tiêu ngày mới. Lịch luyện lưu trên trình duyệt theo hồ sơ, tối đa 366 ngày. Tệp chuyển tiến độ chỉ chứa kết quả học và giải thế.
+- **Học tiếp** mở bài đầu tiên chưa hoàn thành. **Giải thế cờ** ưu tiên các thế từng đi sai. Trong **Học cờ**, tìm bài hoặc chủ đề bằng tiếng Việt có dấu hoặc không dấu, ví dụ `don doi`. Chọn độ khó để lọc cả danh sách và các thế tiếp theo. Mỗi hình bàn cờ là thế sẽ mở khi chọn chủ đề đó.
+- **Chơi trực tuyến** mở sảnh. **Chơi với máy** bắt đầu ở mức dễ và có thể đổi mức trong màn chơi. **Hai người** dùng chung một thiết bị. Khi còn ván cục bộ đang chơi, trang chủ ưu tiên **Tiếp tục ván đấu** trong cùng thẻ trình duyệt.
+- Biểu tượng bảng màu mở **Bàn cờ và quân cờ**. Sáu màu bàn và ba phối màu quân được lưu theo trình duyệt, áp dụng riêng ở mỗi thiết bị khi chơi, học, phân tích và xem lại.
+
 ### Học cờ và phân tích sâu
 
 **Học cờ** ở `/learn` có 6 chương. Học viên chạm ô, đi quân theo từng bước, xem nước đáp và trả lời câu hỏi cuối bài. Các bài về khai cuộc, trung cuộc và tàn cuộc có sơ đồ, mũi tên và phần **Ghi chú giảng dạy**. Dùng **Giải thế** ở `/learn/puzzles` để luyện 30 chủ đề, mỗi chủ đề có 40 thế. Khi đi sai, thế cờ được đưa vào danh sách ôn cho tới khi giải đúng.
@@ -244,7 +254,7 @@ Chạy tại thư mục có `package.json`, sau khi đã cài thư viện:
 | `npm run test:durability` | Kiểm thử dữ liệu bền vững và các luồng liên quan |
 | `npm run email:check` | Kiểm tra kết nối/đăng nhập SMTP theo `.env` |
 | `npm run test:e2e` | Kiểm thử tích hợp; cần một development server chạy riêng |
-| `npm run test:study-browser` | Build ứng dụng rồi dùng Chromium để thử học, giải thế, phân tích, sửa lỗi, dừng và tiếp tục chấm, tải PGN, mở lại từ lịch sử và giao bài giữa hai phiên trình duyệt |
+| `npm run test:study-browser` | Build ứng dụng rồi dùng Chromium để thử mục tiêu ngày, đổi giao diện bàn, lọc bài, khôi phục ván, học, giải thế, phân tích, sửa lỗi, dừng và tiếp tục chấm, tải PGN, mở lại từ lịch sử và giao bài giữa hai phiên trình duyệt |
 
 Chạy `npx playwright install chromium` một lần trước bài kiểm thử trình duyệt hoặc đặt `CHROMIUM_EXECUTABLE` tới Chromium có sẵn. Bài thử tự mở máy chủ nội bộ, dùng Stockfish thật và mô phỏng chạm với các chiều rộng 320, 360, 390 px cùng màn hình máy tính 1.366 px. Đặt biến `SCREENSHOT_DIR` khi cần ảnh kiểm tra bố cục. Vẫn cần kiểm tra hiệu năng trên điện thoại thật.
 

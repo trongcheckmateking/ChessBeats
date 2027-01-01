@@ -25,7 +25,7 @@ export const classicPieces = Object.fromEntries(
           </linearGradient>
 
         </defs>
-        <g className="chess-piece-art" fill={`url(#piece-fill-${id})`} stroke={light ? '#303b40' : '#0b1012'} color={light ? '#303b40' : '#818989'} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+        <g data-side={color} className="chess-piece-art" fill={`url(#piece-fill-${id})`} stroke={light ? '#303b40' : '#0b1012'} color={light ? '#303b40' : '#818989'} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
           {pieceShapes[type]}
         </g>
       </svg>

@@ -10,14 +10,14 @@ import puzzles from './data/puzzles.json' with { type: 'json' }
 import themes from './data/themes.json'
 import notes from './data/notes.json'
 
-export default function Exercise({ mode, id, group, progress, record, reset }) {
+export default function Exercise({ mode, id, group, level, progress, record, reset }) {
   const lesson = mode === 'lesson'
-  const back = lesson ? '/learn' : '/learn/puzzles'
+  const back = lesson ? '/learn' : '/learn/puzzles' + (level ? '?level=' + level : '')
   const item = (lesson ? lessons : puzzles)[id - 1]
   const prompt = lesson && paths[id - 1]
   const rows = useMemo(() => makePositions(item), [item])
   const [answers] = useState(() => (lesson ? shuffle(item.choices) : []))
-  const [pool] = useState(() => (lesson ? [] : selectPuzzles(group, progress)))
+  const [pool] = useState(() => (lesson ? [] : selectPuzzles(group, progress, level)))
   const [flipped, setFlipped] = useState(rows[0].turn === 'b')
   const [step, setStep] = useState(lesson ? 'pick' : 'move')
   const [ply, setPly] = useState(0)
@@ -39,7 +39,7 @@ export default function Exercise({ mode, id, group, progress, record, reset }) {
     : [...pool.filter((n) => n > id), ...pool.filter((n) => n < id)].find(
         (n) => !progress.done[n] || group === 'wrong',
       )
-  const nextUrl = lesson ? next <= 36 && lessonUrl(next) : next && exerciseUrl(next, group)
+  const nextUrl = lesson ? next <= 36 && lessonUrl(next) : next && exerciseUrl(next, group, level)
   const theme = lesson ? '' : themes[item.t][1]
   const goal = picking
     ? prompt.question

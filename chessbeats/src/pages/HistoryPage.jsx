@@ -9,7 +9,8 @@ import { Alert, Box, Button, Card, CardContent, Chip, Dialog, DialogActions, Dia
 import { copyText } from '../utils/clipboard.js';
 import { buildReplayPositions, formatMoveText, outcomeForPlayer } from '../utils/gameHistory.js';
 import { clearStoredHistory, writeHistory } from '../utils/storage.js';
-import { BOARD_THEMES, detectOpening, readBoardTheme } from '../utils/openings.js';
+import { useBoardLook } from '../components/BoardLooks.jsx'
+import { detectOpening } from '../utils/openings.js';
 import { evalToWhitePercent, evaluateBoard } from '../utils/chessAi.js';
 
 const LAST_MOVE = 'rgba(246, 246, 105, 0.72)';
@@ -52,7 +53,7 @@ export default function HistoryPage() {
     severity: 'success'
   });
   const [confirmDelete, setConfirmDelete] = useState(null);
-  const boardTheme = BOARD_THEMES[readBoardTheme()] || BOARD_THEMES.classic;
+  const { theme: boardTheme, tone } = useBoardLook()
 
   const filteredGames = useMemo(() => {
     let list = games;
@@ -320,7 +321,7 @@ export default function HistoryPage() {
                   <Box className="eval-bar-strip" title="Evaluation Bar" sx={{ maxWidth: 660, mx: 'auto', mb: 1 }}>
                     <Box className="eval-bar-white" style={{ width: `${replayEvalPercent}%` }} />
                   </Box>
-                  <Box className="replay-board-shell">
+                  <Box className="replay-board-shell" data-pieces={tone}>
                     <Chessboard options={{
                       pieces: classicPieces,
                       position: currentReplay?.fen,

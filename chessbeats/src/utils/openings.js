@@ -4,6 +4,8 @@ export const BOARD_THEMES = {
   classic: { id: 'classic', label: 'Classic Green', light: '#EEEED2', dark: '#769656' },
   wood: { id: 'wood', label: 'Warm Wood', light: '#F0D9B5', dark: '#B58863' },
   ocean: { id: 'ocean', label: 'Ocean Blue', light: '#DEE3E6', dark: '#6B8EAE' },
+  mint: {id:'mint',label:'Jade',light:'#e2f2e5',dark:'#40867b'},
+  slate: {id:'slate',label:'Slate',light:'#e8e8e2',dark:'#818999'},
   plum: { id: 'plum', label: 'Soft Plum', light: '#E8DFF5', dark: '#9277B5' },
 }
 

@@ -123,8 +123,6 @@ export default function StudyBoard({
           position: fen,
           squareStyles: styles,
           boardOrientation: flipped ? 'black' : 'white',
-          darkSquareStyle: { backgroundColor: '#729451' },
-          lightSquareStyle: { backgroundColor: '#f1efd5' },
           onSquareClick: ({ square }) => click(square),
           canDragPiece: ({ square }) => !!chess && chess.get(square)?.color === chess.turn(),
           onPieceDrop: ({ sourceSquare, targetSquare }) => play(sourceSquare, targetSquare),

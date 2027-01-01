@@ -594,3 +594,138 @@
     padding-inline: 6px;
   }
 }
+
+.cb-finder,
+.cb-search-box,
+.cb-unit-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cb-finder {
+  margin: 18px 0;
+  justify-content: space-between;
+}
+.cb-search-box {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: 12px;
+  flex: 1;
+  min-width: 0;
+  max-width: 540px;
+  gap: 9px;
+  padding: 0 11px;
+}
+.cb-search-box:focus-within {
+  border-color: var(--green);
+}
+.cb-search-box input[type='search'] {
+  background: none;
+  flex: 1;
+  padding-inline: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font-size: 16px;
+  height: 46px;
+}
+.cb-search-box input::-webkit-search-cancel-button {
+  display: none;
+}
+.cb-search-box button {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  min-width: 32px;
+}
+.cb-finder select {
+  background-color: var(--paper);
+  font-weight: 700;
+  height: 48px;
+}
+.cb-unit-progress {
+  margin: 14px 0;
+  gap: 4px;
+}
+.cb-unit-progress i {
+  background: var(--edge);
+  height: 5px;
+  flex: 1;
+  border-radius: 3px;
+}
+.cb-unit-progress i.is-done {
+  background: #97c958;
+}
+.cb-puzzle-list {
+  gap: 12px;
+}
+.cb-puzzle-list .cb-theme {
+  grid-template-columns: 94px minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: center;
+  padding: 13px;
+  gap: 13px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.cb-puzzle-list .cb-theme:hover {
+  border-color: var(--green);
+}
+.cb-puzzle-list small {
+  font-weight: 520;
+  display: block;
+  margin: 5px 0 10px;
+}
+.cb-puzzle-list progress {
+  height: 5px;
+}
+.puzzle-preview {
+  border-radius: 6px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+@media (max-width: 500px) {
+  .cb-finder {
+    gap: 8px;
+  }
+  .cb-search-box {
+    gap: 6px;
+  }
+  .cb-finder small {
+    font-size: 12px;
+    max-width: 80px;
+  }
+  .cb-finder select {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .cb-puzzle-list .cb-theme {
+    grid-template-columns: 86px minmax(0, 1fr) 17px;
+    gap: 10px;
+  }
+  .cb-number h3 {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .cb-number {
+    font-size: 14px;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .cb-number input[type='number'] {
+    width: 70px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .cb-puzzle-list .cb-theme {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    padding: 10px;
+  }
+  .cb-search-box input[type='search'] {
+    font-size: 14px;
+  }
+}

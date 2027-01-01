@@ -13,7 +13,8 @@ import {
 } from '../src/study/analysis.js'
 import { cacheKey, hasScan, packScan, readScan } from '../src/study/scanCache.js'
 import { blank, mergeProgress, readProgress, recordAttempt } from '../src/study/progress.js'
-import { makePositions, selectPuzzles } from '../src/study/training.js'
+import { makePositions, selectPuzzles, dailyPuzzle, exerciseUrl, normalized } from '../src/study/training.js'
+import { activityKey, readActivity, recordDay, tierOf, tiers, weekly } from '../src/study/activity.js'
 import lessons from '../src/study/data/lessons.json' with { type: 'json' }
 import frames from '../src/study/data/frames.json' with { type: 'json' }
 import course from '../src/study/data/course.json' with { type: 'json' }
@@ -171,4 +172,55 @@ test('review recovery ignores invalid entries and gets terminal positions from t
   assert.deepEqual(scans.slice(0, 4), [scan, null, null, null])
   assert.equal(scans[4].end, 'Chiếu hết')
   assert.ok(hasScan(scans[4], 'expert'))
+})
+
+test('daily goals count each exercise and one clean review per local day', () => {
+  let state = readActivity({ goal: 3, tier: 'hard', days: { 614: 4, 998: 2, 1001: 2 } }, 1000)
+  assert.deepEqual(state.days, { 998: 2 })
+  for (const token of ['lesson:1', 'lesson:1', 'puzzle:1', 'review', 'review'])
+    state = recordDay(state, token, 1000)
+  assert.equal(weekly(state, 1000).total, 3)
+  assert.equal(weekly(state, 1000).streak, 1)
+  assert.deepEqual(
+    weekly(state, 1000).days.map((d) => d.count),
+    [0, 0, 0, 0, 2, 0, 3],
+  )
+  state = recordDay(state, 'lesson:1', 1001)
+  assert.deepEqual(state.days[1000], 3)
+  assert.equal(weekly(state, 1002).streak, 2)
+  assert.equal(weekly(state, 1003).streak, 0)
+  assert.equal(state.tier, 'hard')
+  assert.equal(state.goal, 3)
+  assert.notEqual(activityKey(1), activityKey())
+  assert.deepEqual(readActivity({ goal: 66, tier: '__proto__', days: { 1000: ['bad'], 999: -2 } }, 1000), {
+    goal: 1,
+    tier: 'easy',
+    days: {},
+  })
+})
+test('daily rotation covers each legal puzzle once per tier, without repeats before wrapping', () => {
+  const seen = new Set()
+  for (const [i, tier] of tiers.entries()) {
+    const ids = selectPuzzles('', blank(), tier)
+    assert.equal(ids.length, [132, 549, 519][i])
+    for (let day = 0; day < ids.length; day++) {
+      const id = dailyPuzzle(day, tier)
+      assert.equal(tierOf(puzzles[id - 1].r), tier)
+      assert.equal(dailyPuzzle(day + ids.length, tier), id)
+      assert.ok(!seen.has(id))
+      seen.add(id)
+    }
+  }
+  assert.equal(seen.size, 1200)
+  assert.equal(dailyPuzzle(-33, 'other'), dailyPuzzle(-33, 'easy'))
+})
+test('topic, rating and retry filters agree with links and Vietnamese search', () => {
+  const progress = recordAttempt(blank(), 'puzzle', 1, false)
+  assert.deepEqual(selectPuzzles('wrong', progress, 'medium'), [1])
+  assert.deepEqual(selectPuzzles('wrong', progress, 'easy'), [])
+  assert.ok(selectPuzzles('mateIn1', progress, 'medium').includes(1))
+  assert.equal(exerciseUrl(1, 'mateIn1', 'medium'), '/learn/puzzles/1?group=mateIn1&level=medium')
+  assert.equal(exerciseUrl(1, '', 'bad'), '/learn/puzzles/1')
+  assert.equal(normalized('  ĐÒN đôi '), 'don doi')
+  assert.equal(normalized('THẾ CỜ'), 'the co')
 })

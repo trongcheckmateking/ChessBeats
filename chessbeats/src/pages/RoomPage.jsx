@@ -26,7 +26,8 @@ import { REASON_LABELS } from '../utils/clock.js';
 import { materialFromFen } from '../utils/material.js';
 import { isMuted, playSfx, setMuted } from '../utils/sfx.js';
 import { makeId, readHistory, writeHistory } from '../utils/storage.js';
-import { BOARD_THEMES, detectOpening, readBoardTheme, writeBoardTheme } from '../utils/openings.js';
+import { PaletteButton } from '../components/BoardLooks.jsx'
+import { detectOpening } from '../utils/openings.js';
 import { evalToWhitePercent, evaluateBoard } from '../utils/chessAi.js';
 
 const LAST_MOVE = 'rgba(246, 246, 105, 0.72)';
@@ -74,7 +75,6 @@ function Room({
   const [showOver, setShowOver] = useState(false);
   const [copied, setCopied] = useState(false);
   const [sfxOff, setSfxOff] = useState(isMuted());
-  const [boardThemeKey, setBoardThemeKey] = useState(() => readBoardTheme());
   const savedKey = useRef('');
   const prevPly = useRef(null);
 
@@ -109,7 +109,6 @@ function Room({
   const result = room?.result || gameOverEvent?.result;
   const myTurn = Boolean(connected && !room?.recovering && myColor && room && room.turn === myColor && (room.status === 'ready' || room.status === 'playing'));
 
-  const boardTheme = BOARD_THEMES[boardThemeKey] || BOARD_THEMES.classic;
   const opening = useMemo(() => detectOpening(moves), [movesKey]);
   const evalPercent = useMemo(() => evalToWhitePercent(evaluateBoard(displayFen)), [displayFen]);
 
@@ -323,20 +322,7 @@ function Room({
                 {opening && <span className="opening-pill">{opening.code} · {opening.name}</span>}
               </Box>
               <Stack direction="row" spacing={0.7} alignItems="center">
-                {Object.values(BOARD_THEMES).map(t => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    title={t.label}
-                    aria-label={t.label}
-                    className={`theme-swatch-btn ${boardThemeKey === t.id ? 'active' : ''}`}
-                    style={{ background: `linear-gradient(135deg, ${t.light} 50%, ${t.dark} 50%)` }}
-                    onClick={() => {
-                      setBoardThemeKey(t.id);
-                      writeBoardTheme(t.id);
-                    }}
-                  />
-                ))}
+                <PaletteButton />
               </Stack>
             </Stack>
 
@@ -355,8 +341,7 @@ function Room({
                   boardOrientation: orientation,
                   animationDurationInMs: 160,
                   squareStyles,
-                  darkSquareStyle: { backgroundColor: boardTheme.dark },
-                  lightSquareStyle: { backgroundColor: boardTheme.light },
+
                   boardStyle: { borderRadius: '8px', overflow: 'hidden' },
                   dropSquareStyle: { boxShadow: 'inset 0 0 1px 5px rgba(40,90,35,.7)' }
                 }} />

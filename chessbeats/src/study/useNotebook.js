@@ -1,3 +1,4 @@
+import { recordDay, saveActivity } from './activity.js'
 import { useEffect, useRef, useState } from 'react'
 import { addCards, bookKey, day, positionId, readBook, schedule } from './notebook.js'
 
@@ -60,7 +61,11 @@ export function useNotebook(userId) {
   }
   function record(card, clean) {
     const id = positionId(card.fen)
-    return write((list) => list.map((c) => (positionId(c.fen) === id ? schedule(c, clean, day()) : c)))
+    const result = write((list) =>
+      list.map((c) => (positionId(c.fen) === id ? schedule(c, clean, day()) : c)),
+    )
+    if (clean && result.ok) saveActivity(userId, (prev) => recordDay(prev, 'review'))
+    return result
   }
   return {
     cards: book.cards,

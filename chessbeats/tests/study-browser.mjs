@@ -108,6 +108,9 @@ test('ChessBeats study and review in Chromium', { timeout: 300000 }, async (t) =
       await page.getByText(/Hoàn thành bài học/).waitFor()
       await page.goto('/learn')
       await page.getByText('20 XP').waitFor()
+      await page.goto('/')
+      await page.locator('.home-goal', { hasText: '1/1' }).waitFor()
+      await page.locator('.home-shortcut[href="/learn/lesson/2"]').waitFor()
       await page.goto('/learn/puzzles/41')
       await move(page, 'c1f1')
       await page.locator('[data-square="f2"] [data-piece="wR"]').first().waitFor()
@@ -196,10 +199,25 @@ test('ChessBeats study and review in Chromium', { timeout: 300000 }, async (t) =
       await importGame()
       const level = page.getByLabel('Độ sâu tối đa')
       await level.selectOption('fast')
+      // Stop on the first rendered partial result. A separate round trip to
+      // Playwright can lose the race to Stockfish finishing a short game.
+      await page.locator('.cb-engine').evaluate((panel) => {
+        const observer = new MutationObserver(() => {
+          const bar = panel.querySelector('progress[aria-label="Đang chấm ván"]')
+          const stop = Array.from(panel.querySelectorAll('button')).find((b) => b.textContent === 'Dừng')
+          if (!stop || !bar || bar.value <= 0 || bar.value >= bar.max) return
+          observer.disconnect()
+          stop.click()
+        })
+        observer.observe(panel, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['value'],
+        })
+      })
       await button(page, 'Chấm cả ván').tap()
       const progress = page.getByLabel('Đang chấm ván')
-      await page.locator('progress[aria-label="Đang chấm ván"]:not([value="0"])').waitFor()
-      await button(page, 'Dừng').tap()
       await button(page, 'Tiếp tục chấm').waitFor()
       const savedCount = () =>
         page.evaluate(() => {
@@ -232,6 +250,8 @@ test('ChessBeats study and review in Chromium', { timeout: 300000 }, async (t) =
     ]) {
       const page = await open(width, height)
       for (const [route, key] of [
+        ['/', 'home'],
+        ['/learn/puzzles', 'puzzles'],
         ['/learn', 'learn'],
         ['/learn/lesson/1', 'lesson'],
         ['/learn/puzzles/1', 'puzzle'],
@@ -323,6 +343,114 @@ test('ChessBeats study and review in Chromium', { timeout: 300000 }, async (t) =
         await capture(student, 'book-student')
         await teacher.close()
         await student.close()
+      }
+    },
+  )
+
+  await t.test('daily puzzle, goal, replay, difficulty and board styles persist through review', async () => {
+    const page = await open()
+    try {
+      await page.goto('/')
+      const daily = page.locator('.cb-daily')
+      const id = Number(await daily.getAttribute('data-puzzle-id'))
+      const puzzle = JSON.parse(await fs.readFile('src/study/data/puzzles.json', 'utf8'))[id - 1]
+      assert.ok(puzzle.r < 1000)
+      await button(page, 'Gợi ý').tap()
+      await daily.locator('.cb-marks circle').waitFor()
+      await button(page, 'Mũi tên').tap()
+      await daily.locator('.cb-marks path').waitFor()
+      await capture(page, 'daily-hint')
+      async function solve() {
+        for (let ply = 0; ply < puzzle.m.length; ply += 2) {
+          const uci = puzzle.m[ply]
+          await daily.locator('.daily-hint:enabled').waitFor()
+          await move(page, uci.slice(0, 4))
+          if (uci[4]) await button(page, 'Phong ' + { q: 'hậu', r: 'xe', b: 'tượng', n: 'mã' }[uci[4]]).tap()
+        }
+        await daily.locator('.daily-result').waitFor()
+      }
+      await solve()
+      await page.locator('.home-xp', { hasText: '5 XP' }).waitFor()
+      assert.match(await daily.innerText(), /\+5 XP/)
+      await checkLayout(page, 'daily-won')
+      await page.locator('.home-goal').tap()
+      await button(page, '3 lượt').tap()
+      await page.locator('.home-goal', { hasText: '1/3' }).waitFor()
+      await page.reload()
+      await button(page, 'Làm lại').tap()
+      await solve()
+      assert.doesNotMatch(await daily.innerText(), /\+5 XP/)
+      assert.equal((await page.locator('.home-xp').innerText()).trim(), '5 XP')
+      assert.match(await page.locator('.home-goal').innerText(), /1\/3/)
+      await page.getByLabel('Độ khó hôm nay').selectOption('hard')
+      assert.notEqual(Number(await daily.getAttribute('data-puzzle-id')), id)
+      await page.reload()
+      assert.equal(await page.getByLabel('Độ khó hôm nay').inputValue(), 'hard')
+      await page.getByLabel('Độ khó hôm nay').selectOption('easy')
+      await daily.locator('.daily-result').waitFor()
+      await button(page, 'Tùy chỉnh bàn cờ').tap()
+      await button(page, 'Ngọc bích').tap()
+      await button(page, 'Hổ phách').tap()
+      await capture(page, 'board-options')
+      await button(page, 'Đóng').tap()
+      await daily.getByRole('link', { name: 'Phân tích' }).tap()
+      await page.waitForURL('**/analysis')
+      await page.locator('.annotated-board[data-pieces="amber"]').first().waitFor()
+      await page.getByText('Đã chấm xong toàn bộ ván.').waitFor({ timeout: 45000 })
+      await checkLayout(page, 'daily-review')
+      await page.goto('/learn/lesson/1')
+      await page.locator('.annotated-board[data-pieces="amber"]').first().waitFor()
+      assert.equal(await page.evaluate(() => localStorage.getItem('chessbeats-board-theme')), 'mint')
+    } finally {
+      await capture(page, 'daily-last')
+      await page.close()
+    }
+  })
+  await t.test(
+    'Vietnamese search, filtered puzzle previews, mobile play and local game recovery',
+    async () => {
+      const page = await open(320, 640)
+      try {
+        await page.goto('/learn')
+        await page.getByRole('searchbox').fill('toa do')
+        assert.equal(await page.locator('.cb-lesson').count(), 1)
+        await button(page, 'Xóa tìm kiếm').tap()
+        assert.equal(await page.locator('.cb-lesson').count(), 36)
+        await page.locator('.cb-tabs a[href="/learn/puzzles"]').tap()
+        await page.getByRole('searchbox', { name: 'Tìm chủ đề' }).fill('don doi')
+        assert.equal(await page.locator('.puzzle-preview').count(), 1)
+        await page.getByLabel('Độ khó thế cờ').selectOption('medium')
+        await checkLayout(page, 'search')
+        const card = page.locator('.cb-theme')
+        const href = await card.getAttribute('href')
+        assert.match(href, /group=fork&level=medium/)
+        await card.tap()
+        await page.waitForURL('**' + href)
+        await page.locator('.cb-board').waitFor()
+        await page.locator('.cb-back').first().tap()
+        assert.equal(await page.getByLabel('Độ khó thế cờ').inputValue(), 'medium')
+        await button(page, 'Chơi cờ').tap()
+        await page.getByRole('menuitem', { name: 'Máy hoặc hai người' }).waitFor()
+        await page.keyboard.press('Escape')
+        await page.goto('/')
+        await page.getByRole('link', { name: 'Chơi với máy' }).tap()
+        await page.locator('[value=easy][aria-pressed=true]').waitFor()
+        await page.locator('.mobile-bottom-nav a[href="/"]').tap()
+        await page.getByRole('link', { name: 'Hai người' }).tap()
+        await page.locator('[value=human][aria-pressed=true]').waitFor()
+        await move(page, 'e2e4')
+        await page.locator('[data-square="e4"] [data-piece="wP"]').first().waitFor()
+        await page.locator('.mobile-bottom-nav a[href="/"]').tap()
+        await page.getByRole('link', { name: 'Tiếp tục ván đấu' }).tap()
+        await page.locator('[data-square="e4"] [data-piece="wP"]').first().waitFor()
+        await page.locator('.bottom-player[data-color="w"]').waitFor()
+        await button(page, 'Xoay bàn').tap()
+        await page.locator('.bottom-player[data-color="b"] .clock.active').waitFor()
+        await page.locator('.top-player[data-color="w"]').waitFor()
+        await page.evaluate(() => window.scrollTo(0, 0))
+      } finally {
+        await capture(page, 'play-last')
+        await page.close()
       }
     },
   )
